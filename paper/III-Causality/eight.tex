@@ -1,0 +1,130 @@
+\section{A finite local decoder for eight displacements}
+\label{app:eight}
+
+\begin{proof}[Proof of Proposition~\ref{prop:eight}]
+We use only $m\le0.00125$ and $d\ge0.00047146$ from the
+crossing and slope bounds at $\xi=2.1$. These bounds follow
+from \eqref{eq:delta}, \eqref{eq:slope} and the bracket in
+Table~\ref{tab:signal}. The following construction works for
+every matched pair in this range.
+
+\paragraph{Control and local decoding.}
+Prepare the control amplitudes $\sqrt{w_i}$, with probability
+$1/4$ on displacement zero and $3/28$ on each of the seven
+displacements $\alpha_j=\ee^{2\pi\ii j/7}/\sqrt2$,
+$0\le j<7$. Their mean is zero and their squared spread is $3/8$.
+For final mode number $h$ the control vectors on input vacuum and
+one photon, respectively, are
+\[
+ v_h(i)=\sqrt{w_i}\,\ee^{-|\alpha_i|^2/2}
+           \alpha_i^h/\sqrt{h!},\qquad
+ u_h(i)=\sqrt h\,v_{h-1}(i)-\bar\alpha_i v_h(i),
+\]
+with $v_{-1}=0$. This follows from
+$D(\alpha)a^\dagger=(a^\dagger-\bar\alpha)D(\alpha)$.
+More generally, on input number $k$ the ring components have
+angular residue $h-k\bmod 7$ by phase covariance of $D$.
+The central component vanishes unless $h=k$.
+
+Put $b_0=u_0$ and $b_1=u_1-\operatorname{proj}_{v_0}u_1$.
+Then $v_0,v_1,b_0,b_1$ are mutually orthogonal. Their respective
+residues are $0,1,-1,0$, with the projection separating the two
+zero residues. Send their normalized versions isometrically to
+$|0,0\rangle,|0,1\rangle,|1,0\rangle,|1,1\rangle$, and send
+an orthonormal basis of the complement to output zero with fresh
+orthogonal second labels. Discard the second label. The two
+laboratories use the same decoder and never exchange flags.
+
+\paragraph{Vacuum and one-photon terms.}
+For the resulting mode-to-qubit channel $\Phi$ define
+\[
+ E=\Phi^\dagger(|1\rangle\langle1|),\qquad
+ L=\Phi^\dagger(|0\rangle\langle1|),\qquad
+ e=E_{00},\quad t=E_{11},\quad c=L_{01}.
+\]
+An output phase makes $c$ real and positive. Write
+$x=1/2$, $Q=3\ee^{-x}/4$, $P=1/4+Q$. Then
+\[
+ \|v_0\|^2=P,\qquad
+ \|v_1\|^2=\|b_0\|^2=Qx,\qquad
+ \|b_1\|^2=x^2Q/(4P).
+\]
+Indeed $u_1$ equals $v_0$ at the center and $(1-x)v_0$ on
+the ring. Its component orthogonal to $v_0$ has the displayed
+squared norm. Set
+\[
+ T_k=\frac{Qx^k}{k!(1-x/(k+1))},\qquad
+ U=\frac{7Qx^6}{6!(1-8x/49)}.
+\]
+On vacuum, overlap with the excited output starts at $h=6$.
+On one photon only $h=0,1\bmod 7$ can contribute to that output.
+For $h\ge1$, $\|v_h\|^2=Qx^h/h!$. For $h\ge7$,
+$\|u_h\|^2=Qx^{h-1}(h-x)^2/h!\le hQx^{h-1}/(h-1)!$.
+The latter majorant has consecutive ratio
+$x(h+1)/h^2\le8x/49$. Geometric summation gives
+\begin{align*}
+ e&\le T_6<0.0000107,\qquad
+ t\le Qx+x^2Q/(4P)+U<0.2679,\\
+ \left|c-\sqrt{PQx}-\sqrt{x^3Q^2/(4P)}\right|
+   &\le\sqrt{UT_7},\qquad 0.4961<c<1/2 .
+\end{align*}
+For the last line the terms at $h=0,1$ are
+$\|v_h\|\|b_h\|$. Cauchy--Schwarz bounds the remaining
+coherence by the geometric tails beginning at $h=7$.
+
+\paragraph{Higher numbers.}
+The pulled-back Bell witness is
+\[
+ W=\operatorname{Re}(L\otimes L)
+ -\tfrac12(E\otimes I+I\otimes E)+E\otimes E ,
+\]
+where $\operatorname{Re}X=(X+X^\dagger)/2$. Positivity and
+unitality of the adjoint channel give $\|W\|\le1/2$,
+$0\le E\le I$ and $\|L\|\le1$ (also immediate from the
+decoder isometry). Write $K=N_A+N_B$ for total input number.
+For falling factorials $(K)_j$, Wick's rule gives
+\[
+ \av{(K)_j}\le 2^j(2j-1)!!\,m^j,\qquad
+ \Pr(K\ge j)\le \av{(K)_j}/j! .
+\]
+Indeed the normally ordered factorial has binomial weights of
+sum $2^j$, and every contraction is bounded by $m$.
+Compressing $W$ to $K\le4$ costs at most
+$2\|W\|\sqrt{\Pr(K\ge5)}\le\sqrt{252}\,m^{5/2}$ in expectation.
+This follows by projecting first the bra and then the ket in
+a purification, without renormalizing.
+
+The residue rule gives $E_{jk}=0$ unless $k-j=0\bmod 7$ and
+$L_{jk}=0$ unless $k-j=1\bmod 7$. In the compressed sector
+$E$ is diagonal and $L$ lowers by one. Drop the positive
+$E\otimes E$ term. The local penalty is at most
+$e+tp+3m^2/2$ since $\Pr(N_A\ge2)\le\av{(N_A)_2}/2\le3m^2/2$,
+and likewise at B. Beyond $11\to00$, the $L\otimes L$ terms
+connect $K\ge3$ to $K\ge1$, costing at most
+\[
+ \sqrt{\Pr(K\ge1)\Pr(K\ge3)}\le\sqrt{40}\,m^2 .
+\]
+Similarly, removing $11\to00$ from the expectation of $ab$
+and applying Cauchy--Schwarz gives
+\[
+ |\rho_{11,00}-m|\le
+ \sqrt{\Pr(K\ge1)\av{N_A N_B\mathbf1_{K\ge3}}}
+ \le\sqrt{80}\,m^2 ,
+\]
+using $N_A N_B\mathbf1_{K\ge3}\le(K)_3/3$. Thus the total
+quadratic cost has coefficient at most
+$3/2+\sqrt{40}+\sqrt{80}/4+\sqrt{252\cdot0.00125}<11$.
+We obtain
+\begin{align*}
+ F_{\Phi^+}-\tfrac12
+ &\ge c^2m-tp-e-11m^2\\
+ &\ge (0.4961)^2m-0.2679(m-d)-0.0000107-11m^2\\
+ &>7.11\times10^{-5}.
+\end{align*}
+The second line decreases with $m$ and increases with $d$.
+The endpoint inequalities are checked with rational bounds in
+\texttt{check.py}. Finally the exact, finite control density
+matrix depends continuously on the covariance by the Weyl
+relations. The strict lower bound therefore persists for
+sufficiently close smooth compact approximants.
+\end{proof}

@@ -1,0 +1,115 @@
+\subsection{The fastest initial growth across a slab}\label{sec:slab-rate}
+
+At fixed mass and slab width there is a sharp rate even without a
+bound on transverse size. We use ordinary negativity $\mathcal N$,
+which counts the magnitudes of \emph{all} negative eigenvalues of
+the partial transpose. Optimizing the most negative eigenvalue alone
+is a different question. We use the reflection estimate of
+Proposition~\ref{prop:slab}, also used in \cite[Thm.~5.1]{Sperzel}.
+
+\begin{theorem}[Sharp initial rate]\label{thm:slab-rate}
+Let the two positive mass distributions have totals $m_A,m_B>0$
+and lie on opposite sides of a slab of width $d>0$. Allow finite
+systems of arbitrary size, local references and separable inputs.
+Use \eqref{eq:multiG} with Newtonian $H=W_{AB}$, $G\succeq CW$,
+$C\ge1$, dividing the generator in energy units by $\hbar$.
+Put $a=\sqrt{1+C^2}$ and $b=\ln(a/C)$. Then
+\begin{equation}
+ \begin{aligned}
+ &\sup\dot{\mathcal N}(0^+)
+ =\frac{\GN}{2\hbar d}\int_0^b\\
+ &\quad\Big[\sqrt{C^2(m_A^2-m_B^2)^2+4a^2m_A^2m_B^2e^{-2x}}\\
+ &\hspace{7em}{}-C(m_A^2+m_B^2)\Big]\dd x .
+ \end{aligned}
+ \label{eq:slab-rate}
+\end{equation}
+The upper bound allows positive operator-valued masses of total
+$m_a I$ with finite-energy entries. Smooth diagonal branches at
+$G=CW$ suffice to approach it. For equal masses $m$ the answer is
+$(a-C-Cb)\GN m^2/(\hbar d)$, with coefficient $0.06763997209\ldots$
+at $C=1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Bound.}
+By convexity start from a pure product. At frequency $v$ and azimuth
+$\phi$ take the two real features $g_1,g_2$ given by the real and
+imaginary parts of $e^{-vz+iv e_\phi\cdot r}$. In each laboratory
+integrate them against the mass divided by its total, transposing
+Bob's operators. The two variances sum to at most one. Indeed for
+a normalized positive operator-valued measure $E$,
+$(\int g\,\dd E)^2\preceq\int g^2\,\dd E$ by integrating the positive
+block matrix with scalar rows $(1,g),(g,g^2)$ and taking its Schur
+complement. Now use $g_1^2+g_2^2\le1$.
+
+Let $D_j$ have two columns obtained by applying the centred feature
+operators on the respective sides to the transposed product vector.
+The columns are orthogonal, so $\sum_{j=1}^2D_j^\dagger D_j\preceq I$.
+By the compression in Proposition~\ref{prop:mode-rate} the derivative
+on the orthogonal complement dominates
+\begin{equation}\label{eq:slab-matrix}
+ \begin{gathered}
+ \frac{\GN}{\hbar}\int\sum_{j=1}^2 D_j M(v)D_j^\dagger
+       \frac{\dd v\,\dd\phi}{2\pi},\\
+ M(v)=\begin{pmatrix}
+ C m_A^2&(-C+i)m_A m_B e^{-dv}\\
+ (-C-i)m_A m_B e^{-dv}&C m_B^2
+ \end{pmatrix}.
+ \end{gathered}
+\end{equation}
+Indeed reflection bounds the mirror Gram matrix by the self-energy
+matrix on every linear combination, and the crossed terms are exact
+by \eqref{eq:laplace}. The excess noise contributes a positive
+congruence. For any test $0\preceq T\preceq I$ the induced test
+$\sum_jD_j^\dagger T D_j$ is again a positive contraction. The
+trace of the negative part is therefore at most the integral of
+$\operatorname{tr} M(v)_-$. Only $d\,v<b$ contributes. Evaluating the
+smaller eigenvalue gives \eqref{eq:slab-rate}.
+
+\emph{Matching family.}
+Place a smooth nonnegative planar spot of unit integral and width
+$\delta$ on each facing plane, scaled by the local mass. Use the same
+spot shape with compact support and Fourier transform $F_\delta(k)$.
+Superpose its translated centres uniformly over a finite square grid
+in a square of side $L$, independently on both sides. Reflection is
+now exact. Let $w_k$ be the vector of phases $e^{ik\cdot x}$ at the
+grid centres divided by the square root of the branch count, with
+its constant component removed. Pairing $k$ with $-k$ in
+\eqref{eq:slab-matrix}, the derivative on the two single-side
+excitation spaces equals
+\[
+ \frac{\GN}{\hbar}\int_{\bbR^2} M(|k|)\otimes w_k w_k^\dagger\,
+          |F_\delta(k)|^2\,\frac{\dd^2k}{2\pi|k|}.
+\]
+It vanishes on the remaining part of the product vector's complement.
+
+Embed the grid isometrically by normalized indicators of equal square
+cells. Test the trace of the negative part with the compression of the Fourier
+multiplier projecting onto the negative eigenspace of $M(|k|)$
+(zero outside the band). At fixed $L$ refine the grid. Then $w_k$
+converges in $L^2$ to the wave $L^{-1}1_{\rm square}e^{ik\cdot x}$,
+with its mean removed. Next let $L\to\infty$. For $k\ne0$ the removed
+component tends to zero. The squared Fourier transform of the
+uncentred wave is an approximate identity at $k$, by dilation of
+the normalized unit square. Thus the compressed test on this wave
+tends to the desired matrix projection except on the band boundary.
+Both limits pass through the integral by domination since the spot
+is smooth and fixed. Finally shrink $\delta$ to zero on the bounded
+negative band, where $F_\delta\to1$. Each finite planar example can
+be approximated in energy by thin smooth layers inside the half-spaces,
+by continuity of translations in energy norm.
+\end{proof}
+
+Even finitely many matched harmonic moments can be imposed if arbitrary
+rearrangements and unbounded transverse extent are allowed. For each
+fixed finite example reserve a small mass fraction for common positive
+bumps. In an open region inside each half-space choose bumps whose
+moment vectors, including the constant, form a basis. This is possible
+by independence of the harmonic polynomials there and approximation
+of point evaluations. Dilate the region and bumps by $R'$ about a point
+on the facing plane. In these coordinates the moment rows scale by
+$(R')^\ell$, so correcting all branch differences needs weight changes
+of order $1/R'$ summing to zero. The weights stay positive for large
+$R'$, and the energy of the dilated bumps vanishes. Let the reserved
+fraction tend to zero last. A fixed enclosing radius prevents this
+argument.

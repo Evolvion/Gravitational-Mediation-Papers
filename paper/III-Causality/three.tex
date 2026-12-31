@@ -1,0 +1,202 @@
+\section{One controlled operation per laboratory}
+\label{sec:three}
+
+We take $\hbar=1$ unless units are restored. Each probe starts in a
+product state with the field and the other probe.
+At A the only coupling is
+\[
+ U_A=\sum_{r=0}^{N_A-1}|r\rangle\langle r|\otimes U_{Ar}
+\]
+in one fixed basis, and similarly at B. The local operations commute
+across the laboratories. The field is then discarded. We permit local
+probe processing, including local ancillas initially independent of
+the field. A change of basis between several interactions or a second
+opportunity to access the field would change the problem.
+
+\subsection{When the control acts as a classical random phase}
+
+\begin{theorem}[Commuting relative operations]\label{th:binary}
+If at either laboratory the relative unitaries $U_0^\dagger U_r$
+commute pairwise, the final probes are separable for every field
+state. This includes any control with at most two branches at
+that laboratory, regardless of the other site's choices.
+\end{theorem}
+\begin{proof}
+Order A's operation last. Its common left factor $U_{A0}$ drops
+out under the field trace. By the joint spectral theorem write
+$U_{A0}^\dagger U_{Ar}=\int \ee^{\ii\alpha_r} E(\dd\alpha)$
+with $\alpha_0=0$ and $D_\alpha=\diag(\ee^{\ii\alpha_r})_r$.
+Let $\sigma$
+be the state of the field and remote probe just before A acts, and
+$\omega$ the state of A's probe, possibly with a local reference.
+The reduced output is
+\[
+ \int (D_\alpha\otimes I)\omega(D_\alpha^\dagger\otimes I)
+ \otimes\Tr_{\rm field}\!\left[(E(\dd\alpha)\otimes I)\sigma\right].
+\]
+Indeed the $(r,s)$ block uses the joint spectral multiplier
+$\ee^{\ii(\alpha_r-\alpha_s)}$. The second factor is a positive
+operator-valued measure on the remote probe, so the integral is
+separable.
+\end{proof}
+
+This is the simple-interaction obstruction of \cite{Simple} in
+controlled form. For example, a free linear field coupled as
+$Z_j\otimes X_j(t)$ with fixed $Z_j^2=I$ has a scalar field
+commutator. Time ordering produces only a phase. The commuting
+spacelike integrals of the two fields then give a joint distribution
+of local phase rotations.
+
+\subsection{Extraction with three choices}
+
+The ingredients have precedents. Gittsovich et al.\
+\cite[Sec.~IV, Eqs.~(28)--(32)]{Gittsovich} give the two-choice
+obstruction for displacements and a $9\times9$ displacement moment
+matrix for three choices on each side, reconstructed from Ramsey data.
+Verdon-Akzam et al.\ \cite[Eqs.~(13)--(14)]{Verdon} use a cyclic
+controlled displacement for energy teleportation. Here the moment
+matrix, up to convention and normalization, is the state of the
+coherent probes. The currents and local Fourier decoder below turn
+a violation of the transposed uncertainty relation into a
+deterministic two-qubit signal.
+Related results concern Gaussian distillability \cite{Distill}
+and transfer of two-mode correlations to qubits \cite{Paternostro}.
+
+Write $R$ for the canonical quadratures, $[R_i,R_j]=\ii\Omega_{ij}$,
+and $V_{ij}=\av{R_iR_j+R_jR_i}/2$ for a centered state, with
+vacuum covariance $I/2$. Reversing B's momenta gives the partially
+transposed covariance $V^\Gamma$. Positive partial transpose (PPT)
+implies $V^\Gamma+\ii\Omega/2\succeq0$. The converse holds for
+Gaussian states \cite{Simon,Gaussian}. Write NPT for a state
+whose partial transpose fails positivity. Known first moments
+can be subtracted by calibrated branch phases.
+
+\begin{theorem}[Deterministic three-branch extraction]\label{th:three}
+Let a finite-mode state have finite second moments. If
+$V^\Gamma+\ii\Omega/2$ has a negative direction, three controlled
+displacements at each site and trace-preserving local decoding
+produce qubits of Bell fidelity strictly above $1/2$ from one copy.
+Three choices per site are minimal by Theorem~\ref{th:binary}.
+For a Gaussian input, extraction is possible exactly for NPT states,
+and \eqref{eq:three-bound} gives a sufficient coupling range.
+\end{theorem}
+\begin{proof}
+Local operations preserve PPT. The output of a PPT input is therefore
+separable on two qubits \cite{HHH}, with Bell fidelity at most $1/2$.
+This also covers entangled multimode PPT inputs.
+
+\paragraph{Choosing the currents.}
+A negative direction of $V^\Gamma+\ii\Omega/2$ gives local
+complex linear forms $a,b$ such that
+\begin{equation}
+ d=|\av{ab}|-\tfrac12\big(\av{a^\dagger a}+
+                                \av{b^\dagger b}\big)>0.
+ \label{eq:linear-d}
+\end{equation}
+To see this, write the corresponding linear form on the transposed
+state as $A=a+(b^\dagger)^T$, where the transpose acts only on B.
+Then $\av{A^\dagger A}_{\Gamma}=\av{a^\dagger a}
++\av{b^\dagger b}+2\Re\av{ab}<0$ by order reversal at B.
+The canonical normalization of the two forms is immaterial.
+
+\paragraph{Coupling and decoding.}
+Start each three-level probe in $|f_0\rangle$, with
+\[
+ |f_j\rangle=3^{-1/2}\sum_{r=0}^2\ee^{\ii j\theta_r}|r\rangle,
+ \quad \theta_r=2\pi r/3 .
+\]
+On branch $r$ at A apply $\exp(-\ii g H_{Ar})$, with
+$H_{Ar}=\ee^{\ii\theta_r}a+\ee^{-\ii\theta_r}a^\dagger$.
+Use $b$ at B. Map $|f_0\rangle,|f_1\rangle$ coherently to
+$|0\rangle,|1\rangle$ and reset $|f_2\rangle$ to $|0\rangle$
+with a separate Kraus operator. There is no postselection.
+For the field amplitudes of the three Fourier indices at A,
+expansion to first order gives
+\[
+ \begin{gathered}
+ K_j=\tfrac13\sum_r\ee^{-\ii j\theta_r}\ee^{-\ii gH_{Ar}},\\
+ (K_0,K_1,K_2)=(I,-\ii g a,-\ii g a^\dagger)+o(g).
+ \end{gathered}
+\]
+Here the expansion acts on a purification with finite second
+moments. Each exponential is strongly differentiable on such a
+vector by the scalar spectral theorem. For the output choose
+$|\Phi_\phi\rangle=(|00\rangle+\ee^{\ii\phi}|11\rangle)/\sqrt2$
+with $\phi=\arg(-\av{ab})$. Its fidelity excess is the real part
+of $\ee^{-\ii\phi}\rho_{11,00}$ minus
+$(\rho_{10,10}+\rho_{01,01})/2$. The coherent element starts at
+$-g^2\av{ab}$. The two populations start at $g^2\av{a^\dagger a}$
+and $g^2\av{b^\dagger b}$. The reset branch makes no contribution
+to these coefficients. More explicitly, on two sites each pair
+of branches $s=(r,u)$ has generator $H_{Ar}+H_{Bu}=\ell_s^t R$.
+Every reduced probe entry uses the characteristic function of
+$(\ell_s-\ell_t)^t R$ times the scalar Weyl phase. Its second-order
+Taylor expansion has remainder $o(g^2)$ by dominated convergence,
+since $|\exp(\ii y)-1-\ii y|\le y^2/2$. There are finitely many
+entries, so the Fourier calculation gives
+$F_{\Phi_\phi}-1/2=g^2 d+o(g^2)>0$ for small positive $g$.
+
+\paragraph{Finite-strength control for Gaussian states.}
+The centered Gaussian characteristic function gives the exact
+pre-decoding probe state
+\begin{equation}
+ \begin{gathered}
+ \rho_{st}^{\rm pr}=\tfrac19\exp(g^2 z_{st}),\\
+ z_{st}=-\tfrac12(\ell_s-\ell_t)^t V(\ell_s-\ell_t)
+          +\tfrac{\ii}{2}\ell_t^t\Omega\ell_s .
+ \end{gathered}
+ \label{eq:probe}
+\end{equation}
+This finite matrix justifies the moment expansion without controlling
+higher unbounded field operators. Set $Z_*=\max_{s,t}|z_{st}|>0$.
+Since $\Re z_{st}\le0$, the integral Taylor remainder after the term
+linear in $g^2$ has modulus at most $g^4 Z_*^2/18$ per entry.
+To sum these errors, pull the witness
+$|\Phi_\phi\rangle\langle\Phi_\phi|-I/2$ back through the decoder
+and call it $W$. In the two-site Fourier basis its only nonzero
+diagonals are $-1/2$ at $10,01,12,21$. Its two remaining entries
+link $00$ and $11$ with modulus $1/2$. Thus $\|W\|_F^2=3/2$.
+In the original branch basis
+\[
+ W_{ss}=\frac{\cos(\phi+\theta_r+\theta_u)-2}{9},
+ \qquad \sum_s |W_{ss}|^2=\tfrac12 .
+\]
+The remaining $72$ entries have squared sum one, hence absolute sum
+at most $6\sqrt2$. The diagonal of $\rho^{\rm pr}$ is constant.
+Multiplying the entrywise error by this off-diagonal sum yields
+\begin{equation}
+ \begin{gathered}
+ \big|F_{\Phi_\phi}-\tfrac12-g^2d\big|
+       \le \frac{\sqrt2}{3}g^4 Z_*^2,\\
+ 0<g^2\le\frac{3d}{2\sqrt2\, Z_*^2}\quad\Longrightarrow\quad
+ F_{\Phi_\phi}-\tfrac12\ge\tfrac12 g^2d>0 .
+ \end{gathered}
+ \label{eq:three-bound}
+\end{equation}
+\end{proof}
+
+Bounding the whole remainder by its trace norm would give $3/4$
+in place of $\sqrt2/3$ and a sufficient range in $g^2$ smaller
+by a factor $9/(4\sqrt2)$. For a two-mode squeezed vacuum with
+squeezing $.2$, take the usual annihilation operators and real
+positive $\av{ab}$. The endpoint is $g^2\simeq .008729$ and the
+guaranteed excess is about $.0007194$. The test in \texttt{detector.py}
+compares the adjoint witness with direct local Kraus maps on
+$684$ lossy and phase-rotated Gaussian examples at four strengths
+each.
+
+For a non-Gaussian input NPT alone need not violate the covariance
+test. For instance $(|00\rangle+|22\rangle)/\sqrt2$ is NPT but
+has covariance $3I/2$, identical to that of two independent thermal
+modes of mean occupation one.
+
+\paragraph{Measurement.}
+Local phase calibration takes the target Bell vector to
+$|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$. Then
+\begin{equation}
+ F_{\Phi^+}-\tfrac12
+  =\tfrac14\big(\av{X_AX_B}-\av{Y_AY_B}+\av{Z_AZ_B}-1\big).
+ \label{eq:settings}
+\end{equation}
+These three trusted Pauli settings witness entanglement. No violation
+of a Bell inequality follows from this test.

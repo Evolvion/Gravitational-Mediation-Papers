@@ -1,0 +1,205 @@
+\section{A conserved pulse and an electromagnetic alternative}
+\label{sec:pulse}
+
+Can one specify three compact branch histories without solving
+for the optimal field modes? We use the inertial pulse of
+\cite{Diamonds} and construct an explicitly conserved stress tensor. This calculation uses the free vacuum
+two-point function on inertial lines. It bypasses the optimization
+and the conformal map behind \eqref{eq:crossing}.
+
+\subsection{Local stress histories}
+
+Choose the line of centers along $z$ and the real symmetric
+trace-free tensor $\mathsf D=\diag(1,-1,0)$. Write $T_p$ for the
+half-duration before smoothing, $w=t/T_p$ for dimensionless time
+and $\xi_p=L/(cT_p)$. With a real even smooth probability bump
+$b_0$ in time, take
+\begin{align}
+ h_\beta(w)&=(1-w^2)^3\exp(2\ii\beta\operatorname{atanh} w)\,
+               \mathbf1_{|w|<1}, \label{eq:pulse}\\
+ f_r(w)&=2\Re\big[\ee^{\ii\theta_r}(h_\beta*b_0)(w)\big],
+ \nonumber\\
+ I_{ij}(t)&=I_* \mathsf D_{ij} f_r(t/T_p),\quad
+ \theta_r=2\pi r/3 .\nonumber
+\end{align}
+In coordinates $x^0=ct$, let $u$ be a smooth radial spatial probability
+density centered at the laboratory. On each branch add to a common
+stress tensor the perturbation
+\begin{equation}
+ \begin{gathered}
+ \delta T^{00}=\frac{c^2}2 I_{ij}\partial_i\partial_j u,\\
+ \delta T^{0i}=\delta T^{i0}=-\frac c2\dot I_{ij}\partial_j u,\\
+ \delta T^{ij}=\frac12\ddot I_{ij}u .
+ \end{gathered}
+ \label{eq:source}
+\end{equation}
+Differentiation gives $\partial_\mu\delta T^{\mu\nu}=0$.
+The differences in mass, momentum, dipole and angular momentum
+vanish. Integrating twice by parts gives
+$\int x_i x_j\,\delta T^{00}\dd^3x/c^2=I_{ij}$. The same integrations
+in the linear metric action yield, up to the overall sign convention,
+\begin{equation}
+ H_{\rm int}(t)=\frac{c^2}2 I_{ij}(t)
+      \int u(\mathbf x) R_{i0j0}(t,\mathbf x)\dd^3x .
+ \label{eq:curvature}
+\end{equation}
+In the free vacuum $R_{i0j0}=C_{i0j0}$. This identity at linear
+order retains the full spatial form factor. For related curvature
+and multipole couplings see \cite[App.~B]{FHH},
+\cite[Eqs.~(58)--(64)]{GR} and \cite[Eq.~(57)]{PRM}.
+
+Normalize the line observable proportional to $C_{x0x0}-C_{y0y0}$
+so its positive-frequency measure is $k^5\dd k$, $k=\omega T_p$.
+The complex smearing $a=\int h_\beta X_A\,\dd w$ before smoothing,
+and its counterpart $b$ at B, need no canonical normalization in
+Theorem~\ref{th:three}. After smoothing, the real currents $f_r$
+implement its displacements with
+\begin{equation}
+ \begin{gathered}
+ g_G^2=\frac{2\GM I_*^2}{5\pi\hbar c^5 T_p^4}
+       =\frac{2}{5\pi}\left(\frac{I_*}{m_{\rm P}(cT_p)^2}\right)^2,\\
+ m_{\rm P}=\sqrt{\hbar c/\GM}.
+ \end{gathered}
+ \label{eq:strength}
+\end{equation}
+Appendix~\ref{app:source} gives the normalization and an energy
+condition for the common background. The projectors controlling
+the histories must remain coherent. Common classical source
+histories add a common displacement and removable local phases
+in this linear model.
+
+\paragraph{A witness at every finite separation.}
+For the unsmoothed line pulses put $P=\av{a^\dagger a}$,
+$Q=\av{aa^\dagger}$ and $M_2=\av{ab}$, with identical local
+moments and real positive gravitational cross moment. The inertial
+estimates of \cite{Diamonds} for $\alpha=\beta/\xi_p=8/5$ and
+$N_\beta=\int h_\beta$ give
+\[
+ \begin{gathered}
+ \frac{P}{|N_\beta|^2}\le\frac{4725}{2\beta^6},\\
+ \frac{M_2}{|N_\beta|^2}\ge\frac{120}{\xi_p^6}
+ \left(1+\frac{22\alpha^2}{144}+
+                  \frac{1104\alpha^4}{144\cdot495}\right).
+ \end{gathered}
+\]
+Thus $M_2/P>1.27$. Both quadratures have finite local norm despite
+the endpoint phase winding. Choosing $T_p<T_0$ and sufficiently
+small spatial and temporal bumps preserves a strict margin, by
+dominated convergence of the two-point norms. Equation~\eqref{eq:three-bound}
+then gives a finite-strength witness at each fixed $\xi>2$.
+
+\subsection{A finite-size guarantee}
+
+Set $\xi_p=2.1$. Use the same time and radial smoothing at both
+sites, supported within $.01T_p$ and $.011cT_p$, respectively.
+Take $T_0=1.03T_p$. Every active point satisfies
+$|t|+|\mathbf x-\mathbf X_j|/c\le1.021T_p<T_0$ and $2T_0<L/c$.
+Here the diamond ratio is $\xi=2.1/1.03$. The pulse and the spectral
+calculation at $\xi=2.1$ therefore use different time windows.
+
+\begin{proposition}[Compact gravitational pulse]\label{prop:pulse}
+With these supports, in the free linearized vacuum and with ideal
+coherent control, $\beta=2.35$ and $g_G^2=2.765\times10^{-11}$
+give
+\[
+             F_{\Phi^-}-\tfrac12>1.09\times10^{-12},
+ \qquad |\Phi^-\rangle=(|00\rangle-|11\rangle)/\sqrt2 .
+\]
+This bound includes every trial of the three-branch local decoder.
+\end{proposition}
+
+\begin{table}[htbp]
+ \centering
+ \caption{Two pulse choices at $\xi_p=2.1$. The moments are rounded
+ values for point support before smoothing. $M_1$ is the magnitude
+ of the transverse electric cross moment. The last row gives
+ strict gravitational bounds \emph{after} smoothing, at the two
+ indicated coupling strengths. Neither pulse is claimed optimal.}
+ \label{tab:pulse}
+ \small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Moment or bound & $\beta=3.36$ & $\beta=2.35$\\
+ \midrule
+ $P$ & $.0018870$ & $.1346242$\\
+ $Q$ & $192939.14$ & $48427.65$\\
+ $M_2$ & $.020493$ & $.213611$\\
+ $M_1$ & $.008150$ & $.104978$\\
+ $g_G^2$ & $4.93\,10^{-13}$ & $2.765\,10^{-11}$\\
+ $F_{\Phi^-}-1/2>$ & $4.58\,10^{-15}$ & $1.09\,10^{-12}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The choice $\beta=2.35$ comes from the compact-pulse comparison
+in \cite{Diamonds}. The larger score in Table~\ref{tab:pulse}
+reflects a change in both frequency and strength. A key constraint
+is the large $Q$. The desired slope depends on $M_2-P$, while
+false excitations from the discarded Fourier index can cost order
+$g_G^4 Q^2$. Appendix~\ref{app:moments} proves
+Proposition~\ref{prop:pulse} by comparing the probe state with an
+oscillator vacuum having the same commutator.
+
+\paragraph{Scale of the guarantee.}
+With $T_p=1$ ns the second row has $L\simeq .630$ m, support radius
+at most $3.298$ mm and $I_*\simeq2.883\times10^{-14}\ {\rm kg\,m^2}$.
+Ordinary mass transport inside a $10^{-6}$ kg laboratory of this
+radius would require a root-mean-square speed above
+$6.18\times10^4$ m/s at one instant (Appendix~\ref{app:source}).
+The Hoeffding prescription for \eqref{eq:settings} needs about
+$4.5\times10^{24}$ independent trials per setting just to make
+its $95\%$ error comparable with the guaranteed excess. This
+estimate allows no systematic error. Neither a practical device
+nor a lower bound on the sample complexity of all measurements
+follows from this construction.
+
+\subsection{Which electric sources can imitate the witness?}
+
+For an electric charge quadrupole with the same shape,
+$\mathcal Q_{ij}=Q_* \mathsf D_{ij} f_r$ use the conserved current
+\[
+ \delta\rho_e=\tfrac12\mathcal Q_{ij}\partial_i\partial_j u,\qquad
+ j_i=-\tfrac12\dot{\mathcal Q}_{ij}\partial_j u .
+\]
+It couples to the smeared electric field gradient with the same
+local spectral power $k^5$. In the trace-free convention of
+\cite[Eqs.~(50)--(52), (107)]{Ross},
+\begin{equation}
+ \frac{g_E^2}{g_G^2}=\frac{1}{16\pi\epsilon_0\GM}
+                       \left(\frac{Q_*}{I_*}\right)^2 .
+ \label{eq:charge}
+\end{equation}
+The angular dependence differs. For the transverse tensor
+$\diag(1,-1,0)$ the gravitational and electric signed cross moments
+are respectively $M_2$ and $-M_1$, with $M_j$ positive. A subscript
+$s$ on these moments denotes the smoothed values.
+
+\begin{proposition}[Restricted discrimination and a counterexample]
+\label{prop:electric}
+Assume the same smoothing and temporal quadratures as in
+Proposition~\ref{prop:pulse}, one fixed real trace-free symmetric
+tensor per site and field, and no other accessible shared systems.
+\begin{enumerate}
+ \item At $\beta=3.36$ reversing one electric transverse quadrupole
+ gives the gravitational Bell phase. Electromagnetism alone gives
+ $F_{\Phi^-}-1/2>5\times10^{-16}$ at $g_E^2=1.6\times10^{-13}$.
+ \item At $\beta=2.35$ the selected electric pair is PPT for
+ every relative sign when at most $20\%$ of each tensor's Frobenius
+ norm lies outside the transverse span of $xx-yy$ and $xy+yx$.
+ Processing only those modes cannot entangle qubits at any strength.
+ \item At $\beta=2.35$ choose instead
+ $\mathsf D_{xz}=\mathsf D_{zx}=1$ with all other entries zero at
+ both sites. Electromagnetism alone then satisfies the bound of
+ Proposition~\ref{prop:pulse} at the same dimensionless strength
+ and Bell phase.
+\end{enumerate}
+\end{proposition}
+
+The mechanism is explicit. In the last case the electric cross
+moment becomes $M_{2,s}+\tfrac32(M_{1,s}+M_{0,s})$, strictly larger
+than $M_{2,s}$ with unchanged local moments. In the second case
+both partially transposed blocks retain a positive determinant
+margin. Appendix~\ref{app:moments} derives these facts and quantifies
+a restricted admixture of the two fields. The tensor constraint
+does not control magnetic currents, different temporal profiles,
+material boundaries, other shared modes or ancillary systems.

@@ -1,0 +1,359 @@
+\section{Several local observables and independent noise kernels}
+\label{sec:multimodes}
+
+Does the exclusion survive a large local Hilbert space, a change of basis
+during the interaction, or noise with a different spatial pattern from
+the force? For the first two questions we can use the whole energy space
+of a ball. For the third we give a matrix test. The distinction between
+observing a particular input and testing a channel with local reference
+systems will matter.
+
+For a common force and noise kernel on finite position sets, Sperzel
+\cite{Sperzel} obtains the canonical-correlation test and a local
+implementation. Continuous local measurement and feedback appear in
+\cite{mDT}. Li, Miki and Chen \cite{mLi} give sufficient conditions for
+a correlated scalar pair and for a general coupling with uncorrelated
+baths. The partially transposed generator has a long history as an
+entanglement test \cite{mBenatti,mAngeli,LP}.
+
+Wang, Pedernales and Plenio \cite[Lemma~3, Theorem~1 and
+App.~B.5, Eqs.~(90)--(107)]{Wang} already use a normalized complex
+cross matrix, a partially transposed Choi test and a decomposition
+into scalar pairs for a structured two-axis qubit model. Here we
+allow arbitrary finite lists of local Hermitian observables. The
+coupling and cross-noise matrices may be rectangular and need no
+common real singular basis. We construct a local implementation in
+norm closure, specify the converse experiment with references and
+quantify the rate of entanglement growth.
+
+Let $F=(A_1,\ldots,A_m,B_1,\ldots,B_n)^T$ consist of traceless Hermitian
+operators in two finite laboratories. Tensor factors of identity are
+implicit. Within each laboratory the operators are linearly independent
+but need not commute. Absorb identity components into local terms.
+Consider local Hamiltonians and the generator
+\begin{align}
+ \mathcal L(\rho)&=i\sum_{jk} H_{jk}[A_jB_k,\rho]
+ -\tfrac12\sum_{j k} G_{jk}[F_j,[F_k,\rho]],\nonumber\\
+ G&=\begin{pmatrix}P&G_\times\\ G_\times^T&Q\end{pmatrix}\succeq 0,\nonumber\\
+ M&=\begin{pmatrix}P&-G_\times+iH\\-G_\times^T-iH^T&Q\end{pmatrix}.
+ \label{eq:multiG}
+\end{align}
+Here $G$ is real symmetric, $H$ real and rectangular. In the two-branch
+convention take $F=(Z_A/2,Z_B/2)$, $G=\Gamma$ and $H_{11}=-4\omega$.
+Local ancillas start unentangled \emph{across} the laboratories. Each
+party may entangle its own reference with its system.
+
+\begin{theorem}[Channel boundary with local references]\label{thm:modes}
+For \eqref{eq:multiG} the following are equivalent.
+\begin{enumerate}
+\item $M\succeq0$.
+\item At every time the channel belongs to the norm closure of local
+operations and classical communication (LOCC).
+\item No separable input with local references acquires entanglement
+at any time.
+\end{enumerate}
+If $M$ fails the test, a product of two local maximally entangled
+system--reference pairs develops a negative partial transpose at all
+sufficiently small positive times.
+\end{theorem}
+
+\begin{proof}
+Transpose the whole of Bob's laboratory, including his reference,
+before and after the generator. In the dissipator convention
+\[
+ \begin{gathered}
+ \sum_{jk} M_{jk}\bigl(F'_j\rho F'_k
+       -\tfrac12\{F'_kF'_j,\rho\}\bigr),\\
+ F'=(A_1,\ldots,A_m,B_1^T,\ldots,B_n^T)^T,
+ \end{gathered}
+\]
+the coefficient is precisely $M$. Indeed $A\rho B$ and $AB\rho$
+are exchanged, with $B$ transposed. The imaginary block contributes
+only the two sandwich terms because opposite-laboratory operators
+commute. Local Hamiltonians remain local.
+For the product $\lvert\Omega\rangle$ of the two real maximally
+entangled pairs, project the derivative of the transformed state
+onto $\Omega^\perp$. The only terms left give $V M V^\dagger$, with
+columns $F'_j\lvert\Omega\rangle$. These columns are orthogonal to
+$\Omega$ and linearly independent by tracelessness and the injective
+operator--vector correspondence. A negative direction of $M$ therefore
+gives a strictly negative linear term in a Rayleigh quotient. This
+proves necessity. The implication from the second condition to the
+third follows because separable states form a closed set.
+
+For sufficiency, positivity of $M$ makes the cross block vanish on
+the local null spaces. On the remaining supports it is equivalent to
+\begin{equation}
+ Z=P^{-1/2}(-G_\times+iH)Q^{-1/2},\qquad \|Z\|_{\rm op}\leq1 .
+ \label{eq:complexcontract}
+\end{equation}
+Use the local lists $P^{1/2}A$ and $Q^{1/2}B$. Their local noise
+matrices become identities. Extend the rectangular contraction to a
+unitary with the same upper left block by taking
+\[
+ U=\begin{pmatrix}
+ Z&(I-ZZ^\dagger)^{1/2}\\
+ (I-Z^\dagger Z)^{1/2}&-Z^\dagger
+ \end{pmatrix}.
+\]
+Unitarity follows immediately by a singular value decomposition. Extend
+both lists by zeros. We can write $U=O_A\,{\rm diag}(u_j)\,O_B^T$
+with real orthogonal $O_A,O_B$ and $|u_j|=1$. Indeed the real and
+imaginary parts of $U^TU$ are commuting real symmetric matrices.
+Diagonalize them together by $O_B$, take square roots $u_j$ of the
+diagonal entries of $O_B^TU^TU O_B$, and set
+$O_A=U O_B\,{\rm diag}(\bar u_j)$. This matrix is both unitary and
+complex orthogonal, hence real. Real rotations preserve Hermiticity.
+After rotating the extended lists by $O_A^T,O_B^T$ respectively, it
+suffices to implement a sum of scalar pairs, each with Hermitian local
+observables $X,Y$, unit local noises, cross noise $-\Re u$ and
+coupling $\Im u$ in \eqref{eq:multiG}.
+
+Here is an explicit scalar protocol. Let $a$ be a centered complex
+Gaussian with
+\[
+ \mathbb E|a|^2=1,\qquad \mathbb E a^2=-(\Re u)u,\qquad
+ b=u\bar a .
+\]
+Such a Gaussian exists since $|\mathbb E a^2|\leq1$ (rotate two
+independent real Gaussians of variances $(1\pm|\Re u|)/2$).
+Then $\mathbb E ab=u$, $\mathbb E a\bar b=-\Re u$, and
+$\Re a,\Re b$ are independent since their covariance vanishes.
+For a duration $h$ use the product Kraus density, with respect to the
+joint Gaussian law,
+\begin{equation}
+ \begin{gathered}
+ K_a(X)\otimes K_b(Y),\\
+ K_a(X)=\exp\left[\sqrt h\,aX-\tfrac h2(1+\mathbb E a^2)X^2\right].
+ \end{gathered}
+ \label{eq:krauspair}
+\end{equation}
+The second factor has the same definition with $b,Y$. Each modulus is
+a normalized local measurement depending only on the real part, since
+$2\,{\rm Var}(\Re a)=1+\Re\mathbb E a^2$. The parties exchange the two
+real outcomes, sample the imaginary parts conditionally by shared
+randomness and apply local phases. This includes degenerate Gaussians.
+To check the channel, evaluate one matrix element between eigenvalue
+pairs $(x,y)$ and $(x',y')$. Gaussian integration gives the multiplier
+\[
+ \begin{aligned}
+ &\exp h\Big[-\tfrac12\big((x-x')^2+(y-y')^2\big)\\
+ &\quad{}+\Re u\,(x-x')(y-y')+i\Im u\,(xy-x'y')\Big],
+ \end{aligned}
+\]
+exactly the scalar semigroup. Local measurement outcomes here are
+continuous. They can also be approximated by finite partitions, with
+tail truncation and local normalization on the finite spectra.
+
+Finally take the Lie product limit of all scalar channels and the local
+unitaries. This last step avoids any requirement that different
+observables of one party commute. It proves membership in the closure,
+without a claim of a fixed number of rounds for noncommuting lists.
+\end{proof}
+
+\subsection{An implementation with finitely many outcomes per step}
+
+There is a direct alternative to discretizing the Gaussian protocol.
+The following construction uses only signs and
+works on the full rectangular contraction \eqref{eq:complexcontract}.
+Denote the whitened local lists by $\mathsf A,\mathsf B$, discard null
+directions and set
+\[
+ D_A=(I-ZZ^\dagger)^{1/2},\qquad D_B=(I-Z^T\bar Z)^{1/2}.
+\]
+Use four independent vectors of unbiased real signs, $x,c$ of
+Alice's list length and $y,d$ of Bob's. Define
+\[
+ a=\frac{i}{\sqrt2}(x+Zy+D_Ac),\qquad
+ b=-\frac{i}{\sqrt2}(Z^Tx+y+D_Bd).
+\]
+Independence gives
+\[
+ \begin{gathered}
+ \mathbb E aa^\dagger=I,\qquad \mathbb E bb^\dagger=I,\\
+ \mathbb E ab^T=Z,\qquad \mathbb E ab^\dagger=-\Re Z .
+ \end{gathered}
+\]
+The real part of $a$ depends only on $(y,c)$, that of $b$ only on
+$(x,d)$. These pairs can therefore label separate local measurements.
+
+Write $R_A=\Re a\cdot\mathsf A$, $S_A=\Im a\cdot\mathsf A$, and
+similarly for Bob. For one step of duration $h$ Alice uses the
+measurement operators
+\[
+ (I+\sqrt h\,R_A)(I+h\,\mathbb E R_A^2)^{-1/2}
+\]
+relative to the uniform reference law of $(y,c)$. Averaging the
+squared moduli gives the identity exactly because $\mathbb E R_A=0$.
+Bob does the same with $(x,d)$. After exchanging outcomes they apply
+$e^{i\sqrt h S_A}$ and $e^{i\sqrt h S_B}$.
+Alice's resulting operator is
+$I+\sqrt h\,a\cdot\mathsf A+hL_A+O(h^{3/2})$. Completeness gives
+$\mathbb E(L_A+L_A^\dagger)=-\sum_j\mathsf A_j^2$.
+A deterministic local unitary of order $h$ cancels the anti-Hermitian
+part of $\mathbb E L_A$. The same argument applies to Bob.
+
+In the expansion of the joint channel the mixed terms for each
+pair $j,k$, divided by $h$, are
+\[
+ Z_{jk}\mathsf A_j\mathsf B_k\rho+
+ \bar Z_{jk}\rho\mathsf A_j\mathsf B_k-
+ (\Re Z_{jk})(\mathsf A_j\rho\mathsf B_k+\mathsf B_k\rho\mathsf A_j).
+\]
+These give exactly the Hamiltonian and cross noise in the whitened
+coordinates. The two local covariance identities give the local
+dissipators. The step error is $O(h^{3/2})$ in norm since the lists
+and outcome sets are finite. Iterating at fixed total time and
+letting $h\downarrow0$ proves the closure assertion directly.
+
+\paragraph{A two-axis check.}
+Take the Pauli lists $(\sigma_x,\sigma_y)$ and $(\sigma_y,\sigma_z)$,
+with $P=Q=I$ and $Z=.6\,\sigma_z+i\beta\sigma_x$, $\beta\ge0$.
+The singular values are $|.6\pm\beta|$ by multiplication. Thus
+the boundary is $\beta=.4$ even though both real and imaginary
+parts are individually strict contractions there. The transposed
+derivative on the span of the four Choi columns has least eigenvalue
+$.4-\beta$ because the columns are orthonormal. The accompanying
+\texttt{checks.py} tests this example and sums the $256$ local
+outcome pairs at $\beta=.35$.
+
+\subsection{Application to a ball with many branches}
+
+Expand each operator-valued mass density into an identity component and
+a finite list of Hermitian coefficients with real profiles $f_{a,j}$.
+For finitely many position branches these profiles can be taken from
+the span of the differences to any one reference branch. Suppose
+$f_{a,j}\in\mathcal H_{a,p}$. Form the joint Gram matrix $W$ and put
+$H=W_{AB}$, now a block. Let $C\ge1$ be a scalar noise multiplier.
+At $G=CW$ the contraction norm in \eqref{eq:complexcontract} is
+$\sqrt{1+C^{-2}}$ times the largest canonical correlation of the
+two spans. To see this, whiten the two Gram
+matrices on their supports. Each Euclidean unit vector then specifies
+a unit energy profile and the whitened cross block pairs them in
+the Newtonian inner product. Thus this norm is at most
+$\sqrt{1+C^{-2}}\,\kappa_p(s)$. If $G=CW+E$ with $E\succeq0$, the change in
+$M$ is $J E J$ with $J={\rm diag}(I,-I)$. It can only help positivity.
+Consequently
+\begin{equation}\label{eq:exclusion}
+ G\succeq CW,\qquad \kappa_p(s)\le \frac C{\sqrt{1+C^2}}
+ \quad\Longrightarrow\quad M\succeq0 .
+\end{equation}
+The corresponding unequal-ball criterion uses the norm in
+\eqref{eq:rect}. This excludes entanglement generation for any
+finite number of admissible branches and arbitrary local references.
+The extra noise may act on noncommuting observables, including
+observables with zero profiles. The two-branch construction at $G=CW$
+gives sharpness over the allowed class by \eqref{eq:test}.
+
+This reasoning permits piecewise continuous bounded generators and
+arbitrary local operations between stages, by step approximation and
+composition. All profiles must obey the support and moment conditions
+at each stage. A projection of a microscopic theory that leaks out of
+the chosen subspace requires separate error control. The finite-mode
+theorem makes no assertion about an unbounded kinetic generator.
+
+For clarity, one sufficient source of the noise ordering is the
+diffusive feedback constraint of \cite[App.~D, Eqs.~(79)--(84)]{LP}.
+In their normalization
+$J_{\rm LP}=G/4=D_0+L D_2 L^T$ and
+$S_{\rm LP}=-W/8=L D_1$ with $S_{\rm LP}$ symmetric. Congruence of
+their positive block,
+\[
+ \begin{aligned}
+ &\begin{pmatrix}I\\L^T\end{pmatrix}^{\!T}
+ \begin{pmatrix}D_0&D_1^T\\D_1&D_2\end{pmatrix}
+ \begin{pmatrix}I\\L^T\end{pmatrix}\\
+ &\quad=J_{\rm LP}+2S_{\rm LP}=(G-W)/4\succeq0 ,
+ \end{aligned}
+\]
+works in singular cases as well. This assumes a fixed completion of
+the \emph{whole} Newtonian matrix including self terms. Those terms
+are invisible to a two-qubit commutator. Complete positivity of the
+reduced dynamics alone allows $G=0$ at any $H$ and does not imply
+the ordering.
+
+\paragraph{Why measuring the phase cannot fix the self terms.}
+For a concrete example take, in common frequency units,
+\[
+ W=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
+ \widetilde W=\begin{pmatrix}6/5&1\\1&6/5\end{pmatrix}.
+\]
+Both matrices are positive and give $\omega=-1/4$. The two diagonal
+entries of the interaction drop out because $Z_a^2=I$. At
+$\Gamma=W$ the channel is separable for all times. At
+$\Gamma=\widetilde W$ it entangles since $\det\Gamma=11/25<1$.
+Even the displayed feedback block can be positive in the second
+case, with $L=I$, $D_0=D_2=\widetilde W/8$ and
+$D_1=-\widetilde W/8$. The second completion changes the presumed
+self interaction. It illustrates the need to identify the physical
+kernel independently when applying the geometric test. It gives no
+counterexample for dynamics with the stipulated full $W$.
+
+\subsection{How far outside the boundary?}\label{sec:multi-rate}
+
+Write $\mathcal N(\rho)=(\|\rho^{T_B}\|_1-\mathrm{tr}\rho)/2$ for
+negativity, including its homogeneous extension to subnormalized
+positive inputs. For measured coefficients one can quantify the violation without
+diagonalizing a dynamical map on a large reference space. For an
+ordinary state $\sigma$ of the two systems define
+\[
+ \begin{gathered}
+ m_j={\rm tr}(\sigma F'_j),\quad K_{jk}={\rm tr}(\sigma F'_jF'_k),
+ \quad V_\sigma=K-mm^T,\\
+ b(\sigma)=\max_{0\preceq T\preceq V_\sigma} -{\rm tr}(MT).
+ \end{gathered}
+\]
+Here $T$ is Hermitian and the covariance uses the ordered product.
+Denote by $r$ the maximum of $b$ over product states, and by $q$ its
+maximum over all states of the two systems. Both optimizations are
+semidefinite programs. For $q$, impose
+$\left(\begin{smallmatrix}K-T&m\\m^T&1\end{smallmatrix}\right)\succeq0$.
+For $r$, optimize over two independent local density matrices, use
+$K_A\oplus K_B$ in place of $K$, the two embedded local mean vectors
+as separate columns in place of $m$, and $I_2$ in place of 1. This
+implements $V_A\oplus V_B$ exactly, with no product constraint in
+the program. In both cases also require $T\succeq0$.
+
+\begin{proposition}[Initial rate and accumulated bound]\label{prop:mode-rate}
+With arbitrary local references, $r$ is the largest initial rate of
+negativity from a separable input. For a finite-dimensional experiment
+with bounded piecewise continuous coefficients and intervening local
+operations, including classical communication with outcomes averaged,
+\begin{equation}
+ \ln(1+2\mathcal N(t))\leq \ln(1+2\mathcal N(0))
+     +2\int_0^t q(u)\,du .
+ \label{eq:accumulatedN}
+\end{equation}
+If parameters are chosen adaptively, take a common pointwise upper
+bound on $q$ over all histories. This is an unconditional statement.
+\end{proposition}
+
+\begin{proof}
+For a purification $\psi$ of $\sigma$, compression of the transformed
+derivative to $\psi^\perp$ gives $D M D^\dagger$ with columns
+$(F'_j-m_j)\psi$ and $D^\dagger D=V_\sigma$. The trace of its negative
+part is $b(\sigma)$, by the polar decomposition and the variational
+formula $\operatorname{tr}(X_-)=\max_{0\preceq E\preceq I}
+-\operatorname{tr}(XE)$ for Hermitian $X$. For product purifications
+the initial state before partial transpose is physical, obtained by
+conjugating Bob's vector. Hence $r$ is attained and convexity extends
+the upper bound to all separable inputs.
+
+For the accumulated bound the input to the transformed map may be an
+arbitrary Hermitian matrix. For a frozen generator and pure inputs the trace norm after a step
+$h$ is $1+2h b(\sigma)+O(h^2)$, where $\sigma$ is the reduced state.
+Indeed the initial eigenvalue 1 is separated from 0 by a unit gap, so
+a unitary rotation of order $h$ eliminates the off-diagonal block to
+first order. The remainder is uniform by boundedness and compactness,
+since the Schmidt rank against any reference never exceeds the system
+dimension. A spectral decomposition now gives the induced Hermitian
+trace norm bound $1+2hq+O(h^2)$, also with a reference. Multiply over
+steps and take the limit for piecewise constant generators. Bounded piecewise
+continuous coefficients follow by step approximation in integrated
+operator norm and continuity of the propagator. The function $q$ is
+continuous in the coefficients by compact maximization of the trace
+of the negative part. The transposed versions of local instruments
+with outcomes retained as classical flags are completely positive and
+trace preserving when summed, thus contract this norm. Tracing out the
+flags can only reduce it further.
+\end{proof}

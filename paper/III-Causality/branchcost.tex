@@ -1,0 +1,235 @@
+\section{Signal size and the number of branches}
+\label{sec:effbranch}
+
+\subsection{Equally spaced displacement branches}
+
+Start from \eqref{eq:moments}. Write $x=g^2$ and extend the
+phase choices of Section~\ref{sec:three} to
+$N\ge3$ equally spaced phases, replacing $3$ by $N$ in the Fourier
+basis. Keep indices $0,1$ coherently. Let $F_N(x)$ denote the fidelity
+with $\Phi^-=(|00\rangle-|11\rangle)/\sqrt2$ when each side resets all
+other indices locally to zero.
+
+\begin{proposition}[Fixed ring size]\label{prop:fixedN}
+Fix $N\ge3$. As $d\downarrow0$, suppose
+$m=o(d^{(N-3)/(N-2)})$. At $x=((N-2)!\,d)^{1/(N-2)}$,
+\begin{equation}
+ F_N(x)-1/2
+  =\frac{N-2}{N-1}\big((N-2)!\big)^{1/(N-2)}
+        d^{(N-1)/(N-2)}\big(1+o(1)\big) .
+ \label{eq:Nlaw}
+\end{equation}
+In particular the best three-branch excess for this decoder is
+asymptotic to $d^2/2$, attained to leading order at $x=d$.
+\end{proposition}
+\begin{proof}
+The vacuum displacement on branch $r$ has amplitude
+$-\ii\sqrt{x}\,\ee^{-\ii\theta_r}$. For a vacuum input the output
+qubit is diagonal, since different Fourier indices correspond to
+orthogonal photon-number residues. Its excitation probability is
+\[
+ b_N(x)=\ee^{-x}\sum_{h\equiv N-1\ ({\rm mod}\ N)}\frac{x^h}{h!},
+ \qquad h\ge0 .
+\]
+Thus the vacuum excess is $-b_N(1-b_N)$.
+The matched covariance is $I/2+O(m)$ by \eqref{eq:blocks}.
+The linear coefficient in $x$ is exactly $d$ for every $N\ge3$
+by the Fourier calculation. On bounded $x$ intervals the second
+derivative of the difference from vacuum is $O_N(m)$ by the
+finite kernel \eqref{eq:probe}, with prefactor $N^{-2}$.
+Consequently
+\[
+ F_N(x)-1/2=dx-\frac{x^{N-1}}{(N-1)!}+O_N(mx^2+x^N).
+\]
+The displayed choice of $x$ maximizes the first two terms, and
+$mx^2=o(dx)$ by the hypothesis. Theorem~\ref{th:fixedchoices}
+will give the matching upper bound even without a ring restriction.
+\end{proof}
+
+\paragraph{Recovering a linear signal with a common flag.}
+We return to the ideal matched pair with $d=\Dstar$ and
+$m=O(\lambda d)$ and let the number of branches grow.
+Project locally onto Fourier indices $0,1$ without distinguishing
+them, and compare the success flags by classical communication. On
+failure of either projection both laboratories prepare $|0\rangle$.
+All trials count. The comparison can occur after the spacelike
+interactions. At any fixed $x>0$, for
+\begin{equation}
+ N=\left\lceil\frac{c_0\lambda}{\ln\lambda}\right\rceil,\qquad
+ c_0>\pi,
+ \label{eq:Nchoice}
+\end{equation}
+the probability of joint success tends to $\ee^{-2x}$ and the
+unconditional fidelity excess is
+\begin{equation}
+ x\,\ee^{-2x}d+o(d).
+ \label{eq:commonflag}
+\end{equation}
+In particular $x=1/2$ gives $d/(2\mathrm e)+o(d)$.
+The accepted excess is $xd+o(d)$ since replacing both outputs
+on failure contributes exactly zero excess.
+
+To verify this claim it suffices to compute the four-by-four
+unnormalized joint success block. Its low Fourier coefficients can be
+expanded uniformly in $V-I/2$ to first order with error
+$O_x(\lambda^2 d^2)=o(d)$. Indeed each entry after projection is
+an average of $N^4$ scalar exponentials times unit phases, and the
+lengths of the displacement vectors are bounded independently of $N$.
+At vacuum the state and its first covariance derivatives can be
+evaluated on low number states as follows. In the first-order
+expansion of the Gaussian characteristic function one may use
+\begin{align*}
+ |00\rangle\langle00|
+ &+p\big(|10\rangle\langle10|+|01\rangle\langle01|
+                          -2|00\rangle\langle00|\big)\\
+ &+\left(m|11\rangle\langle00|+n|01\rangle\langle10|
+       +\frac{l|20\rangle+\bar l|02\rangle}{\sqrt2}\langle00|
+       +\mathrm{h.c.}\right).
+\end{align*}
+For example, substituting
+$\ee^{\alpha a^\dagger-\bar\alpha a}
+ =\ee^{-|\alpha|^2/2}\ee^{\alpha a^\dagger}\ee^{-\bar\alpha a}$
+in both modes gives the vacuum Gaussian times a polynomial of degree
+at most two. The constant and quadratic terms agree by normalization
+and the moments \eqref{eq:moments}, proving the asserted first-order
+substitution.
+
+For an input number $k=0,1,2$ and a retained index $j=0,1$,
+each possible final number $h$ in the field obeys $h\equiv k-j\bmod N$.
+Define the Poisson residue weights
+\[
+ w_r=\ee^{-x}\sum_{h\ge0,\ h\equiv r\bmod N}\frac{x^h}{h!}.
+\]
+For $N\ge5$ let $G_N(x)$ be the unconditional excess with the common
+flag. The subscript here counts branches. We claim the finite estimate
+\begin{align}
+ G_N(x)={}&x(w_0-w_{-1})^2d-w_0 w_{-1}\nonumber\\
+ &-px\big(w_{-2}w_0+w_1w_{-1}-2w_0w_{-1}\big)+R_N,
+ \qquad |R_N|\le48x^2m^2 .
+ \label{eq:ring}
+\end{align}
+
+To compute the linear terms let $K_j$ denote the Fourier amplitudes
+as before. Their squared norms on vacuum are $w_{-j}$. On one
+photon they are $t_{1-j}$ where
+\[
+ t_r=xw_r+(1-2x)w_{r-1}+xw_{r-2},\qquad
+ \langle0|K_0^\dagger K_1|1\rangle
+     =\ii\sqrt x(w_{-1}-w_0).
+\]
+Indeed the displaced one-photon amplitude at $h$ is the displaced
+vacuum amplitude times $\ii(h-x)/\sqrt x$ at phase zero. Summing
+over the residue class proves both identities. In the retained block
+the coherence $|11\rangle\langle00|$ at first order is therefore
+$-x(w_0-w_{-1})^2m$. Each single-excitation population to the same
+order is
+\[
+ (1-2p)w_0w_{-1}+p(t_0w_0+t_1 w_{-1}).
+\]
+The terms in $l,n$ cannot contribute by the number selection rule.
+Combining these expressions gives \eqref{eq:ring} to first order.
+
+Here is a bound on the remainder. Write $D=V-I/2$ and let
+$Y=\ell_s-\ell_t$ under independent uniform choices of all four
+indices. Each Fourier entry is an average of scalar exponentials
+times unit phases. Taylor expansion in $D$ gives absolute remainder
+at most $x^2\mathbb E(Y^t D Y)^2/8$, since the modulus along the
+covariance segment is at most one. For each laboratory $Y$ is the
+difference of two independent vectors of length $\sqrt2$ at uniform
+polygon vertices. For $N\ge5$ their moments through order four agree
+with the circle averages by summing roots of unity. Thus each local
+difference has covariance $2I$ and fourth moment tensor
+$3(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+
+\delta_{il}\delta_{jk})$. Independence gives
+\[
+ \mathbb E(Y^t D Y)^2
+ \le 4(\operatorname{tr}D)^2+8\operatorname{tr}(D^2)\le192m^2 .
+\]
+In the first inequality the excess of the right side is the sum
+of $(\operatorname{tr}D_{aa})^2+2\operatorname{tr}(D_{aa}^2)$
+over the two local blocks. For the second,
+$\operatorname{tr}D=4p$ and
+$\operatorname{tr}(D^2)=2d^2+2(2p+d)^2+8|l|^2\le16m^2$ by
+\eqref{eq:blocks}. The absolute coefficients of the fidelity witness
+sum to two, proving the bound on $R_N$.
+
+Under \eqref{eq:Nchoice}, $w_{-1},w_{-2}\le
+\exp[-N\ln N+O_x(N)]=o(d)$ by the Poisson tail and
+\eqref{eq:delta}. Also $w_0\to\ee^{-x}$ and $m^2=o(d)$ by
+\eqref{eq:slope}. This proves \eqref{eq:commonflag}. The limiting
+success probability comes from the two vacuum amplitudes, since
+all four diagonal entries approach their vacuum values uniformly
+in $N$ by \eqref{eq:probe}.
+
+\paragraph{Finite strengths with unequal registers.}
+The formulas above also give a bound for two rings with local
+reset, without any exchange of flags. Let their counts be $a,b\ge3$,
+their squared radii $x,y$, and put $E_x=x^{a-1}/(a-1)!$,
+$E_y=y^{b-1}/(b-1)!$. Assume $x+E_x,y+E_y\le1$.
+For $d\ge d_-$ and $m\le m_+$ the excess obeys
+\begin{align}
+ F-\tfrac12\ \ge{}&\tfrac12 d_-(x+y)-\tfrac12(E_x+E_y)
+                     -144m_+^2(x+y)^2 \nonumber\\
+ &-m_+\big[(x+y)/2-\sqrt{xy}(1-x-E_x)(1-y-E_y)\big].
+ \label{eq:finitelocal}
+\end{align}
+
+To see this write $e_x=w_{-1}(x)$ for the local vacuum excitation
+with modulus $a$ and $t_x=t_0(x)$ for the excitation on one photon.
+Use the corresponding quantities at $y$ with modulus $b$.
+For target $\Phi^-$ the excess is minus the real $11,00$ coherence,
+plus the double-excitation probability, minus half the sum of
+the two excitation probabilities. At vacuum it is at least
+$-(e_x+e_y)/2$. The first-order covariance contribution is
+\begin{align*}
+ &m\sqrt{xy}\,(w_0(x)-e_x)(w_0(y)-e_y)\\
+ &\quad-p\big[(1/2-e_y)(t_x-e_x)+(1/2-e_x)(t_y-e_y)\big].
+\end{align*}
+Indeed the Fourier selection rule eliminates $l,n$ for all
+$a,b\ge3$. The single-site excitation effect connects equal
+residues, and the coherence needs a change of one in the same
+direction at both sites. We have $e_x\le E_x$ by the Poisson
+factorial moment, $w_0(x)\ge1-x$, and
+$t_x-e_x=x(w_0+w_{-2}-2w_{-1})\le x$. The factors $1/2-e_x$
+are nonnegative since $x\le1$ and $a\ge3$. The same bounds hold
+at $y$. Substitute $p=m-d$.
+
+For the remainder, the squared length of one site's difference
+vector is $4x(1-\cos\theta)$ for a uniform angle difference.
+Its first two moments are $4x,24x^2$ for every $a\ge3$.
+Thus $\mathbb E\|Y\|^4\le24(x+y)^2$ for the combined difference,
+now including the radii. Since $\|V-I/2\|\le4m$, Taylor expansion
+as for \eqref{eq:ring} costs at most $48m^2(x+y)^2$ per Fourier
+entry, including either marginal. The four coefficients have
+absolute sum three. This proves \eqref{eq:finitelocal}.
+
+\paragraph{Reproducing the finite table.}
+Use the final column of Table~\ref{tab:signal} as $d_-$ and its
+upper bound on $m$ as $m_+$. For $3\times3$ take $x=y=d_-$.
+For $3\times4$ put $r=m_+/(m_+-d_-)$ and take
+$x=(1+r)d_-$, $y=r^2x$. For $4\times4$ take $x=y$ equal,
+in row order, to $.025,7.7\,10^{-5},6.76\,10^{-9},1.76\,10^{-14},
+9.79\,10^{-22}$. With a common flag take $x=1/2$ and use
+\eqref{eq:ring} with $w_0\ge\ee^{-1/2}>0.60653$ and
+$w_{-r}\le 2^{-(N-r)}/(N-r)!$ for $r=1,2$ by factorial moments.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Strict lower bounds on unconditional Bell fidelity excess
+ for the ideal pair. The first three designs use local reset only.
+ The last design uses $N$ branches on each side and compares flags.
+ These guarantees do not order the finite optima.}
+ \label{tab:finite}
+ \small
+ \begin{tabular}{@{}rrrrrr@{}}
+ \toprule
+ $\xi$ & $3\times3$ & $3\times4$ & $4\times4$ & $N$ & $G_N(1/2)$\\
+ \midrule
+ $2.1$&$1.10\,10^{-7}$&$3.59\,10^{-7}$&$7.07\,10^{-6}$&$8$ &$6.64\,10^{-5}$\\
+ $3$  &$4.41\,10^{-18}$&$1.19\,10^{-17}$&$1.52\,10^{-13}$&$12$&$5.34\,10^{-10}$\\
+ $5$  &$2.61\,10^{-34}$&$6.16\,10^{-34}$&$1.03\,10^{-25}$&$17$&$3.48\,10^{-18}$\\
+ $8$  &$1.22\,10^{-56}$&$2.69\,10^{-56}$&$1.84\,10^{-42}$&$24$&$2.41\,10^{-29}$\\
+ $12$ &$1.15\,10^{-85}$&$2.45\,10^{-85}$&$3.13\,10^{-64}$&$33$&$8.73\,10^{-44}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}

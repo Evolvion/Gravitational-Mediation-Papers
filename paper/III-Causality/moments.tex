@@ -1,0 +1,326 @@
+\section{Pulse bounds and the electric comparison}
+\label{app:moments}
+
+This appendix proves Propositions~\ref{prop:pulse}
+and~\ref{prop:electric}. We first give a finite-strength bound for
+the raw linear forms. Then we derive the local and cross moments,
+control the effect of smoothing and evaluate the witness.
+
+\subsection{Comparison with vacuum at the same commutator}
+
+Suppose the two forms have identical local moments
+$P_s=\av{a^\dagger a}\le p_+$, $Q_s=\av{aa^\dagger}\le q_+$
+and real $M_s=\av{ab}$ with $M_s-P_s\ge d_0>0$.
+Here and below the subscript $s$ denotes smoothing.
+Cauchy--Schwarz gives $M_s^2\le P_sQ_s$, hence the raw commutator
+$C_s=Q_s-P_s$ is positive. Define
+\[
+ B=2p_++2\sqrt{p_+q_+},\qquad
+ W=\sqrt{(3q_++6B)^2+4q_+^2},\qquad x=g^2 .
+\]
+Then the three-branch decoder obeys
+\begin{equation}
+ F_{\Phi^-}-\tfrac12\ \ge\
+ xd_0-x^2\big(q_+^2/2+9BW\big).
+ \label{eq:pulsebound}
+\end{equation}
+
+Indeed, in raw quadratures $(a+a^\dagger)/\sqrt2$ and
+$(a-a^\dagger)/(\ii\sqrt2)$ and similarly for $b$,
+$\|V-C_s I/2\|_{\rm op}\le B$. The local anomalous moments and
+$M_s$ are bounded by $\sqrt{p_+q_+}$, and
+$|\av{a^\dagger b}|\le p_+$. Each local block deviation and
+cross block therefore has norm at most $B/2$. In \eqref{eq:probe}
+use $C_s\Omega$ for the commutator matrix. The squared length
+of each branch vector is four and that of a difference is at
+most twelve. Thus the exponent $z$ and the reference exponent
+$z_0$ for covariance $C_s I/2$ satisfy
+\[
+ |z-z_0|\le6B,\qquad \max(|z|,|z_0|)\le W .
+\]
+The derivative of $\ee^{xz}-1-xz$ in the left half-plane has
+modulus at most $x^2|z|$. After division by nine the difference
+of the entrywise remainders is bounded by $6x^2BW/9$. Multiplying
+by nine for the Frobenius norm, by three for the trace norm and
+by $1/2$ for the witness norm gives $9x^2BW$. The linear excess
+over the reference slope is at least $xd_0$. For the reference
+vacuum the selected Fourier index requires at least two quanta
+of a Poisson variable of mean $xC_s$, as in
+Appendix~\ref{sec:effbranch}. Its false-excitation cost is at most
+$(xC_s)^2/2$ by the second factorial moment. This proves
+\eqref{eq:pulsebound} even for large commutator and local squeezing.
+
+\subsection{Polarization and sign of the cross moment}
+
+Put $\mu=\hat k_z$ for the propagation direction and fix
+$\|\mathsf D\|_F=\sqrt2$. Projecting into the transverse traceless
+gravitational or transverse electric modes gives the respective
+powers
+\[
+ 2-2|\mathsf D\hat k|^2+\tfrac12(\hat k^t\mathsf D\hat k)^2,
+ \qquad |\mathsf D\hat k|^2-(\hat k^t\mathsf D\hat k)^2.
+\]
+For example, for the tensor in \eqref{eq:source} the two ingredients
+after azimuthal averaging are $1-\mu^2$ and $(1-\mu^2)^2/2$.
+Introduce densities of unit integral on $[-1,1]$,
+\[
+ p_2=\tfrac5{32}(1+6\mu^2+\mu^4),\qquad
+ p_1=\tfrac58(1-\mu^4),\qquad
+ p_0=\tfrac{15}{16}(1-\mu^2)^2 .
+\]
+Rotations about $z$ and reflection separate the two transverse
+components, the $xz,yz$ pair and the axial component. Substitution
+into the power formulas gives the normalized angular laws
+\[
+\begin{array}{c|cc}
+ \text{representative tensor} & \text{gravity}&\text{electric}\\ \hline
+ \diag(1,-1,0) &p_2&p_1\\
+ \mathsf D_{xz}=\mathsf D_{zx}=1 &p_1&p_2-\tfrac32p_1+\tfrac32p_0\\
+ \diag(1,1,-2)/\sqrt3 &p_0&3p_1-2p_0
+\end{array}
+\]
+with other entries zero in the middle row. Polarization gives
+the corresponding bilinear forms for unequal real tensors.
+
+For $v=(w-w')/\xi_p$, the spacelike kernels in order $2,1,0$ are
+\begin{equation}
+ \frac{120}{\xi_p^6}
+ \left(\frac{1+6v^2+v^4}{(1-v^2)^5},\
+       -\frac{1+v^2}{(1-v^2)^4},\
+       \frac1{(1-v^2)^3}\right).
+ \label{eq:angular}
+\end{equation}
+One derivation integrates
+$k^5\ee^{-\ii k(w-w'-\ii0)}\ee^{\ii k\xi_p\mu}$
+first for $\Im(w-w')<0$ and then integrates the degree-four angular
+polynomial. Equivalently, insert
+$-120\,\xi_p^{-6}(v-\mu-\ii0)^{-6}$ into each angular integral
+and integrate by parts five times, leaving only endpoints.
+The middle sign is essential. For each of the three laws define
+$M_j$ by integrating the sign-corrected kernel against
+$h_\beta(w)h_\beta(w')$. The sign-corrected kernels in
+\eqref{eq:angular} equal
+\[
+ (120/\xi_p^6)\,\mathbb E\exp[Z(w-w')/\xi_p],\qquad
+ Z=r\mu ,
+\]
+where $r$ is independent of $\mu$ with unit-rate gamma law of shape
+six and $\mu$ has density $p_j$. Integrating $r$ first gives
+$(1-\mu v)^{-6}$ inside the angular average, recovering
+\eqref{eq:angular} in magnitude. Since
+$h_\beta(-w)=\overline{h_\beta(w)}$, the two time integrals give
+an absolute square. In particular $M_j\ge0$.
+
+\subsection{Local moments before smoothing}
+
+Set $q_0=2\beta$, $z_0=\ee^{\pi q_0}$ and use the Fourier convention
+of Appendix~\ref{app:source}. The line occupation and reverse
+occupation use $|\widehat h_\beta(-k)|^2$ and
+$|\widehat h_\beta(k)|^2$, respectively, integrated with $k^5\dd k$.
+Call the corresponding $k^6\dd k$ integrals $P_6,Q_6$.
+To evaluate both pairs put $w=\tanh y$. For power $r-1$ the local
+time kernel becomes $\Gamma(r)[\ii\sinh(y-y'-\ii0)]^{-r}$
+on the profile $\cosh^{r-2}y\,h_\beta(\tanh y)$. Its occupation
+density in clock frequency $p$ is
+\[
+ \frac{D_r(p)}{\ee^{\pi p}-(-1)^r},\qquad
+ D_6=p(p^2+4)(p^2+16),\quad D_7=(p^2+1)(p^2+9)(p^2+25).
+\]
+These weights follow from the simple and double pole transforms
+by applying $-\partial_y^2+r^2$ to raise $r$ by two
+\cite[interval clock]{Diamonds}. For $r=6,7$ the respective profiles
+are $\operatorname{sech}^2 y\,\ee^{\ii q_0 y}$ and
+$\operatorname{sech} y\,\ee^{\ii q_0 y}$. Their transforms are
+\[
+ A_6(p)=\frac{\pi(p-q_0)}{\sinh[\pi(p-q_0)/2]},\qquad
+ A_7(p)=\frac{\pi}{\cosh[\pi(p-q_0)/2]} .
+\]
+Integrate $|A_r(p)|^2$ or $|A_r(-p)|^2$ against the displayed
+density on $\R$. For a polynomial $F$ let
+\[
+ \mathcal O_{\mp}(F)=\int_0^\infty
+       \frac{F(t)-F(-t)}{\ee^{\pi t}\mp1}\dd t,\qquad
+ F_q(t)=F(q_0+t).
+\]
+The integrals of $t^j/(\ee^{\pi t}-1)$ for $j=1,3,5,7$ are
+$1/6,1/15,8/63,8/15$. The Fermi values multiply these by $1-2^{-j}$.
+
+For $F(p)=D_6(p)(p-q_0)^2$ the result is
+\begin{align*}
+ C&=4\pi\mathcal O_-(F_q'),\qquad Q=C+P,\\
+ P&=\frac{C}{z_0-1}+\frac{4\pi^2z_0}{(z_0-1)^2}
+ \left[\int_0^{q_0} F(t)\dd t+\mathcal O_-(F)-\mathcal O_-(F_q)\right].
+\end{align*}
+For $F=D_7$ the result becomes
+\begin{align*}
+ S&=4\pi[F(q_0)+\mathcal O_+(F_q')],\qquad Q_6=S-P_6,\\
+ P_6&=-\frac{S}{z_0-1}+\frac{4\pi^2z_0}{(z_0-1)^2}
+ \left[\int_0^{q_0} F(t)\dd t+\mathcal O_+(F_q)\right].
+\end{align*}
+For a derivation write $B_\mp(t)=1/(\ee^{\pi t}\mp1)$.
+The squared transforms are $-4\pi(p-q_0)^2B_-'(p-q_0)$ and
+$-4\pi B_+'(p-q_0)$. Differentiate the partial fraction identity
+\[
+ B_-(p)B_-(p-q_0)=
+ \frac{B_-(p-q_0)-z_0 B_-(p)}{z_0-1}
+\]
+and its Fermi counterpart with reversed numerator in $q_0$ before
+multiplying by $F$. The polynomial factors remove the apparent
+Bose poles. Split each thermal factor into its negative-half-line
+step and odd remainder. Integrating the derivative by parts gives
+the finite interval and the $F(q_0)$ contribution for $r=7$.
+
+At $q_0=4.7$ this yields $P_6<.407$ and $Q_6<478142$. The
+local anomalous moment $l=\av{aa}$ uses $A_6(p)A_6(-p)$ with
+$D_6(p)\coth(\pi p/2)$ for $p>0$. Bound the hyperbolic cotangent
+by $1+2/(\pi p)$ and each transform by
+$2(1+\pi|p\mp q_0|)\ee^{-\pi|p\mp q_0|/2}$.
+Integration on the two sides of $q_0$ yields $|l|<1.3$.
+
+\subsection{Rational cross bounds}
+
+The beta integral and integration by parts in \eqref{eq:pulse}
+give
+\[
+ N_\beta=\frac{128\pi\beta\prod_{j=1}^3(\beta^2+j^2)}
+                  {7!\sinh\pi\beta},\qquad
+ b_j=\frac{\ii^{-j}}{N_\beta}\int w^j h_\beta(w)\dd w ,
+\]
+\[
+ b_0=1,\quad b_1=q_0/8,\qquad
+ (j+8)b_{j+1}=q_0 b_j-j b_{j-1}.
+\]
+Thus the $2n$-th moment of the time difference divided by
+$N_\beta^2$ is
+$(-1)^n\sum_{k=0}^{2n}(-1)^k\binom{2n}{k} b_k b_{2n-k}$.
+In the sign-corrected kernels in \eqref{eq:angular}, the coefficients
+of $v^{2n}$ after removing $120/\xi_p^6$, now ordered $0,1,2$,
+are
+\[
+ \frac{(n+1)(n+2)}6\,(3,\ 2n+3,\ 2n^2+6n+3).
+\]
+Use the terms $0\le n<130$. For the unnormalized absolute moment
+set $r=w-w'\ge0$, $u=1-w$ on one half of the integration square.
+Then $|h_\beta(w)h_\beta(w')|\le64u^3(2-r-u)^3$.
+Two beta integrals and reflection give
+\[
+ \iint |h_\beta(w)h_\beta(w')|\,|w-w'|^{2n}\dd w\,\dd w'
+ \le128\cdot256\cdot36\,4^n\frac{(2n)!}{(2n+8)!}.
+\]
+Including each kernel coefficient and $\xi_p^{-2n}$, consecutive
+majorants have ratio at most $4/\xi_p^2<1$ by substitution.
+The first omitted majorant divided by $1-4/\xi_p^2$ suffices
+at both $2.1$ and $2.058$. The rational calculation in
+\texttt{pulse\_certificate.py} uses Machin's identity with alternating series for
+$\pi$, and the degree-$135$ exponential series with tail at most
+$2x^{136}/136!$ for $0<x\le22$. These steps give the point moments
+in Table~\ref{tab:pulse} and the bounds used below.
+
+\subsection{Smooth spatial and temporal support}
+
+Radial averaging of a free massless wave equals time averaging
+by the projected position in light-travel units, since a spherical
+mean of radius $a$ has multiplier $\sinc(ka/(cT_p))$. Together
+with the time bump this gives an even shift $Y$ with
+\[
+ |Y|\le\rho=.021,\qquad
+ \operatorname{Var}(Y)\le .01^2+.011^2/3<\sigma^2,\qquad
+ \sigma=.012 .
+\]
+The real Fourier multiplier $b(k)=\mathbb E\cos(kY)$ obeys
+$0\le1-b(k)^2\le\min(1,\sigma^2 k^2)\le\sigma k$.
+Consequently
+\[
+ P-\sigma P_6\le P_s\le P,\qquad
+ Q-\sigma Q_6\le Q_s\le Q,\qquad
+ |l_s-l|\le\sigma\sqrt{P_6Q_6}
+\]
+by Cauchy--Schwarz. In the positive Laplace representation the
+cross factor is multiplied by
+$\mathbb E\cosh[Z(Y-Y')/\xi_p]$ for independent shifts. This
+is at least one. For each even power $2n\ge2$,
+$\mathbb E|Y-Y'|^{2n}\le2\sigma^2(2\rho)^{2n-2}$.
+Use $\cosh(2\rho Z/\xi_p)\le\exp(2\rho r/\xi_p)$ and rescale
+the gamma variable. With $\gamma=\sigma^2/(2\rho^2)=8/49$,
+\begin{equation}
+ M_j(\xi_p)\le M_{j,s}\le
+ (1-\gamma) M_j(\xi_p)+\gamma M_j(\xi_p-2\rho).
+ \label{eq:smooth}
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pulse}]
+At $\beta=2.35$ the bounds above give $M_{2,s}-P_s>.07898$,
+$P_s<.13463$ and $Q_s<48428$. Substitution of these three bounds
+into \eqref{eq:pulsebound} at $x=2.765\times10^{-11}$ gives
+the stated excess. For $\beta=3.36$ the corresponding values
+$d_0=.0186$, $p_+=.00189$ and $q_+=193000$ at
+$x=4.93\times10^{-13}$ give the first row of Table~\ref{tab:pulse}.
+\end{proof}
+
+\subsection{Electric alternatives}
+
+\begin{proof}[Proof of Proposition~\ref{prop:electric}]
+At $\beta=3.36$ the point values satisfy $M_1>.0081498$,
+$P<.0018871$, $Q<192940$. Reverse the sign at one site.
+Equations~\eqref{eq:smooth} and \eqref{eq:pulsebound} give the
+claimed positive excess for the electric field alone.
+
+At $\beta=2.35$ the same calculations give
+\[
+ \begin{gathered}
+ .1297<P_s<.13463,\qquad Q_s>42000,\qquad |l_s|<6.6,\\
+ M_{0,s}<.0841,\quad M_{1,s}<.108,\quad M_{2,s}<.2226 .
+ \end{gathered}
+\]
+The three signed electric cross eigenvalues from the polarization
+table are $-M_{1,s}$, $M_{2,s}+\tfrac32(M_{1,s}+M_{0,s})$ and
+$-3M_{1,s}-2M_{0,s}$. The latter two have absolute value below
+$.511$. Normalize each source tensor to Frobenius norm $\sqrt2$.
+Writing $u,v$ for their fractional off-axis norms, the cross moment
+satisfies
+\[
+ |M_E|\le .108\sqrt{(1-u^2)(1-v^2)}+.511uv
+       \le .96(.108)+.04(.511)<.1242
+\]
+when $u,v\le.20$, by the arithmetic-geometric mean inequality.
+
+Time reflection and the even angular distributions give real moments.
+The local covariances are identical, so balanced sum and difference
+coordinates split $V^\Gamma$ into two blocks. Their traces are
+positive and, writing $n_s=\av{a^\dagger b}$ with $|n_s|\le P_s$,
+\[
+ \det V^\Gamma_\pm-C_s^2/4
+ =(P_s\pm M_E)(Q_s\pm M_E)-|l_s\pm n_s|^2
+ >180 .
+\]
+The last comparison uses
+$(.1297-.1242)(42000-.1242)-(6.6+.13463)^2>180$.
+Thus both blocks satisfy the uncertainty test, making the pair
+PPT. Local processing preserves PPT. For two qubits this excludes
+entanglement \cite{HHH}.
+
+Finally the pure $xz$ orientation gives the second eigenvalue,
+strictly greater than $M_{2,s}$. The same local upper bounds
+and $d_0=.07898$ apply, proving the last claim.
+\end{proof}
+
+When the transverse gravitational components point in the same
+direction at A and B, a $.20$ bound on the off-axis norm fractions
+leaves gravitational cross moment at least
+$.96 M_2-.04\max(M_{1,s},M_{0,s})$. At $g_G^2=2.30\times10^{-11}$
+this still guarantees an excess above $7.6\times10^{-13}$.
+
+\paragraph{Independent electric admixture.}
+Suppose both fields are present and independent, in the original
+transverse orientation at both sites, with equal electric magnitudes
+and either relative sign. For $r=g_E^2/g_G^2\le.10$ the combined
+linear form has margin at least
+$.07898-r(.13463+.1234)$ using the looser electric bound at $2.058$.
+Multiply both local upper bounds by $1+r$. At
+$g_G^2=1.5\times10^{-11}$, \eqref{eq:pulsebound} gives
+$F_{\Phi^-}-1/2>3.9\times10^{-13}$. Equation~\eqref{eq:charge}
+translates this sufficient tolerance to
+$|Q_*/I_*|\lesssim5.45\times10^{-11}\ {\rm C/kg}$, or
+$|Q_*|$ of order $1.16\times10^{-24}\ {\rm C\,m^2}$ at
+$T_p=1$ ns. This tolerance applies only to the specified
+electric quadrupole.

@@ -1,0 +1,357 @@
+\section{Duration bounds and explicit density profiles}\label{app:w-profiles}
+\subsection{Endpoint energy across an empty slab}
+For each laboratory $a\in\{A,B\}$ let $f_a$ be the signed difference
+of the endpoint densities. Set $Q=\hbar\|f_A\|_N\|f_B\|_N/G_N$.
+Use transverse coordinates $r$, depth $z\ge0$ behind each slab face
+and a transverse unit vector $e_\phi$. Put
+\[
+ F_a(v,\phi)=\int e^{-vz+iv e_\phi\cdot r}\,df_a,\qquad
+ S_a(v)=\int_0^{2\pi}|F_a(v,\phi)|^2\,\frac{d\phi}{2\pi}.
+\]
+The transverse Fourier representation of the Newton kernel gives,
+for $w(v)=\sqrt{S_A(v)S_B(v)}$,
+\[
+  \int_0^\infty w(v)\,dv\le Q,\qquad
+  k Q\le\int_0^\infty e^{-gv}w(v)\,dv .
+\]
+Indeed, pairing each difference with its mirror in its own facing
+plane gives $\int S_a\le\hbar\|f_a\|_N^2/G_N$ by energy
+Cauchy--Schwarz. If needed, displace the mirror by a positive amount
+first and pass to the limit by monotone convergence
+\cite[proof of Theorem 5.1]{Sperzel}. The second bound uses angular
+Cauchy--Schwarz in the cross term.
+
+Couple the positive mass endpoints, normalized to probability.
+For a pair of points the squared modulus of the exponential
+difference has angular mean $b^2+c^2-2bcJ_0(v|\Delta r|)$ with
+$b,c\in[0,1]$. Averaging the squared modulus of three plane waves
+at the vertices of an equilateral triangle gives $3+6J_0(t)\ge0$.
+Jensen's inequality therefore gives $S_a(v)\le3m_a^2$.
+If a transport plan has weighted squared displacement
+$H_a^2=\mathbb E[(\Delta z)^2+|\Delta r|^2/2]$, integrate the
+derivative of the exponential along the straight segment instead.
+Angular averaging gives $S_a(v)\le m_a^2 H_a^2v^2$.
+
+Thus $w(v)\le Mv^{n-1}$ with either $(n,M)=(1,3m_A m_B)$ or
+$(3,m_A m_B H_A H_B)$. Subject to this cap and total weight $Q$,
+the largest possible damped integral fills the interval from zero
+to $(nQ/M)^{1/n}$. Subtract the endpoint value of the decreasing
+exponential to see the sign of the improvement on either side.
+Consequently
+\[
+ k\le F_n(x)=n\int_0^1 t^{n-1}e^{-xt}\,dt,\qquad
+ x=g(nQ/M)^{1/n},\qquad \frac{G_NQT}{\hbar}=LY .
+\]
+The last equality uses the normalized endpoint coordinates.
+The case $n=1$ gives \eqref{eq:w-time}. For the minimal example,
+$C=1$, $k=.999$ and $j=40$, Taylor's quadratic majorant for
+$e^{-xt}$ gives $F_3(.00133405)<.999$ and hence
+\[
+  T>1.609\,10^{11}\frac{\hbar g^3}{G_Nm_A m_B H_A H_B}.
+\]
+This stronger estimate requires transport information and concerns
+the specified endpoints. The observed Bell score alone cannot fix
+their overlap or their spans.
+
+\subsection{Proof of Proposition~\ref{prop:volume}}
+\paragraph{The branch profiles.}
+Write $R=2$ mm, center separation $sR$ with $s=2.0005$, $\epsilon=1/40000$ and $l=1-\epsilon$.
+Use uniform radial probability $dr/\epsilon$ on $r\in[l,1]$ in
+units of $R$. The layer is $50$ nm thick. Let $z$ denote the
+polar cosine towards the other ball. Relative to $d\Omega/(4\pi)$
+the spherical Poisson kernel is
+\[
+  P_t(z)=\frac{1-t^2}{(1-2tz+t^2)^{3/2}}
+        =\sum_{n\ge0}(2n+1)t^n P_n^{\rm Leg}(z).
+\]
+Here $c$ denotes a mixing fraction. Use the angular probability density $F_c=(1-c)F_0+cF_1$ with
+\[
+ F_0=P_{.88},\qquad F_1=\tfrac89P_{.99}+\tfrac19 P_0,\qquad
+ 0\le c\le1 .
+\]
+Its first Legendre moment is $.88$ at every $c$. Its physical
+density is $M F_c/(4\pi R^3 r^2\epsilon)$. Using the pole maxima
+$(1+t)/(1-t)^2$ gives the stated upper bound.
+
+For Alice, in order of increasing coordinate, use
+$c=(1-.17634886)/2,(1+.17634886)/2$. For Bob use
+$c_j=1/2+.99262548(j/47-1/2)$ for $0\le j<48$. Their input
+amplitudes and the two local settings are exactly the $N=48,m=4$
+row of Table~\ref{tab:w-scales}, with $\tan(\theta/2)=2/9$. The measurement basis
+is fixed by the \emph{nominal} grid, including when actual spans vary.
+
+\paragraph{Integrated energies.}
+Let $E,H$ be the self and cross energies of the two differences
+$F_1-F_0$, in units $G_NM^2/R$. Use
+\[
+ (t_i)=(.99,0,.88),\qquad (a_i)=(8/9,1/9,-1).
+\]
+At radii $r,r'$ the self integrand from the spherical addition
+formula is
+\[
+ \frac{1}{\max(r,r')}\sum_{i,j}
+ \frac{a_i a_j}{1-t_it_j\min(r,r')/\max(r,r')}.
+\]
+The cross integrand is $\sum_{i,j}a_i a_j/(s-t_i r-t_j r')$.
+Indeed a shell with angular density $P_t$ acts at exterior points
+as a unit point mass at axial distance $tr$ from its centre, by its
+Legendre moments. Both evaluations converge absolutely.
+
+For an exact check let $z_{ij}=t_i t_j$ and
+$b_{ij}=\epsilon z_{ij}/(1-z_{ij})$. Integrating over the ratio
+$u$ of smaller to larger radius gives the weight
+$2(1-l/u)/\epsilon^2$ on $[l,1]$ in the self expression. In the
+partial fraction decomposition of $(1-l/u)/(1-z_{ij}u)$, the
+term $-l/u$ cancels since $\sum_i a_i=0$. Hence
+\[
+ E=\frac2\epsilon\sum_{i,j}a_i a_j(1+b_{ij})
+                  \sum_{n\ge0}\frac{(-b_{ij})^n}{n+1}.
+\]
+For $H$, expand from the two outer radii with $d_{ij}=s-t_i-t_j$.
+The corresponding integral is
+\[
+ H=\sum_{i,j}\frac{a_i a_j}{d_{ij}}
+ \sum_{n\ge0}\left(\frac{-\epsilon}{d_{ij}}\right)^n
+ \sum_{p=0}^n\binom np\frac{t_i^p t_j^{n-p}}{(p+1)(n-p+1)} .
+\]
+Each inner series is alternating with decreasing terms. Before
+summing signed coefficients, bracket by degrees ten and eleven.
+The largest expansion ratio is below $1/400$. Integer fractions give
+\begin{align*}
+ 30.30697004006 &< E <30.30697004007,\\
+ 29.03671018517 &< H <29.03671018518,\\
+ .95808687396 &< k=H/E <.95808687397 .
+\end{align*}
+
+\paragraph{Spans and errors.}
+The full unit interval of $c$ has dimensionless span
+\[
+  \Lambda_c=\sqrt{G_NM^2TE/(\hbar R)}=20.98105808\ldots .
+\]
+Put Alice's first coordinate at zero. Assume that local phase
+compensation tracks the actual profiles. The tolerances below
+concern the residual interaction and noise after this calibration.
+The target spans are $L=2\sqrt\pi/k$ and $Y=47\sqrt\pi/4$.
+The stated decimal fractions times $\Lambda_c$ reproduce them to within
+$2\,10^{-7}$ at nominal constants. For the target state the score
+in~\eqref{eq:finiteFourier} is increasing with $k$ at fixed $m$
+and angle. Only the positive visibility factor in $G_f$ changes.
+The sign of its coefficient follows by comparing the certified
+values at $.95$ and $.95808$. At $k=.95808$ the score exceeds
+$2.07167887$.
+
+For span errors $\delta_L,\delta_Y$ in absolute value, with both
+Alice spans below four and both Bob spans below 22, the output
+trace distance is at most
+\[
+                        12\delta_L+\tfrac52\delta_Y .
+\]
+To see this, implement the Gaussian damping by random local phases
+with unit marginal variances and correlation $k$. Couple the two
+calculations by using the same random draws. Deterministic phase
+differences are bounded by $11\delta_L+2\delta_Y$ on each branch.
+The mean of the largest additional absolute local phase is bounded
+by $\delta_L+\delta_Y/2$ since Bob is centered. The distance between
+the pure state vectors is bounded by the largest absolute phase
+difference, and convexity bounds trace distance after averaging.
+Even if $G_NM^2T/(\hbar R)$ changes by a common relative amount
+up to $5\,10^{-5}$ at unchanged normalized geometry, the errors
+stay below $.000094$ and $.000526$ respectively. This consumes
+less than $.00245$ in trace distance.
+
+The CHSH operator norm is at most $2\sqrt2$. At nominal constants
+$G_N=6.67430\,10^{-11}$ and $2\pi\hbar=6.62607015\,10^{-34}$
+in SI units \cite{Constants}, rounding costs less than $.000017$ in the score.
+With readout attenuation and a total trace-distance budget $.005$,
+including all span errors, a conservative score bound is
+\[
+       .99^2(2.07167887)-4\sqrt2(.005)>2.00216 .
+\]
+Direct quadratures of the self multipoles and the cross
+Fourier--Laplace integral, followed by a full $96$-dimensional
+state calculation, give $2.07171762$ at the nominal rounded spans.
+The integer calculation in \texttt{profile.py} supplies the bounds.
+The independent numerical check is \texttt{profile\_check.py}.
+\hfill$\square$
+
+\paragraph{How much motion is hidden in the profiles?}
+To quantify the required redistribution define $m_2(c)=.88^2+.0968c$,
+$\bar r=(1+l)/2$ and $\overline{r^2}=(1+l+l^2)/3$. In radius
+units the axial standard deviation and transverse rms radius are
+\[
+ s_z(c)=\sqrt{\overline{r^2}(1+2m_2(c))/3-(.88\bar r)^2},\qquad
+ s_\perp(c)=\sqrt{2\overline{r^2}(1-m_2(c))/3}.
+\]
+For \emph{every} mass transport plan between Bob's extreme profiles,
+the common mean and the reverse triangle inequality in each
+$L^2$ space give an rms displacement at least
+\[
+ R\sqrt{(\Delta s_z)^2+(\Delta s_\perp)^2}>272\,\mu\mathrm m .
+\]
+These profiles specify an effective mass density in a mathematical
+model. They assume coherent shape control, orthogonal path labels,
+a static hold, phase compensation and coherent Fourier readout.
+No preparation or recombination time is included. The construction only addresses geometric compatibility.
+
+\subsection{Two paths against three in disjoint supports}
+\paragraph{Disjoint spherical supports.}
+At $C=1$ Theorem~\ref{th:thirdpath} is realizable even in two balls with fixed mass
+and $s=D/R=2+10^{-7}$. In the angular sector $|m|=1$ the largest
+singular value from Paper~I is $\exp[-3\operatorname{arcosh}(s/2)]$.
+This sector has no monopole. The value exceeds $0.999$, since
+$\operatorname{arcosh}(s/2)\le\sqrt{s-2}$. Approximate these
+profiles by smooth interior layers of zero net mass. Adding small
+multiples to a common positive background realizes the finite lists
+above, with a compensating increase of the duration as in Paper~I.
+The actual overlap of the approximants can be used to set $L$.
+
+\paragraph{Rigid translations at sufficiently small gaps.}
+One can also avoid general rearrangements, at the price of leaving the
+gap unspecified in the limiting proof. In dimensionless lengths take identical smooth
+nonnegative planar densities $f$ in the unit disk, of positive mass,
+and a smooth probability density $h$ supported on $[-1,1]$.
+Use the two profiles
+\[
+ f(\mathbf r_\parallel)\,\epsilon^{-1}
+ h\big((z\mp2\epsilon)/\epsilon\big).
+\]
+For small $\epsilon>0$ these fit in opposite balls of radius
+$4/\epsilon$ with surface gap $\epsilon$, including all sufficiently
+small lateral translations. Indeed, within transverse radius $3/2$
+the spherical surface recedes by at most
+$4/\epsilon-\sqrt{16/\epsilon^2-9/4}<\epsilon/2$ at small $\epsilon$.
+
+Take the two derivatives for translation in the same transverse
+direction. Their normalized Newtonian overlap tends to one as
+$\epsilon\downarrow0$. After rescaling both normal coordinates,
+all three energy integrals converge to the same planar energy by
+domination with the locally integrable
+$1/|\mathbf r_\parallel-\mathbf r'_\parallel|$ times bounded compact
+profiles. The derivative is nonzero, so this energy is positive.
+First fix $\epsilon$ giving strict overlap margin in
+\eqref{eq:thirdregion}. Translate each body by $t$ times its listed
+coordinate divided by the energy norm of its derivative and use
+duration $t^{-2}$. Smooth translation is differentiable in the
+energy norm. After removing local phases the channel converges to
+\eqref{eq:pathlaw} as $t\downarrow0$. The strict Bell violation
+therefore persists at finite duration. This construction presupposes
+orthogonal path registers and coherent readout of close translations.
+It gives no attainable tolerance or feasible time for a particular
+interferometer.
+
+\subsection{Finite rigid plates and a quantitative margin}\label{app:w-disks}
+The following calculation makes the displacement finite. It uses
+the transverse-plate mechanism of \cite{LP}. Set $C=1$ and take
+$k_0=.999$, $j=40$, $p=1/6$, $q=5/6$ in
+Theorem~\ref{th:thirdpath}. Let $L=\sqrt{40\pi/k_0}$,
+$\delta=L/40$, $y_\pm=L\pm\delta/2$, and $Y=y_+$. Write
+$S_0=2.03062307307\ldots$ for the ideal score. In each laboratory
+use a rigid plate of mass $M$ with planar density
+\[
+ f(r)=\frac{3M}{\pi a^2}(1-r^2/a^2)_+^2 .
+\]
+Multiply it by a common probability profile of thickness
+$w=a/40000$, symmetric about each midplane. Separate the midplanes
+by $d=a/4000$ and translate along the same transverse axis by
+$\ell x$ or $\ell y$ on each branch, where $\ell=a/(20Y)$.
+The maximum displacement is $.05a$, the close separation is $a/810$
+and the plate gap is $d-w$. Two balls of radius $R=10^4a$ with gap
+$g=.0001125a$ enclose every branch, since
+$(1.05a)^2+[R-(d-w-g)/2]^2<R^2$. The first moments change here.
+
+\paragraph{The derivative norm.}
+Let $F(Q)$ be the planar Fourier transform
+$\int f(r)e^{-i\vec Q\cdot\vec r}\,d^2r$ at wave number $Q=|\vec Q|$.
+For independent heights $u,v$ in the common profile define
+\[
+ s(Q)=\mathbb E e^{-Q|u-v|},\quad
+ c(Q)=\mathbb E e^{-Q|d+u-v|},\quad \chi=c/s .
+\]
+Since $d\ge2w$, $0<\chi\le1$. The transverse transform of the
+Newton kernel is $2\pi e^{-Q|z-z'|}/Q$. The translation derivative
+has squared norm
+\[
+ \Lambda^2=\frac{G_N}{2\hbar}\int_0^\infty Q^2|F(Q)|^2s(Q)\,dQ .
+\]
+Normalize the integrand to a probability measure and include the
+angular density $\cos^2\vartheta/\pi$ on $[0,2\pi]$. Denote the
+resulting expectation by $\langle\cdot\rangle$ and put
+$Q_x=Q\cos\vartheta$. The derivative overlap is $k=\langle\chi\rangle$.
+
+Set $I_j=\int_0^\infty Q^j|F|^2\,dQ$. Planar Parseval gives
+$I_3=2\pi\int|\nabla f|^2=24M^2/a^4$ and
+$I_5=2\pi\int|\Delta f|^2=384M^2/a^6$. The radial derivative vanishes
+at the edge. Multiplying a positive weight by decreasing $s$ lowers
+its mean of $Q^2$, whereas multiplication by $Q$ raises it. Thus
+\[
+ \langle Q^2\rangle\le I_4/I_2\le I_5/I_3=16/a^2,\quad
+ \langle Q_x^2\rangle\le12/a^2,\quad I_3/I_2\le4/a .
+\]
+The cross radial integral is at least $I_2-dI_3$ by
+$e^{-x}\ge1-x$ and $\mathbb E|d+u-v|=d$. The self integral lies
+between $I_2-wI_3$ and $I_2$. Hence
+\[
+ k\ge1-4d/a=k_0,\quad
+ \Lambda^2\ge3(1-4w/a)\frac{G_N M^2}{\hbar a^3},\quad
+ T=(\Lambda\ell)^{-2}<17196\,\frac{\hbar a}{G_NM^2}.
+\]
+The duration uses the actual calibrated derivative norm.
+
+\paragraph{Finite translations.}
+Write $b_x=\int_0^x e^{iQ_x\ell t}\,dt$. Integrating the translation
+derivative gives the squared dimensionless distance
+$\langle|b_x-b_{x'}|^2\rangle$ and the residual nonlocal phase
+$\Phi(x,y)=\langle\chi\Re(b_x\bar b_y)\rangle$ after local compensation.
+Since $|b_x-b_y|\le|x-y|$, the exchange attenuation exponent for
+$y=y_\pm$ satisfies
+\[
+ \tfrac12\left\langle(1-\chi)(|b_L|^2+|b_y|^2)
+                    +\chi|b_L-b_y|^2\right\rangle
+ \le (L^2+y^2-2k_0 Ly)/2.
+\]
+The close-path exponent is at most $\delta^2/2$. Both visibilities
+are at least their ideal values.
+
+For $\Delta\Phi=\Phi(L,y_+)-\Phi(L,y_-)$ average
+$\cos[Q_x\ell(t-t')]$ over $t\in[0,L]$, $t'\in[y_-,y_+]$.
+The mean square of $t-t'$ is $L^2/3+\delta^2/12$. The cosine bound
+$1-\cos t\le t^2/2$ gives, with $\lambda=\ell Y/a=.05$,
+\[
+ k-2\lambda^2\le\Delta\Phi/(L\delta)\le k,\qquad
+ |\Delta\Phi-\pi|\le(\pi/k_0)\max(1-k_0,2\lambda^2)<.015724 .
+\]
+The same estimate with $|t-t'|\le Y$ gives
+$\Phi(L,y_\pm)\ge(k-6\lambda^2)L y_\pm>120$. The attenuation
+exponents for $00$ to $1,\pm$ each exceed $120$, since their positive
+cross term already does. With $D=e^{-\delta^2/2}$ the resulting
+score is bounded by
+\[
+ S\ge S_0-(1+1/\sqrt2)q^2D(1-\cos .015724)
+           -2\sqrt2\,pq\, e^{-120}>2.03048 .
+\]
+
+\paragraph{Perturbations.}
+Let $v_c,v_e$ be the retained fractions of close and exchange
+visibility, and let $\epsilon_0,\epsilon_1,\epsilon_e<\pi/2$
+bound the deviations of the two close phases from $0,\pi$ and both
+exchange phases from zero. Assume unchanged populations, a common
+physical state for the settings and no increase of the suppressed
+coherences. Let $\eta_A,\eta_B$ bound the operator-norm errors
+per local binary observable. Put
+\[
+ A_c=(1+1/\sqrt2)q D,\quad B_e=2\sqrt2\,pq E,\quad
+ E=\tfrac12\sum_\pm e^{-(L^2+y_\pm^2-2k_0Ly_\pm)/2}.
+\]
+Taking real parts in \eqref{eq:qutrit-data} and telescoping the
+four observable products yields
+\begin{align*}
+ S\ge{}& S_0-A_c[1-v_c(p\cos\epsilon_0+q\cos\epsilon_1)]\\
+       &-B_e[1-v_e\cos\epsilon_e]-2\sqrt2\,pq\,e^{-120}
+          -4(\eta_A+\eta_B).
+\end{align*}
+With $v_c=.995$, $v_e=.995^2$, $\epsilon_0=\epsilon_e=.03$,
+$\epsilon_1=.045724$ (including the rigid-plate error), and
+$\eta_A=\eta_B=.001$, the directed calculation in \texttt{bounds.py}
+gives $S>2.01092$. Each phase error concerns the \emph{whole}
+measured coherence. These calibrated tolerances assume coherent
+rigid translations, fixed axes and the specified effective profiles.

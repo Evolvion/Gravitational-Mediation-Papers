@@ -1,0 +1,152 @@
+\subsection{Finite-duration tests with Gaussian smearing}\label{sec:gaussian}
+
+Gaussian smearing gives every nonzero positive density unbounded
+support. We first give a duration bound for the specified endpoints
+above. We then bound the entanglement increase uniformly over all
+branch counts. The two tests use different information.
+
+\paragraph{Truncating the endpoints.}
+Let the bare slab have width $d_0$ and let $\sigma$ be the common
+Gaussian coordinate standard deviation. For $0<L<d_0/2$, truncate
+the Gaussian at radius $L$, discarding probability $P$.
+Here we leave the interior measure unnormalized. Each pair of
+truncated endpoints still has equal masses bounded by $m_a$, and
+the effective slab has width $d_0-2L$. By the shell theorem as in
+\eqref{eq:smear},
+\[
+ \normG{f_a-\tilde f_a}\le2m_a\sqrt{\GN}\,P/\sqrt L,\qquad
+ e_a=\frac{2m_a\sqrt{\GN}\,P}{\sqrt{L W_{aa}}}.
+\]
+If $e_a<1$, the truncated norms are at least $1-e_a$ times the
+originals. The two normalized vectors at each site differ by at
+most $2e_a$ by the triangle inequality. Hence
+$\tilde k\ge k-2e_A-2e_B$. A common convolution and its truncation
+both preserve rigid translations.
+
+For example, consider the two-against-three endpoints above at
+$C=1$, $k\ge.999$, equal masses $m$ and $d_0\ge32\sigma$.
+Take $L=d_0/4$. Radial integration gives
+$P\le\sqrt{2/\pi}(8+1/8)e^{-32}<8.3\times10^{-14}$.
+Write $\tau=\GN m^2T/(\hbar d_0)$. Both squared coordinate spans
+are at least $40\pi$, so $e_a\le4P\sqrt{\tau/(40\pi)}$.
+With $e=\max(e_A,e_B)<1$, the truncated test
+\eqref{eq:slab} has
+\[
+ x^n\ge c_n(1-e)^2\,40.5\pi/\tau,\qquad
+ c_1=1/6,\qquad c_3=3/4 ,
+\]
+where $n=3$ assumes two lateral translations of length $d_0$.
+The factors follow by using gap $d_0/2$ and the endpoint product
+$LY\ge40.5\pi$. For $n=1$, $\tau\le10^4$ gives $e<3\times10^{-12}$
+and $x>.0021$. For $n=3$, $\tau\le4\times10^{10}$ gives
+$e<6\times10^{-9}$ and $x>.001336$. In both cases the quadratic
+Taylor bound yields $\mathcal F_n(x)<.999-4e$ by evaluating at the lower
+bound on $x$. This contradicts the truncated overlap. Thus the
+respective strict lower bounds on $\tau$ persist even with Gaussian
+tails. For $m=10^{-14}\,\mathrm{kg}$ and $d_0=1\,\mu\mathrm m$
+they correspond to over $158$ s and $6.32\times10^8$ s at the
+same nominal constants.
+
+\paragraph{A bound uniform over branch counts.}
+The preceding estimate requires a lower bound on each endpoint
+difference. For a finite hold one can instead work with absolute
+errors on the positive branch densities. Suppose the bare mass in
+each laboratory is contained in a ball of radius $R_0$, the mass
+$m_a$ agrees across branches and all differences annihilate the
+harmonic polynomials of degree below $p\ge1$. Use the same truncated
+Gaussian, with $s'=D/(R_0+L)>2$, and write
+\[
+\begin{gathered}
+ r_a=\frac{m_a\sqrt{\GN}}{\pi^{1/4}\sqrt{\sigma}},\qquad
+ b_a=\frac{m_a\sqrt{\GN}\,P}{\sqrt L},\\
+ \mathcal B=4C(r_A+r_B)(b_A+b_B)+2(b_A r_B+r_A b_B).
+\end{gathered}
+\]
+
+\begin{proposition}[Finite-time Gaussian error]\label{prop:gauss}
+For the fixed-basis channel of Theorem~\ref{thm:capacity} with
+Gaussian-smeared profiles and $G=CW$, any input with trace-class
+partial transpose obeys
+\begin{equation}\label{eq:gauss}
+ E_N(\rho_T)-E_N(\rho_0)
+ \le\sum_j L_C\bigl(\lambda_j(s',p)\bigr)
+       +\frac{T\mathcal B}{\hbar\ln2}.
+\end{equation}
+Here $\lambda_j(s',p)$ are the singular overlaps for the enlarged
+balls. Extra positive dephasing diagonal in the same fixed basis is
+allowed.
+\end{proposition}
+
+\begin{proof}
+Radial convolution preserves the moment cancellations by the
+mean-value identity for harmonic functions. The truncated profile
+differences therefore obey the hypotheses for the enlarged balls.
+The energy norm of each positive branch, full or truncated, is
+at most $r_a$ by the Gaussian self-energy and positivity. Its
+truncation error is at most $b_a$ by the shell theorem.
+
+For joint label $i$ let $a_i,c_i$ be the two full positive profiles
+and $v_i=a_i-c_i$. Up to local phases the generator after partial
+transposition on both input and output multiplies matrix units
+by $D_{ij}/\hbar$ with
+\[
+ D_{ij}=-\tfrac C2\normG{v_i-v_j}^2
+   +\mathrm i\bigl(\langle a_i,c_j\rangle_G-\langle c_i,a_j\rangle_G\bigr).
+\]
+The multiplier with entries $\langle x_i,y_j\rangle_G$ has induced
+trace norm at most $\sup_i\normG{x_i}\sup_j\normG{y_j}$, including
+references, by the controlled-vector factorization used in
+\eqref{eq:factorcost}. Subtract the truncated generator and telescope
+each pairing. The error in $C\langle v_i,v_j\rangle_G$ costs at
+most $2C(r_A+r_B)(b_A+b_B)$. The two diagonal squared norms
+together cost at most the same amount, and the two phase pairings
+cost at most $2(b_A r_B+r_A b_B)$. All these multipliers commute.
+The full evolution therefore factors into the truncated evolution
+and an exponential of the difference with norm at most
+$\exp(T\mathcal B/\hbar)$. Taking the base-two logarithm proves
+\eqref{eq:gauss}. The controlled-vector bounds also hold for bounded
+measurable profiles by multiplication on the spectral representation.
+Additional same-basis dephasing is contractive as before.
+\end{proof}
+
+For equal masses and $C=1$ the additive error is at most
+\[
+ \frac{20\GN m^2 T P}{\pi^{1/4}\hbar\sqrt{\sigma L}\ln2}.
+\]
+At $m=10^{-14}\,\mathrm{kg}$, $\sigma=1\,\mathrm{nm}$ and $L=8\sigma$
+it is below $4.1\times10^{-8}(T/\mathrm s)$ bits. The enlarged-ball
+term remains essential. Even when that term vanishes, a small positive
+error gives no exact separability conclusion.
+
+\subsection{Why bare supports alone fail at unbounded time}
+
+For every fixed $\sigma>0$ the supremum of logarithmic negativity
+at $G=CW$ is infinite at every fixed \emph{bare} separation, even
+if all harmonic moments agree across branches. This statement
+allows arbitrary rearrangements, arbitrarily many finite branches
+and unbounded hold times. It strengthens the density observation
+in \cite[Remark~3.3]{Sperzel} for these constraints.
+
+Indeed let $U$ be any nonempty open subset inside either bare
+laboratory. For real $\varphi\in C_c^\infty(U)$ the bare perturbation
+$\Delta\varphi$ annihilates every harmonic polynomial by integration
+by parts. The smeared perturbations $\Delta\varphi*g_\sigma$ are
+dense in the real energy space. If $h$ is orthogonal to all of
+them, the multiplier $-|k|^2$ of the Laplacian cancels the Newtonian
+weight in \eqref{eq:energy}. The inverse Fourier transform of
+$\widehat h(k)e^{-\sigma^2|k|^2/2}$ thus vanishes on $U$.
+It extends to an entire function by Cauchy--Schwarz in the weighted
+energy norm, since the Gaussian absorbs every finite exponential
+tilt. Analytic continuation gives zero everywhere. Injectivity
+of the Gaussian multiplier implies $h=0$.
+
+Choose unit directions with overlap strictly below one and as close
+to one as desired. Approximate each in the respective laboratory
+by these perturbations and normalize. Every finite grid in the
+single-mode proof of Theorem~\ref{thm:capacity} can now be implemented
+by scaling the bare perturbations small enough to preserve positive
+backgrounds of the prescribed masses. Increasing the duration by
+the inverse square of the common scale restores the grid exponents.
+Since $L_C(k)\to\infty$ as $k\uparrow1$, the claim follows. The
+effective Gaussian supports overlap throughout. A fixed rigid body
+or a prescribed duration restricts this construction.

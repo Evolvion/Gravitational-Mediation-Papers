@@ -1,0 +1,35 @@
+Define the constants by
+\begin{equation}\label{eq:w-suprema}
+ \begin{gathered}
+ \Lambda_3=\tfrac12\sqrt{7+3\sqrt5},\qquad
+ s_3=\frac{\Lambda_3-1}{\Lambda_3+1},\\
+ w_0=1-1/\sqrt2,\quad Q(t)=(2-t)/w_0-1-2t^2,\\
+ \operatorname{artanh}s_4=\operatorname{artanh}s_3
+    +\int_0^{1/2}\frac{t\,dt}{Q(t)} .
+ \end{gathered}
+\end{equation}
+\begingroup\samepage
+\begin{theorem}[Sharp entanglement limit for one pair]\label{th:w-driven}
+Start separable and impose \eqref{eq:w-gen} and \eqref{eq:w-rate}
+pointwise. Allow bounded piecewise continuous rates and local drives
+on each finite interval, with adaptive local qubit instruments and
+classical communication. Only the two qubits persist between
+interactions. Over all finite protocols ending with an output of
+rank at most $j$, the suprema of concurrence and negativity are
+\[
+ \begin{gathered}
+  \sup\Ch=s_j,\\
+ \sup\Neg=s_j/2=
+   \begin{cases}
+    .14927412207635\ldots & j=3,\\
+    .16217055351641\ldots & j=4 .
+   \end{cases}
+ \end{gathered}
+\]
+These values hold both for a heralded pair of positive success
+probability and for the unconditional pair when local resets are
+allowed. There is no common bound on the duration or the number
+of operations.
+\end{theorem}
+
+\endgroup

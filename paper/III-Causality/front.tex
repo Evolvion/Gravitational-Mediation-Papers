@@ -1,0 +1,235 @@
+\section{The uniform scalar wavefront bound}\label{app:front}
+
+\begin{proof}[Proof of Theorem~\ref{th:front}]
+Scale to $R=1$, translate both profiles to the unit ball $B$, and
+put the B-laboratory center at $D e_3$ relative to A. Normalize
+the Coulomb energies to one. The cases outside $|\tau-D|\le2$
+follow from \eqref{eq:static} and the exact switching identities.
+We first control source profiles that can depend on the separation.
+
+\paragraph{Flux representation.}
+For a neutral distribution $f$ in the energy space, write its
+potential inside the ball as
+\[
+ U=u_0+\sum_{\ell\ge1,m}c_{\ell m}r^\ell Y_{\ell m},\qquad
+ u_0\in H^1_0(B).
+\]
+Use real spherical harmonics orthonormal in solid angle. The exterior
+solution uses the same coefficients and $r^{-\ell-1}$, with no
+monopole by neutrality. Define a vector field supported in the ball by
+\[
+ 4\pi J_f=\nabla u_0+
+   \sum_{\ell\ge1,m}\frac{2\ell+1}{\ell}c_{\ell m}
+             \nabla(r^\ell Y_{\ell m})
+ \quad\text{in }B .
+\]
+Then $f=-\nabla\cdot J_f$ distributionally. In fact integration of
+$\nabla U\cdot\nabla v$ outside the ball supplies the boundary
+coefficient $(\ell+1)c_{\ell m}$ in addition to the inside
+$\ell c_{\ell m}$. Orthogonality in gradient norm gives
+\begin{align}
+ 4\pi\|f\|_E^2
+  &=\|\nabla u_0\|_2^2+\sum_{\ell,m}(2\ell+1)|c_{\ell m}|^2,\nonumber\\
+ (4\pi)^2\|J_f\|_2^2
+  &=\|\nabla u_0\|_2^2+
+       \sum_{\ell,m}\frac{(2\ell+1)^2}{\ell}|c_{\ell m}|^2 .
+ \label{eq:flux}
+\end{align}
+In particular $4\pi\|J_f\|_2^2\le3\|f\|_E^2$.
+For a bounded weakly null sequence $f_n$ the sharper bound
+$4\pi\|J_{f_n}\|_2^2\le 2\|f_n\|_E^2+o(1)$ holds. Each finite set
+of harmonic coefficients tends to zero and the remaining extra
+factor $1/\ell$ tends uniformly to zero as the cutoff grows.
+
+\paragraph{The moving surface.}
+Set $u=\tau-D$. With $w=D e_3+y-x$, $r=|w|$ and $n=w/r$, the
+mixed derivative $\partial_x\partial_y K_\tau$ is
+\[
+ \mathbf 1_{r<\tau}\frac{I-3nn^t}{r^3}
+             -\frac{nn^t}{\tau^2}\delta(r-\tau).
+\]
+Pair this kernel with $J_f(x)$ and $J_g(y)$. The regular part
+has norm $O(D^{-3})$ by \eqref{eq:flux} and finite volume. In the
+surface part write $x=(p,z)$, $y=(q,z')$, with transverse $p,q$
+in the unit disk $B_2$. The positive root is
+\[
+ z'=z+u-h_\tau(p-q),\qquad
+ h_\tau(v)=\tau-\sqrt{\tau^2-|v|^2}.
+\]
+For large $D$ the other root misses the support. Uniformly for
+$|u|\le2$ the Jacobian tends to one, $n=e_3+O(D^{-1})$ and
+$h_\tau=O(D^{-1})$. Extend fluxes by zero. Thus
+\begin{align}
+ D^2 E_\tau(f,g)
+ &=-\int_{B_2^2}\!\!\int_\R J_{f,3}(p,z)
+     J_{g,3}(q,z+u-h_\tau(p-q))\,\dd z\,\dd^2p\,\dd^2q
+      +O(D^{-1}).
+ \label{eq:shift}
+\end{align}
+Here the separation $D e_3$ of the source centers is understood.
+Cauchy--Schwarz in $z$ and then in each disk bounds the integral
+by $\pi\|J_f\|_2\|J_g\|_2$, even with these shifts. The same estimate
+controls the discarded components. This proves \eqref{eq:shift} for
+smooth profiles and extends it by density to the completion.
+
+\paragraph{Why a fixed-profile calculation suffices.}
+Define
+\[
+  (Pf)(z)=\int_{B_2}J_{f,3}(p,z)\dd^2p,\qquad
+  \Cstar=\|P\|_{E\to L^2(-1,1)}^2.
+\]
+For fixed profiles and $u\to u_\infty$, the integral in \eqref{eq:shift}
+tends to $\int (Pf)(z)(Pg)(z+u_\infty)\dd z$. With one profile fixed,
+the induced functional on the other converges in norm. Approximate the fixed flux
+by a smooth compact field in $L^2$, apply uniform convergence of the
+shifts to that field and use the disk bound on the error. This works
+in either slot by changing the integration variable $z$.
+
+For a maximizing sequence pass to weak limits $f,g$ in the energy
+space and a convergent subsequence of offsets. Mixed terms with
+one weakly null residual vanish by the preceding argument. By
+\eqref{eq:flux} the residual-residual term has limsup at most
+$\tfrac12\sqrt{1-\|f\|_E^2}\sqrt{1-\|g\|_E^2}$. The fixed part
+has magnitude at most $\Cstar\|f\|_E\|g\|_E$. Their sum is bounded
+by $\Cstar$ by the two-dimensional Cauchy--Schwarz inequality, since
+$\Cstar\ge1/2$ as verified below. Conversely, $u=0$ and $f=g$
+arbitrarily close to optimizing $P$ give the lower bound. This
+argument prevents rapidly varying profiles from spoiling the
+large-distance limit.
+
+\paragraph{A tridiagonal certificate.}
+For a real function $v$ with $v'\in L^2(-1,1)$, fix its additive
+constant to have zero mean. Then
+$\int (Pf)v'=\langle f,v(z)\rangle$. The Riesz representative
+of this functional has potential $v(z)$ inside the ball and its
+decaying harmonic extension outside. The zero boundary mean removes
+the monopole. Its energy equals the total Dirichlet integral divided
+by $4\pi$. With $v(z)=\sum_{\ell\ge1}c_\ell P_\ell(z)$ in Legendre
+polynomials, the squared dual norm is
+\begin{align}
+ \frac14\int_{-1}^1(1-z^2)|v'|^2\dd z
+ +\sum_{\ell\ge1}\frac{\ell+1}{2\ell+1}c_\ell^2
+ &=\sum_{\ell\ge1}w_\ell c_\ell^2,\qquad
+ w_\ell=\frac{(\ell+1)(\ell+2)}{2(2\ell+1)} .
+ \label{eq:legendre}
+\end{align}
+Put $v'=\sum_{n\ge0}(2n+1)b_n P_n$. Integration gives
+$c_\ell=b_{\ell-1}-b_{\ell+1}$. Polynomial density now yields
+\begin{equation}
+ \Cstar=\sup_{b\ne0}
+ \frac{\sum_{\ell\ge1}w_\ell(b_{\ell-1}-b_{\ell+1})^2}
+      {\sum_{n\ge0}2(2n+1)b_n^2}.
+ \label{eq:jacobi}
+\end{equation}
+Taking $b_0$ alone gives $1/2$. Taking also a small negative $b_2$
+strictly improves it. With $w_\ell=0$ for $\ell<1$,
+$2(w_{n-1}+w_{n+1})\le2n+1$ for every $n\ge1$, directly by substitution.
+The squared-difference inequality therefore bounds the entire
+compression to $b_0=0$ by $1/2$, including the odd sector.
+
+For $x>1/2$, use the pivots of $x$ times the denominator minus
+the numerator on the even chain,
+\[
+ p_n=2(2n+1)x-w_{n-1}-w_{n+1}-w_{n-1}^2/p_{n-2},
+ \qquad n=0,2,\ldots,\qquad p_{-2}=1 .
+\]
+At the lower decimal endpoint of \eqref{eq:front} the pivots
+through $16$ are positive and $p_{18}<0$. At the upper endpoint
+they are positive through $N=24$ and
+\[
+ p_N>\frac{w_{N+1}^2}{2(2N+5)(x-1/2)} .
+\]
+This covers the Schur correction from all remaining coordinates
+by the compression bound. Both tests use exact rational arithmetic
+in the accompanying verification script.
+
+\paragraph{Finite separations.}
+Take $s\ge3$. At $\tau\ge2$ the self energies are one. For a
+normalized profile, the static interaction after any translation
+is bounded by $1$ by Cauchy--Schwarz, and by $h(r)$ for center
+distance $r>2$. Denote these bounds on $(0,2]$ and $(2,\infty)$
+by $H(r)$. Then $\int_0^\infty rH(r)\dd r=4$. Equation~\eqref{eq:sphere}
+gives
+\[
+ |E_\tau(f,g)|\le h(s)+\frac{1}{2s\tau}
+       \int_{|s-\tau|}^{s+\tau} rH(r)\dd r
+ \le h(3)+\tfrac13=\frac1{\sqrt5}.
+\]
+For $\tau\le1$ the cross response vanishes.
+
+It remains to consider $1\le\tau\le2$. From
+$\widehat f(k)=-\ii k\cdot\widehat J_f(k)$, first apply spatial Cauchy--Schwarz to
+$\hat k\cdot J_f(x)$ on the unit ball, then average the resulting
+squared projection over directions. This gives
+$\operatorname{avg}_{\hat k}|\widehat f(k)|^2
+\le |k|^2 |B|\,\|J_f\|_2^2/3\le |k|^2/3$.
+The radial Coulomb energy density is therefore at most
+$2k^2/(3\pi)$ and integrates to one. For $x\ge\pi$,
+$\sinc x\le1/(2\pi)<1/6$ by the negative first lobe and the
+envelope beyond $2\pi$. Subtracting the spherical average costs
+each self energy at most
+\[
+ \frac16+\frac{2}{3\pi\tau^3}\int_0^\pi x\sin x\,\dd x
+    =\frac16+\frac{2}{3\tau^3}.
+\]
+Thus $E_\tau(f,f)\ge e(\tau)=5/6-2/(3\tau^3)>0$, and similarly
+for $g$.
+
+For the cross term use the absolute matrix norm of the mixed derivative
+above, bounded by $2r^{-3}\mathbf1_{r<\tau}+\tau^{-2}\delta(r-\tau)$.
+A point in one ball is at distance $d\ge2$ from the other center.
+The area cut from the radius-$r$ sphere about that point by the other
+ball, for $1\le r\le2$, is
+\[
+ \frac{\pi r}{d}\,[1-(d-r)^2]_+
+   \le \frac{\pi r}{2}[1-(2-r)^2].
+\]
+The same estimate holds in both directions. The Schur bound on the
+positive majorant, together with $\|J_f\|_2\|J_g\|_2\le3/(4\pi)$,
+gives
+\[
+ |E_\tau(f,g)|\le
+ \frac38\left[\frac{2(\tau-1)}3+\frac{1-(2-\tau)^2}{\tau}\right]
+ =\frac{10-\tau-9/\tau}{8}=:N(\tau).
+\]
+Here $2[1-(2-r)^2]/r^2\le2/3$ since $(2r-3)^2\ge0$. This estimate
+also gives the requisite continuous extension for the surface measure
+at these durations. Finally
+\[
+ 8\tau^3\big[3e(\tau)/5-N(\tau)\big]
+   =\tau^2(3-\tau)^2-16/5\ge4/5 .
+\]
+Dividing by the self-energy bound concludes the proof.
+\end{proof}
+
+\subsection{An independent variational check}
+
+The infinite-tail check above has a second proof using a polynomial
+residual, checked in \texttt{review\_checks.py}. Put $u=v'$, $\int_{-1}^1v=0$ and
+$T_*=PP^*$. Polarizing \eqref{eq:legendre} and integrating the
+primitive of $u$ gives
+\[
+ (T_*u)(z)=\frac{1-z^2}{4}u(z)
+ +\sum_{j\ge1}\frac{j+1}{2}c_j\int_z^1 P_j(t)\dd t .
+\]
+On $u\perp1$ the endpoints of $v$ agree, so periodic Poincaré
+gives $\|v\|^2\le\|u\|^2/\pi^2$. Since
+$j+1\le4/3+j(j+1)/3$ for $j\ge1$, the Legendre derivative
+identity in the exterior term gives
+\[
+ \langle u,T_*u\rangle
+ \le\left(\frac5{12}+\frac2{3\pi^2}\right)\|u\|^2
+ <\tfrac12\|u\|^2 .
+\]
+Only one spectral direction can exceed $1/2$. For a polynomial
+with Rayleigh quotient $a>1/2$, the spectral theorem applied to
+$(T_*-1/2)(T_*-\Cstar)$ gives
+\[
+ a\le\Cstar\le a+
+ \frac{\|(T_*-a)u\|^2}{(a-1/2)\|u\|^2}.
+\]
+Iterating in a degree-$24$ trial space and applying the full
+operator once, including degree $26$, gives a rational bracket
+of width below $2.6\times10^{-20}$ inside \eqref{eq:front}.
+The residual estimate needs no convergence assumption on
+the trial iteration.

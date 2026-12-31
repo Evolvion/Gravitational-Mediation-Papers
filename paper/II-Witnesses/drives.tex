@@ -1,0 +1,83 @@
+\section{Local control and the uninterrupted benchmark}\label{sec:drives}\label{app:w-passive}
+Write $\mathcal N=(\|\rho^{T_B}\|_1-1)/2$ for the negativity and
+$\mathcal C$ for the two-qubit concurrence \cite{Wootters}. For
+a single \emph{uninterrupted} interval of \eqref{eq:w-gen} with
+\eqref{eq:w-rate}, without local fields apart from commuting phases,
+the sharp global negativities are $.0812896481$ raw and $.0923988042$
+after heralded output filtering. The corresponding maximal
+concurrences are twice these values. Theorem~\ref{th:w-neg}
+maximizes the raw envelope at fixed phase. The filtered problem
+requires a different argument at fixed arithmetic mean attenuation.
+The two optimum phases differ.
+
+A constant local field already reaches $\mathcal N>.10548$. Haq
+\cite{Haq} reports concurrence near $.2155$ for this drive and
+larger values for other constant fields. The following three-step
+example increases the demonstrated negativity while remaining inside
+the controlled Bell bound of Theorem~\ref{th:active}.
+
+\subsection{A finite control sequence}
+Use $s=2|\omega|t$, $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ and
+$XI=X\otimes I$ with similar conventions for the other products.
+Start from $|++\rangle$ and evolve by
+\[
+  \frac{d\rho}{ds}=-i[-ZZ/2+a XI+b IX,\rho]
+       -\tfrac14[ZI+IZ,[ZI+IZ,\rho]] .
+\]
+This choice saturates $g_Ag_B=16\omega^2$ with perfectly correlated
+dephasing. The three-step experiment below consists of consecutive
+intervals of length $.95$ with
+\[
+           (a,b)=(.35,.31),\quad(.25,-.03),\quad(.55,-.51).
+\]
+No ancillary system or filter is needed. Table~\ref{tab:w-drives} gives the resulting bounds.
+\begin{table}[htbp]\centering\small
+\caption{Certified lower endpoints for uninterrupted drives and
+three consecutive pulses. Add $10^{-11}$ for the upper endpoints
+of both entanglement measures.}\label{tab:w-drives}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Control & total $s$ & negativity $\mathcal N$ & concurrence $\mathcal C$\\
+\midrule
+$a=1/2,\ b=0$ &1.516&.10548370869&.21547088531\\
+$a=1/2,\ b=0$ &1.555&.10544233380&.21554440536\\
+Three steps &2.850&.11114209025&.22852006388\\
+\bottomrule
+\end{tabular}
+\end{table}
+\par\noindent For the last row the two largest spin singular values give a
+nonconstant projective CHSH optimum of approximately $1.4934$.
+An always-constant strategy still gives two. Even with the constant field the later
+sample has more concurrence and less negativity. The sampled times
+are witnesses, without an assertion of optimality.
+
+\paragraph{Certificate.}
+In matrix-unit coordinates the scaled generator of each interval
+has induced supremum norm at most $10$. In fact, a row of the
+unscaled generator has absolute sum at most $5+2|a|+2|b|$.
+The degree-$95$ Taylor polynomial evaluated by integer Horner steps
+has remainder at most $10^{96}/[96!(1-10/97)]$. A telescoping bound
+with each other factor bounded by $3^{10}+1$ gives error below
+$10^{-35}$ per entry of the final density matrix.
+Conjugation by $XX$ is a symmetry. In the two blocks
+$(\Phi^\pm,\Psi^\pm)$ of the usual Bell basis, write the density
+matrix as $(p_\pm I+x_\pm X+y_\pm Y+z_\pm Z)/2$ separately and
+let $r_\pm^2=y_\pm^2+z_\pm^2$. Direct partial transposition gives
+the two eigenvalues $(p_{-\sigma}\pm\sqrt{r_\sigma^2+x_{-\sigma}^2})/2$
+for each $\sigma\in\{+,-\}$. Within each original block the spin
+flip reverses $x_\pm$. The two square
+roots of the spin-flip product eigenvalues in that block have sum
+$\sqrt{p_\pm^2-x_\pm^2}$ and difference $r_\pm$, by their trace
+and product. Thus \cite{Wootters}, taking the larger candidate in
+the table and checking both signs,
+\[
+ \mathcal N=\tfrac12\left(\sqrt{r_+^2+x_-^2}-p_-\right),\qquad
+ \mathcal C=r_+-\sqrt{p_-^2-x_-^2}.
+\]
+As a check independent of both formulas, the vector
+$(1000,-80,80,-1000)$ has partial-transpose Rayleigh quotient below
+$-.11109$ for the last row. The integer calculation in
+\texttt{certify\_drives.py} evaluates these bounds. A separate dense
+matrix exponential and direct eigensystems reproduce all three cases.
+
+\input{heralded}

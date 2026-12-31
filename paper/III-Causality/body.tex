@@ -1,0 +1,114 @@
+\PaperTitle{Extracting entanglement from a shared field with three coherent choices}
+\begin{abstract}
+Each laboratory applies one controlled unitary and discards the field.
+Commuting relative operations at either site, including any binary
+control, leave the probes separable. Three displacement choices per
+site extract entangled qubits whenever the partially transposed
+covariance violates uncertainty. For the ideal matched Gaussian pair
+at large separation, write $d=\langle ab\rangle-\langle a^\dagger a\rangle$
+in aligned phases. Three choices per site give optimal Bell fidelity
+excess $d^2/2+o(d^2)$.
+A fourth choice at one site doubles the leading term. Recovering a
+fixed fraction of $d$ takes $\ln(1/d)/\ln\ln(1/d)$ choices per site
+to leading order. At centred squared displacement budget $S$ the
+optimal fraction tends to $S/(1+S)$. Assuming the free linearized
+Weyl spectrum, a separation ratio of $2.1$ requires at least
+$7\,447\,599$ independent ideal pairs to test separability with both
+error probabilities at most $5\%$.
+\end{abstract}
+\maketitle
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GM}{G_{\mathrm N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\av}[1]{\left\langle#1\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Cstar}{C_{\mathrm f}}
+\newcommand{\Dstar}{\Delta_{\!*}}
+\newcommand{\axref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\section{What resource can the probes detect?}
+\label{sec:scope}
+
+Spacelike separation prevents exchange during the interaction.
+A shared field can still entangle independent probes. Suppose instead
+that, given classical data $h$, the complete inputs including ancillas
+factor across laboratories. Local instruments then give
+\begin{equation}
+ \int \mu(\dd h)\,
+  \mathcal A_h(\sigma_A^h)\otimes\mathcal B_h(\sigma_B^h) .
+ \label{eq:null}
+\end{equation}
+The data $h$ can include a decomposition of a separable input.
+Conditioning on a retained history of local filters and classical
+messages changes the weights and local states but preserves this form.
+
+Factorization is an extra assumption. Local swaps from a shared Bell
+pair are nonsignalling and can entangle the probes \cite{Beckman}.
+Das et al.\ \cite{Das} start with entangled spins. Here the probes
+start independently and the field vacuum can supply the shared
+resource \cite{PRM,Temporal}. Trusted Bell fidelity above $1/2$
+excludes \eqref{eq:null}. An electric quadrupole can reproduce the
+separate pulse signal, so attribution to gravity needs further evidence.
+
+\input{three}
+\input{transfer}
+\input{diamonds}
+\input{pulse}
+
+\section*{What a detector signal would establish}\label{sec:interpret}
+A binary probe can miss entanglement even when the shared field
+is highly entangled. With three coherent choices per laboratory,
+a single finite-mode Gaussian input yields entangled output qubits
+exactly when its partial transpose is negative. The decoder fixes
+a concrete test of that property. Bell fidelity here is a trusted
+entanglement witness, with no inference of Bell nonlocality.
+
+For the ideal matched pair even the optimal fixed-size displacement
+register loses an increasing fraction of the available signal at
+large separation. Growing registers can recover a fixed fraction,
+yet the trial count still grows as the inverse square of the
+margin. This statistical limit already applies before choosing
+the detector.
+
+The spectral noise budget presumes access to selected canonical
+modes. We have no material implementation of their number-selective
+reset or of the rapid, coherent quadrupole control. The electric
+counterexample persists for smooth compact sources. Even with
+perfect readout, attributing the correlations to gravity would
+require independent limits on other fields.
+
+\paragraph{Evidence and reproducibility.}
+From the source root, \texttt{python3 -B verify.py III --numerical}
+checks the trial counts, the eight-branch margin and five crossings
+conditional on the specified kernel. It also runs numerical tests
+of the decoders. In \texttt{checks}, the directories
+\texttt{assessment} and \texttt{review/causality} contain additional
+tests of the detector, pulse moments, scalar response and classical
+records. These calculations assume the field spectrum in
+Section~\ref{sec:readout} for the diamond predictions.
+
+\onecolumngrid
+\SeriesAppendix
+\input{reset}
+\input{branchcost}
+\input{fixedchoices}
+\input{unequal-detectors}
+\input{manychoices}
+\input{eight}
+\input{sourceproof}
+\input{moments}
+\input{response}
+\input{records}
+\input{shells}
+\input{front}
+\input{taper}
+\input{references}

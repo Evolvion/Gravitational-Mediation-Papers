@@ -1,0 +1,158 @@
+\section{A rational comparison of static and delayed overlaps}
+\label{app:shells}
+
+\subsection{An upper bound for every static profile}
+
+Set $R=1$ throughout this appendix. We recall the axial reduction
+of Paper~I to make the static comparison self-contained. In facing
+polar axes put $H_{\ell m}(x)=\sqrt{4\pi/(2\ell+1)}\,|x|^\ell
+Y_{\ell m}(\hat x)$ with orthonormal complex spherical harmonics.
+The surface measures $(2\ell+1)H_{\ell m}\dd\Omega/(4\pi)$ have
+interior potentials $H_{\ell m}$ by the Laplace addition theorem.
+They are energy orthonormal, so
+\[
+ \sum_{\ell,m}\left|\int\overline{H_{\ell m}}\dd f\right|^2
+       \le\|f\|_E^2 .
+\]
+Neutrality deletes $\ell=0$. The three terms of degree one sum
+to the squared norm of the dipole.
+
+Keep the transverse axes parallel. With $e_\phi=(\cos\phi,\sin\phi)$
+and $L_\phi(x)=z+\ii e_\phi\cdot x_\perp$, integrating first in
+$t$ and then over $\phi$ gives
+\[
+ \frac1{\sqrt{(s-z-z')^2+|x_\perp-x'_\perp|^2}}
+ =\int_0^\infty\!\ee^{-st}\int_0^{2\pi}
+ \ee^{tL_\phi(x)}\ee^{t\overline{L_\phi(x')}}\frac{\dd\phi}{2\pi}\dd t.
+\]
+The two Taylor series are dominated together by $\ee^{-(s-2)t}$
+after the prefactor. The powers $L_\phi^\ell$ are harmonic.
+Comparing the leading $|x_\perp|^{|m|}z^{\ell-|m|}$ coefficient
+at the pole, using
+$P_\ell^{(|m|)}(1)=(\ell+|m|)!/[2^{|m|}|m|!(\ell-|m|)!]$ for
+the Legendre derivative, gives harmonic coefficient magnitude
+$\ell!/\sqrt{(\ell-m)!(\ell+m)!}\le1$ in the $H_{\ell m}$ basis.
+Azimuthal averaging keeps equal $m$. Integration in $t$ therefore
+bounds every block entrywise by the nonnegative axial matrix
+\[
+ K_{ij}=\binom{i+j}{i}s^{-i-j-1},\qquad i,j\ge1 .
+\]
+Cauchy--Schwarz over $m$ and the energy inequality bound the
+normalized static overlap by $\|K\|$. Finite axial surface
+combinations approach this bound.
+
+At $s=2.0454$ use the positive weights
+\[
+ (v_1,\ldots,v_{12})=(26,29,28,27,24,22,19,17,15,14,12,11),
+ \qquad v_i=10\ \ (i\ge13).
+\]
+By the binomial series
+\[
+ (Kv)_i=10\big[(s-1)^{-i-1}-s^{-i-1}\big]
+             +\sum_{j=1}^{12}(v_j-10)K_{ij}.
+\]
+For $1\le i\le12$ direct rational substitution gives
+$(Kv)_i/v_i<.699$ with the largest ratio at $i=7$. For $i=13$
+dropping the negative term gives a ratio below $.678$. This
+majorant decreases thereafter since
+$K_{i+1,j}/K_{ij}=(i+j+1)/[s(i+1)]<1$ for $j\le12$.
+Symmetry and the weighted Schur bound give $\|K\|<.699$.
+
+\subsection{The six-shell source}
+
+\begin{table}[!t]
+ \centering
+ \caption{Integer coefficients $c_{aj}$ for the neutral scalar
+ witness in \eqref{eq:six}. Each column specifies a radius $a$.
+ The first row sums to zero. Both laboratories use the same
+ columns in facing polar frames. The common amplitude cancels.}
+ \label{tab:shellcoeff}
+ \small
+ \begin{tabular}{@{}rrrrrrr@{}}
+ \toprule
+ $j$ & $1$ & $.84$ & $.68$ & $.52$ & $.36$ & $.20$\\
+ \midrule
+ 0 & -1136638 & 373982 & 305205 & 229339 & 151183 & 76929 \\
+1 & -4653444 & -4355 & 20314 & 34121 & 38222 & 31581 \\
+2 & -4409862 & -16862 & -1372 & 6757 & 11267 & 11590 \\
+3 & -4052474 & -46689 & -40800 & -36126 & -29506 & -16405 \\
+4 & -3630934 & -48184 & -38779 & -30822 & -22313 & -11443 \\
+5 & -3133231 & -6627 & 4903 & 11623 & 12716 & 7245 \\
+6 & -2633793 & 28056 & 30387 & 26581 & 18413 & 7795 \\
+7 & -2217197 & 20752 & 11134 & 1792 & -3336 & -2825 \\
+8 & -1890098 & -7892 & -15856 & -17439 & -12756 & -5067 \\
+9 & -1612722 & -19348 & -15193 & -7592 & -1164 & 748 \\
+10 & -1353767 & -6232 & 3687 & 9054 & 8168 & 3183 \\
+11 & -1115577 & 8852 & 11590 & 8018 & 2781 & 173 \\
+12 & -915794 & 8295 & 2236 & -3598 & -4825 & -1879 \\
+13 & -759541 & -1574 & -6714 & -6601 & -3113 & -526 \\
+14 & -634504 & -5942 & -4042 & 409 & 2520 & 1049 \\
+15 & -526862 & -1865 & 2939 & 4683 & 2818 & 603 \\
+16 & -432321 & 2658 & 3739 & 1181 & -1061 & -509 \\
+17 & -352980 & 2142 & -608 & -2925 & -2275 & -548 \\
+18 & -289363 & -803 & -2705 & -1653 & 196 & 167 \\
+19 & -238034 & -1563 & -418 & 1637 & 1723 & 437 \\
+20 & -195053 & -63 & 1701 & 1657 & 300 & 35 \\
+21 & -158811 & 846 & 752 & -777 & -1225 & -311 \\
+22 & -129060 & 125 & -1070 & -1474 & -551 & -144 \\
+23 & -104953 & -603 & -878 & 194 & 801 & 190 \\
+24 & -84988 & -201 & 570 & 1210 & 648 & 188 \\
+25 & -68215 & 511 & 870 & 188 & -458 & -86 \\
+26 & -54528 & 379 & -187 & -918 & -645 & -188 \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:delay}]
+The preceding bound proves the static part. Fix $s=2.0454$ and
+$\tau=1.02$.
+Use identical sources with facing polar axes, made from six
+concentric shells of radii $1,.84,.68,.52,.36,.20$. Write the
+signed measure on radius $a$ as
+\[
+  U_a(z)\,\frac{\dd\Omega}{4\pi},\quad
+  U_a(z)=\sum_{j=0}^{26}(2j+1)c_{aj}P_j^{\rm Leg}(z),
+  \qquad \sum_a c_{a0}=0 ,
+\]
+where $z$ is the polar cosine and $P_j^{\rm Leg}$ denotes a Legendre
+polynomial. Table~\ref{tab:shellcoeff} gives the integer array $c$.
+For distance $u>b$ from the second center define
+\[
+ I_j(u,b)=\int_{u-b}^{\min(u+b,\tau)}
+      (1-r/\tau)\,P_j^{\rm Leg}\!\left(\frac{u^2+b^2-r^2}{2ub}\right)\,dr ,
+\]
+taking empty ranges as zero. For general $u>0$ use lower limit
+$|u-b|$. Azimuthal averaging by the Legendre addition formula
+gives the self and cross terms for radii $a,b$,
+\begin{align*}
+ E_{ab}&=\sum_{j=0}^{26}\frac{(2j+1)c_{aj}c_{bj}}{2ab}\,I_j(a,b),\\
+ J_{ab}&=\frac{1}{4sab}\int_{s-a}^{\min(s+a,\tau+b)}
+ U_a\!\left(\frac{s^2+a^2-u^2}{2sa}\right)\\
+ &\hspace{13mm}\times \sum_{j=0}^{26}(2j+1)c_{bj}
+ P_j^{\rm Leg}\!\left(\frac{s^2+u^2-a^2}{2su}\right) I_j(u,b)\,du .
+\end{align*}
+In the inner integral changing the polar cosine to distance contributes
+$r\,dr/(ub)$, canceling the $1/r$ of the kernel. In the outer integral
+the cosine similarly gives $u\,du/(sa)$, canceling $1/u$.
+The double sums use both orders. Reciprocity gives an independent
+check on each cross pair.
+
+Scale lengths by $10^4$. For each contributing cross interval the
+upper inner endpoint is $\tau$. With $A=u^2+b^2$, put
+$J_k=\int (A-r^2)^k\,dr$ on the inner interval. Then
+$(2k+1)J_k=[r(A-r^2)^k]+2kA J_{k-1}$. The term containing $r/\tau$
+has an elementary polynomial primitive as well. Expand only in $u$.
+The resulting Laurent polynomial has zero coefficient at $u^{-1}$
+for every contributing pair, checked before integration. Thus
+rational arithmetic suffices, giving
+\[
+ .707190808768<\frac{\sum J_{ab}}{\sum E_{ab}}<.707190808769,
+ \qquad \sum E_{ab}>0 .
+\]
+Equivalently the rational calculation checks $2(\sum J_{ab})^2>(\sum E_{ab})^2$
+directly with integers. The strict result survives moving the shells
+slightly inward and smoothing in Coulomb energy, since the Fourier
+multiplier relative to Coulomb is $1-\operatorname{sinc}(|k|\tau)$,
+which is bounded. A small multiple can then be added to a common
+positive background.
+\end{proof}

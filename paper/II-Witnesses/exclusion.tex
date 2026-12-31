@@ -1,0 +1,76 @@
+\section{A Bell exclusion for two paths against arbitrarily many}\label{sec:bound}
+The preceding constructions reduce the overlap \emph{sufficient}
+for CHSH violation. We now bound the overlap \emph{necessary}
+for any such raw test with two paths at one site. Neither the number
+of paths at the other site nor its two binary observables are fixed.
+
+\begin{theorem}[Two against any finite register]\label{th:exclusion}
+Start separable across laboratories, with independent spectator
+references permitted, and use \eqref{eq:pathlaw} once with $C\ge1$.
+There are no intermediate operations or conditioning on success. Alice has two paths and
+Bob has any finite number. All binary measurements on the raw
+output satisfy CHSH whenever
+\begin{equation}\label{eq:exclude}
+                  u=C^2(k^{-2}-1)\ \ge\ .148 .
+\end{equation}
+For $C\ge5000$ the conclusion already holds for $u\ge .1479886$.
+For a multidimensional density space take $k$ to be the norm of
+the projection of Alice's unit difference direction onto the span
+of Bob's differences. Zero projection gives a local channel directly.
+\end{theorem}
+
+\noindent At $C=1$ a raw violation requires
+$k>1/\sqrt{1.148}=.9333167\ldots$. By Theorem~\ref{th:fourier},
+$k\ge 1/\sqrt{1.14798865}=.93332135\ldots$ suffices for some
+finite register. Together the two theorems bracket the threshold
+of \eqref{eq:w-overlap-order} uniformly in $C$,
+\begin{equation}\label{eq:open-band}
+                .14798844 < u_*(C) \le .148 .
+\end{equation}
+Strictness on the left follows by continuity for a fixed finite
+violating experiment.
+
+\begin{corollary}[Dependence on the noise multiplier]\label{cor:dependence}
+For every finite $C\ge5000$,
+\begin{equation}\label{eq:dependence}
+                u_*(C)\le .1479886 < .14798865 < u_*(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first inequality is the stronger exclusion in
+Theorem~\ref{th:exclusion}. The seven-root construction in
+Theorem~\ref{th:fourier} violates at $C=1$ and $u=.14798865$.
+Keeping the same finite measurement, continuity gives an open
+interval of violations around that point.
+\end{proof}
+The thresholds differ by more than $5\times10^{-8}$. Throughout
+the intervening band, comparison at fixed $u$ uses different $k$.
+The smallest multiplier giving this exclusion remains open.
+
+\paragraph{Proof strategy.}
+For $h\le5/3$ the momentum distributions in \eqref{eq:momentblocks}
+overlap enough to extend the state to two Alices sharing one Bob
+\cite{TDS}. At larger $h$ the correlations with a binary observable
+at Bob are real inner products. Bounding the sum of squared lengths
+for any two orthogonal Alice axes controls CHSH \cite{Qudit}.
+We can divide each coherence between its two ends and choose the
+weight of the inner product. Near the threshold we treat two adjacent
+coherences together. Hermiticity at Bob then gives a further
+constraint when neighboring momentum vectors overlap.
+
+Appendix~\ref{app:w-exclusion} begins the proof. Analytic
+estimates treat long interactions and very unequal probabilities.
+The remaining calculation covers continuous parameter intervals
+by rational inequalities. For $C\ge5000$ we average three small
+momentum translations to control the two coherences uniformly
+over all angles (Appendix~\ref{app:w-fast}). A separate lower bound shows that
+optimizing only the division and scalar weight cannot close the
+interval in \eqref{eq:open-band}. This is a limitation of that
+proof method, with no conclusion about violation inside the interval.
+
+Extra dephasing diagonal in the same fixed basis preserves the
+exclusion if it is a mixture of local phase rotations. Absorb the
+rotations into the measurement settings and use convexity. A herald
+can change the mixture and the state being tested. The argument
+does not extend to such selection, to multiple uses or to two
+large registers.

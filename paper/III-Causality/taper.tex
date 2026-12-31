@@ -1,0 +1,87 @@
+\section{Smooth switching of the scalar source}
+\label{sec:taper}
+
+It is possible to separate an endpoint effect of the rectangular hold
+from an effect of finite propagation that survives smooth switching.
+Drive and sample with the same real profile $h(t/T)$ on $0\le t\le T$,
+zero outside. Normalize by $T\int_0^1 h^2$ in \eqref{eq:response}.
+The resulting kernel and its normalized autocorrelation are
+\[
+ K_{\tau,h}(r)=\frac{a(r/\tau)}r,\qquad
+ a(v)=\frac{\int_\R h(t)h(t+v)\dd t}{\int_\R h(t)^2\dd t}.
+\]
+Suppose $h$ is nonzero and $C^2$ on the closed interval, allowing a
+jump to zero at either end. Assume $a$ nonincreasing for $v\ge0$.
+This ensures a positive energy for every duration. Indeed the
+spatial Fourier multiplier, by radial integration and parts, is
+\[
+ \frac{4\pi}{|k|^2}
+ \left[1-\int_0^1\cos(|k|\tau v)\,(-a'(v))\dd v\right],
+\]
+where $-a'$ is a probability density. Denote the analogue of
+\eqref{eq:kappa} by $\kappa_{\tau,h}$.
+
+\begin{proposition}[Endpoint dependence]\label{prop:taper}
+Keep the normalized shape $h$ fixed as $T$ varies. Set
+$\beta=h(0)h(1)/\int_0^1 h^2$, using the interior endpoint values.
+For the same neutral source class,
+\[
+ \lim_{s\to\infty}s^2\sup_{\tau,\rho_A,\rho_B}\kappa_{\tau,h}
+      =\beta\Cstar .
+\]
+If one endpoint vanishes, the supremum is $O(s^{-3})$.
+If both vanish, put $b(v)=a(v)-va'(v)$. Then
+\begin{equation}
+ \lim_{s\to\infty}s^3\sup_{\tau,\rho_A,\rho_B}\kappa_{\tau,h}
+ =\max_{0\le v\le1}\max\big\{|b(v)|,|2b(v)+v^2a''(v)|\big\}.
+ \label{eq:taper}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $R=1$ and normalize Coulomb energies as before. Cross terms
+vanish for $\tau\le D-2$, so take $\tau\ge D-2$ at large $D$.
+For self energies subtract $1/r+a'(0+)/\tau$ from the kernel.
+The constant integrates to zero. Taylor's estimate at zero and the
+radial Hessian formula bound the norm of the remaining mixed
+derivative by $O_h(1/(\tau^2 r))$. This locally integrable bound
+also holds distributionally since the remainder is $O_h(r/\tau^2)$
+with bounded first derivative. The Schur estimate on the ball and
+\eqref{eq:flux} give self energies $1+O_h(D^{-2})$, uniformly in the
+profiles.
+
+At $v=1$ the left derivative of $a$ is $-\beta$ by the shrinking
+integration interval, so $\beta\ge0$. Subtract
+$\beta(1-v)_+$ from $a(v)$. The remainder has Lipschitz first
+derivative on $v\ge0$ and is zero beyond one. Its radial kernel
+has mixed derivative $O_h(D^{-3})$ between the balls, including
+the front, with no surface delta term. By \eqref{eq:flux} its cross
+form is uniformly $O_h(D^{-3})$. Theorem~\ref{th:front} proves the
+first two statements.
+
+When both endpoints vanish the zero extension of $h$ has an
+$L^2$ weak derivative. The second derivative of $a$ is the negative
+autocorrelation of this derivative divided by $\int h^2$, hence
+continuous, also at $v=1$. At $v=D/\tau$ the radial Hessian of the
+kernel at the center separation has transverse and longitudinal
+eigenvalues
+\[
+ D^{-3}\big[-b(v),-b(v),2b(v)+v^2a''(v)\big].
+\]
+Replacing the mixed derivative by minus this center Hessian costs
+$o(D^{-3})$ in the form, uniformly by continuity, $\tau\ge D-2$
+and the flux estimate. The two remaining vectors are the dipoles
+$\int J_f=\int x f(x)\dd^3x$ and its counterpart for $g$.
+Their lengths are at most one by the degree-one energy inequality
+in Appendix~\ref{app:shells}. A translation derivative of the uniform ball realizes a
+unit vector in any chosen direction. Choosing the appropriate
+directions proves equality, with $v=0$ understood as a limit.
+\end{proof}
+
+For the taper $h(t)=\sin(\pi t)$ on $[0,1]$ one obtains
+$a(v)=(1-v)\cos(\pi v)+\sin(\pi v)/\pi$ on the same interval.
+At $v=1/2$ the longitudinal coefficient is
+$2/\pi+3\pi/4>2$. Thus vanishing endpoints restore the inverse
+cube power, while the coefficient can still exceed the static value.
+This comparison holds at fixed relative switching shape. A ramp of
+fixed absolute duration as $T$ increases is a different limit.

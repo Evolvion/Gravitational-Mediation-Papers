@@ -1,0 +1,75 @@
+% Shared REVTeX typography. The main articles use the reprint grid.
+% The appendices share the single-column grid and continuous equation numbering.
+\PassOptionsToClass{reprint}{revtex4-2}
+\ifdefined\BellArticle
+  \PassOptionsToClass{pra}{revtex4-2}
+\else
+  \PassOptionsToClass{prd}{revtex4-2}
+\fi
+\documentclass[aps,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor}
+\definecolor{seriesInk}{HTML}{154E61}
+\definecolor{seriesSea}{HTML}{006862}
+\definecolor{seriesWarm}{HTML}{964326}
+\definecolor{seriesMuted}{HTML}{415360}
+\usepackage[colorlinks=true,linkcolor=seriesInk,citecolor=seriesSea,
+  urlcolor=seriesSea]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdfdisplaydoctitle=true,
+  pdfsubject={Gravitational Mediation \PartID. \PartName}}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\pdfstringdefDisableCommands{\def\\{ }}
+\urlstyle{same}
+% Keep mathematical sizes and monospaced file names reproducible under XeTeX.
+\DeclareFontFamily{OT1}{cmss}{}
+\DeclareFontShape{OT1}{cmss}{m}{n}{<->cmss10}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<-10>"[lmroman9-bold]:"<10-12>"[lmroman10-bold]:"<12->"[lmroman12-bold]:"}{}
+\DeclareFontFamily{TU}{upmono}{}
+\DeclareFontShape{TU}{upmono}{m}{n}{<->"[lmmono10-regular]:"}{}
+\renewcommand{\ttdefault}{upmono}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-10>cmbx10<10-12>cmbx10<12->cmbx12}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\makeatletter
+% The manuscripts carry complete, hand-set bibliographies. Never ask
+% BibTeX to look up those entries in an empty REVTeX notes database.
+\AtBeginDocument{%
+  \let\auto@bib@innerbib\@empty
+  \let\auto@bib\@empty
+  \let\write@bibliographystyle\relax
+  \setcounter{secnumdepth}{3}%
+  % Open the contents at the numbered sections, with one entry per topic.
+  \def\toclevel@title{5}\def\toclevel@abstract{5}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+  \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}%
+  \def\p@subsection{}\def\p@subsubsection{}}
+% Keep equation labels stable and appendix references unambiguous (B.1, B.2, ...).
+\newcommand{\SeriesAppendix}{%
+  \appendix
+  \@removefromreset{equation}{section}%
+  \def\theequation@prefix{}%
+  \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+  \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}}
+\makeatother
+\newcommand{\PaperTitle}[1]{%
+  \hypersetup{pdftitle={#1}}%
+  \title{#1}%
+  \author{Jan Vorel}
+  \email{jan.vorel@evolvion.com}
+  \noaffiliation
+  \date{30 December 2026}}

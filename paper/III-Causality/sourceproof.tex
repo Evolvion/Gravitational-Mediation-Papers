@@ -1,0 +1,97 @@
+\section{Normalization and physical scale of the source}
+\label{app:source}
+
+\subsection{Quadrupole strength}
+
+To verify \eqref{eq:curvature}, integrate $\frac12\int
+h_{\mu\nu}\delta T^{\mu\nu}\dd^3x\,\dd t$ by parts, using
+$h_{\mu\nu}$ here for the linear metric perturbation. Compact
+support eliminates the boundary terms. The contraction with the
+symmetric $I_{ij}$ selects
+\[
+ \partial_i\partial_j h_{00}
+ -\partial_0\partial_i h_{0j}-\partial_0\partial_j h_{0i}
+ +\partial_0^2 h_{ij}=-2R_{i0j0}
+\]
+in one curvature convention. This gives the stated magnitude of
+the coupling. Symmetry of $I$ also removes the antisymmetric angular
+momentum integral in \eqref{eq:source}.
+
+For a real pulse $f$, use $\widehat f(k)=\int\ee^{-\ii k w} f(w)\dd w$.
+The gravitational quadrupole energy spectrum
+\cite[Eqs.~(11)--(13)]{GR}, divided by $\hbar\omega$, gives the mean
+number of emitted quanta of the free coherent field,
+\[
+ \frac{\GM}{5\pi\hbar c^5}\int_0^\infty
+ \omega^5\sum_{ij}|\widehat I_{ij}(\omega)|^2
+       |\widehat u(\omega\hat{\mathbf k}/c)|^2\dd\omega .
+\]
+The spatial multiplier is exact for \eqref{eq:source} because its
+stress separates, and it is independent of direction for radial $u$.
+Insert $\widehat I_{ij}=I_*\mathsf D_{ij}T_p\widehat f(\omega T_p)$
+and $\sum_{ij}\mathsf D_{ij}^2=2$. Matching the coefficient of
+$k^5|\widehat f(k)|^2\dd k$ gives \eqref{eq:strength}. In natural
+units an equivalent check uses the metric normalization $32\pi\GM$
+and the transverse traceless projector $\Pi$ with angular average
+$\av{\mathsf D:\Pi:\mathsf D}=4/5$. The curvature-difference
+measure is $8\GM\omega^5\dd\omega/(5\pi)$ before multiplying by
+the squared interaction coefficient. The factor of two in $f_r$
+is already present in the two terms of $H_{Ar}$.
+
+\subsection{A positive common background}
+
+The perturbation has signed energy density. To construct a common
+static dust background for all branches put $a_0=.01cT_p$ and
+convolve
+\[
+ u_0(\mathbf x)=A a_0^{-3}(1-|\mathbf x|^2/a_0^2)_+^4,\qquad
+ A=3465/(512\pi),
+\]
+with a smooth radial probability bump of radius $.1a_0$. The
+background has constant density in the ball of radius $1.1a_0$.
+The boundary may also be tapered outside that ball. Differentiating
+$u_0$ and maximizing before convolution yields
+\[
+ \frac{a_0^5}{A}|\mathsf D:\nabla\nabla u|\le64/9,\qquad
+ \frac{a_0^4}{A}|\mathsf D\nabla u|\le\frac8{\sqrt7}(6/7)^3,\qquad
+ \frac{a_0^3}{A}u\le1 .
+\]
+Differentiating $h_\beta$ before time smoothing gives
+\[
+ |f_r|\le2,\qquad
+ |f_r'|\le B_1=2\sqrt{36+4\beta^2},\qquad
+ |f_r''|\le B_2=B_1\sqrt{16+4\beta^2}+12 .
+\]
+In coordinates $x^0=ct$ write the total energy component, momentum
+column and stress block as $\epsilon,j,S$. For any $|v|<1$,
+$\epsilon-j\cdot v\ge |j-Sv|$ follows from
+$\epsilon\ge2|j|+\|S\|_{\rm op}$. This suffices for the dominant
+energy condition. Allowing for the signed perturbation in $\epsilon$,
+a sufficient common mass in the ball is therefore
+\[
+ M_{\rm lab}\ge
+ \frac{3465}{384}(1.1)^3\frac{I_*}{a_0^2}
+ \left[\frac{64}{9}+.01 B_1\frac8{\sqrt7}(6/7)^3+
+             \frac{.01^2}{2}B_2\right].
+\]
+This construction concerns prescribed stress histories in the
+linear calculation. It supplies neither a constitutive relation
+nor causal actuators or a coherence mechanism.
+
+\paragraph{Ordinary mass transport.}
+At $\beta=2.35$ with the strength of Proposition~\ref{prop:pulse}
+and $T_p=1$ ns, the displayed sufficient mass is approximately
+$2.86\times10^{-7}$ kg using CODATA central values \cite{Constants}.
+For mass flow within radius $1.1a_0$ the derivative of the $xx-yy$
+moment is bounded by $2(1.1a_0)M_{\rm lab}v_{\rm rms}$ by
+Cauchy--Schwarz. On branch $r=1$ its magnitude at the midpoint is
+at least $2 I_*(2\sqrt3\,\beta-.01B_2)/T_p$, since smoothing
+changes the unsmoothed slope by at most $.01B_2$. Thus
+\[
+ v_{\rm rms}\ge\frac{I_*}{1.1a_0 M_{\rm lab}T_p}
+                          (2\sqrt3\,\beta-.01B_2).
+\]
+For $M_{\rm lab}=10^{-6}$ kg this gives the speed quoted in
+Section~\ref{sec:pulse} and an instantaneous kinetic energy of
+at least about $1.9$ kJ in the nonrelativistic transport model.
+It is a conditional estimate for that mass flow.

@@ -1,0 +1,50 @@
+\subsection{Local noise that switches registers}\label{sec:clock}
+
+\begin{proposition}[Switching under a static generator]\label{prop:clock}
+Allow extra local bit flips on observables with zero mass profiles,
+so $G\succeq CW$. Keep the mass density diagonal and time independent.
+From separable inputs the supremum of $\|\rho^{T_B}\|_1$ is one if
+$\kappa_p(s)\le C/\sqrt{1+C^2}$ and infinite otherwise, allowing
+arbitrary finite memories and durations.
+\end{proposition}
+
+\begin{proof}
+The first case is \eqref{eq:exclusion}. Otherwise choose a pair of
+two-branch registers, admissible densities and a duration $T$ giving
+partial-transpose norm $v>1$ by Proposition~\ref{prop:qubits}.
+With $M$ fresh register pairs, coupling each in turn for $T$ yields
+$v^M$ by multiplicativity. We implement this schedule in the limit
+using only a static generator.
+
+At each site add $N$ clock bits initially zero and independent flips
+$\gamma(X_i\rho X_i-\rho)$ at rate $\gamma=\ln 2/(2T)$. These are
+positive double-commutator contributions to $G-CW$. At $t=rT$ the
+mean fraction of ones is $q(r)=(1-2^{-r})/2$. Let the diagonal mass
+observable select register $j$ when the fraction lies between
+$q(j-1)$ and $q(j)$, extending the last interval to one. Use the
+same two physical profiles for every register and compensate fixed
+local phases in the Hamiltonian.
+
+The clocks stay classical. Conditional on their histories the
+registers evolve under the selected generators. For fixed $M$, at
+every noninteger $r\in(0,M)$ the probability that either site selects
+the wrong register tends to zero by concentration. Dominated
+convergence gives vanishing expected duration of wrong selections.
+The conditional output differs from the ideal one in trace norm
+by at most this duration along the history times the largest norm
+difference of two register generators, by variation of constants
+and channel contractivity. This constant is finite and independent
+of $N$. After discarding the clocks the register state therefore
+converges in trace norm. Partial transpose is continuous in the
+fixed register dimension. Choose $M$ for the desired yield and then
+$N$ sufficiently large. Discarding local clocks cannot increase the
+partial-transpose norm.
+\end{proof}
+
+For example, at $s=2.016$, $C=p=1$, \eqref{eq:series} gives
+$.8<\kappa_1<.81$ and $u^3<1/\sqrt2$. The fixed-basis bound is below
+$.81/\sqrt{1-.81^2}<1.39$. The sine grid in \eqref{eq:fingrid}
+at $k=.8$, $n=64$ gives $v>1.26$, so even two successive pairs
+exceed $1.56$ with sufficiently accurate clocks. The unbounded
+supremum uses growing resources across the family. It requires
+transitions between branches, excluded in Theorem~\ref{thm:capacity}.

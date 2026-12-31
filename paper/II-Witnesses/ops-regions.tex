@@ -1,0 +1,294 @@
+\section{What four spin averages tell us about the measurement record}\label{ops:regions}
+We use the spin conventions of \eqref{eq:w-data} and \eqref{eq:w-output}.
+The local simulation in Theorem~\ref{th:w-shadow} under~\eqref{eq:w-fixed} is one possible
+account of a fringe. A less restrictive alternative allows the
+likelihood of a record to depend jointly on both laboratories,
+while requiring its phase to separate. We now derive the exact
+test of that alternative and show when it determines the entire map.
+
+Use $\ketq{++}$, a fixed path basis and trusted axes. In addition
+to $p=\langle XI\rangle$ and $q=\langle IX\rangle$ define
+\[
+  r_A=\langle YZ\rangle,\qquad r_B=\langle ZY\rangle,\qquad
+  h=(p+q-r_A-r_B)/2 .
+\]
+The three settings $XX,YZ,ZY$ suffice. Use the branch convention
+of~\eqref{eq:w-output}. With opposite labels reverse the signs of both
+mixed terms. All bounds below use the same calibration on all trials.
+
+\subsection{Which histories are being tested?}
+Given a resolved classical history $e$, allow a diagonal multiplier
+\begin{equation}\label{ops:class}
+  K_e(i,j)=m_e(i,j)\exp[\mathrm i\alpha_e(i)+\mathrm i\beta_e(j)],\qquad i,j\in\{0,1\}.
+\end{equation}
+The \emph{positive} class has $m_e\ge0$. The \emph{signed} class allows
+any real $m_e$. Completeness means $\sum_e |K_e(i,j)|^2=1$ for each
+input string, with integrals allowed. The joint likelihood need not
+factor. A global measurement of two commuting densities can therefore
+be included even when it creates entanglement. Equation~\eqref{ops:class}
+imposes no Gaussian law or Markov assumption.
+
+For necessity we can even start with mixtures of products correlated
+with classical side information. Refinement of a record, adaptation
+to earlier outcomes and multiplication of successive diagonal factors
+preserve the condition. Local path-controlled memories starting in a
+product also reduce to row and column factors by expanding their final
+trace in a product basis. Selection on records before choosing settings
+respects the normalized bounds. For an unobserved map one admissible
+Kraus representation suffices. For a test using actual records the
+restrictions must hold in the measured basis.
+
+Write the unnormalized output vector in order $00,01,10,11$ as
+$z=(a,b,c_0,d_0)$. Its invariant product is
+\[
+ \Xi(z)=ad_0\,\overline{b c_0},\quad
+ E=|a|^2+|d_0|^2,\quad O=|b|^2+|c_0|^2,\quad M=E+O .
+\]
+Entrywise multiplication multiplies $\Xi$. Initially $\Xi\ge0$ on
+each product component. The signed rule keeps $\Xi$ real and the
+positive rule keeps $\Xi\ge0$. Conversely, for a pure vector these
+conditions suffice to remove all phases by row and column phases up
+to the allowed signs. Make the first row and first column nonnegative
+and inspect $d_0$. When an entry vanishes, the nonzero edges in the
+bipartite row--column graph contain no cycle and all phases can be
+removed. The mixed-state statements below use convex mixtures of
+these vectors, never the phase of a product of averaged entries.
+
+\begin{proposition}[A sharp linear test]\label{ops:linear}
+Every signed history ensemble satisfies $|h|\le1$ after normalization.
+More generally, with unnormalized quadratic expectations on a single vector,
+\[
+  h(z)^2\le 4 EO+16\operatorname{Im}\Xi(z)
+       \le M^2+16\operatorname{Im}\Xi(z).
+\]
+For $z=(1,e^{-ic},e^{-ic},1)/2$, $h=\cos c+\sin c$ and both
+inequalities are equalities. Thus the unit bound is tight and the
+largest quantum value is $\sqrt2$.
+\end{proposition}
+\begin{proof}
+Put $m_A=2(\bar a c_0+\bar b d_0)$ and $n_A=2(\bar a c_0-\bar b d_0)$.
+Exchange $b,c_0$ to define $m_B,n_B$. Then $p=\Re m_A$, $r_A=\Im n_A$,
+$r_B=\Im n_B$ and $q=\Re m_B$. For arbitrary real $u,v$, expansion gives
+\begin{equation}\label{ops:four}
+ |u m_A+i v n_A|^2+|v m_B+i u n_B|^2
+  =4(u^2+v^2)EO+32uv\Im\Xi .
+\end{equation}
+Take $u=v=1$ and bound the square of the mean of the two real parts.
+For real $\Xi$ sum $|h(z_e)|\le M_e$ over histories. In general
+$16|\Xi|\le M^2$ by the arithmetic--geometric mean inequality. The
+stated example at $c=\pi/4$ attains the resulting maximum.
+\end{proof}
+A useful interpretation for any pure-state ensemble of a normalized
+state is $\mathbb E[16\Im\Xi]\ge h^2-1$, with each vector normalized
+before taking the expectation. If $|h|>1$, every decomposition
+must give positive weight to vectors with $\Im\Xi>0$. The statistic
+still requires trusted axes and a common preparation.
+
+\subsection{The complete sets of four averages}
+Introduce a nonnegative $2\times2$ matrix
+\[
+ D=\begin{pmatrix}|p|&|r_A|\\ |r_B|&|q|\end{pmatrix}
+    =\begin{pmatrix}a_1&b_1\\c_1&d_1\end{pmatrix},\qquad
+ \Delta_D=\det D .
+\]
+Write $\|D\|_2$ for the largest singular value and $\|D\|_F$ for
+the square root of the sum of the four squared entries.
+
+\begin{theorem}[Exact four-coordinate regions]\label{ops:regiontheorem}
+The following are necessary and sufficient for the indicated four
+averages. Each entry must lie in $[-1,1]$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source class & Condition\\
+\midrule
+Separable states & $|r_A|+|r_B|\le \sqrt{(1-p^2)(1-q^2)}$\\
+Positive histories, $\Delta_D<0$ & $\|D\|_F\le1$\\
+Positive histories, $\Delta_D\ge0$ & $\|D\|_2\le1$\\
+Signed histories & $\|D\|_2\le1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For either history class, a feasible quadruple can be produced from
+$|++\rangle$ by a complete four-outcome diagonal instrument of that
+class. The construction permits unrestricted joint amplitudes.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:w-shadow} proves the separable bound. For the
+converse fix the $X$ components at $p,q$. Use the remaining Bloch
+lengths along $Y,Z$ for one product and $Z,Y$ for a second, choosing
+their signs. Mix them with weights $|r_A|,|r_B|$ divided by the right side.
+Fill the remainder with the product having zero $Y,Z$ components.
+If the denominator vanishes this last product suffices.
+
+For a normalized real vector up to local phases, parametrize the
+real entries as
+\[
+  (a,d_0)=\sqrt E(\cos\alpha,\sin\alpha),\qquad
+  (b,c_0)=\sqrt O(\cos\beta,\sin\beta)
+\]
+before multiplying the second row and column by $e^{i\theta},e^{i\phi}$.
+Put $P=4EO$, $X_0=\sin^2(\alpha+\beta)$ and
+$Y_0=\sin^2(\beta-\alpha)$. Direct substitution gives
+\begin{equation}\label{ops:factor}
+ D=\sqrt P\begin{pmatrix}\sqrt{X_0}&\sqrt{Y_0}\\
+ \sqrt{1-X_0}&\sqrt{1-Y_0}\end{pmatrix}
+ \odot\begin{pmatrix}|\cos\theta|&|\sin\theta|\\
+                     |\sin\phi|&|\cos\phi|\end{pmatrix}.
+\end{equation}
+Here $\odot$ is the entrywise product. The first factor has unit
+columns and the second has unit rows. All $P,X_0,Y_0$ in $[0,1]$
+are possible in the signed case. Positivity requires
+$X_0-Y_0=\sin(2\alpha)\sin(2\beta)\ge0$. Conversely choose
+$\alpha+\beta=\arcsin\sqrt{X_0}$ and
+$\beta-\alpha=\arcsin\sqrt{Y_0}$ on $[0,\pi/2]$. If $X_0\ge Y_0$
+this makes both angles nonnegative and at most $\pi/2$.
+The two phase quadrants assign the four signs independently.
+
+Apply Cauchy--Schwarz to each row acting on a vector and then sum
+the resulting squared bounds down the columns. This yields
+$\|D\|_2\le\sqrt P\le1$. In a mixture the absolute data are dominated
+entrywise by the mixture of the absolute data. Testing on nonnegative
+vectors proves the same contraction bound.
+
+For the additional positive constraint use any nonnegative test
+matrix $N$ with rows $(a',b')$ and $(c',d')$ with $\det N\le0$. Write
+$L^2=a'^2+b'^2$, $K^2=c'^2+d'^2$. Its pairing with the absolute
+data in~\eqref{ops:factor} is at most
+\[
+ \sqrt{a'^2 X_0+b'^2 Y_0}+
+ \sqrt{c'^2(1-X_0)+d'^2(1-Y_0)}\le \|N\|_F.
+\]
+Indeed, divide the two radicands by $L^2,K^2$ respectively.
+Their new sum is
+$1+(X_0-Y_0)(a'^2/L^2-c'^2/K^2)\le1$.
+Apply Cauchy--Schwarz with weights $L,K$. A zero row follows directly.
+The estimate passes to mixtures. Apply it with $N$ equal to the
+aggregate $D$ when $\Delta_D<0$ to obtain $\|D\|_F^2\le\|D\|_F$.
+
+For the converse, if $0<\|D\|_F\le1$ set
+$P=\|D\|_F^2$ and $X_0=Y_0=(a_1^2+b_1^2)/P$.
+Normalize the two rows to construct the second factor in~\eqref{ops:factor},
+with zero rows free. Zero data take $P=0$. Otherwise suppose
+$\sigma=\|D\|_2\le1$ and all entries are strictly positive. Choose
+positive unit singular vectors $l,k$ with $Dk=\sigma l$ and
+$D^\top l=\sigma k$. These exist by maximizing on nonnegative unit
+vectors. Factor $D=\sigma F\odot B$ by
+\[
+ F_{ij}^2=\frac{D_{ij}l_i}{\sigma k_j},\qquad
+ B_{ij}^2=\frac{D_{ij}k_j}{\sigma l_i}.
+\]
+The column and row normalizations hold. The determinant of the
+entrywise squares of $F$ has the sign of $\Delta_D$, so
+$X_0-Y_0$ has that sign too. Choose $P=\sigma^2$. Boundary matrices
+follow by adding a small positive constant to every entry, rescaling
+to norm at most one if needed, and using compactness. In the positive
+case a strictly positive determinant persists under this perturbation,
+and determinant zero was covered by the Frobenius case.
+
+Finally let $z$ be the resulting vector. Use four diagonal Kraus
+operators whose vectors of entries are
+\[
+   z_{ij}=X_A^i X_B^j\,\mathcal C^{\,i+j}z,\qquad i,j=0,1 ,
+\]
+where $\mathcal C$ means complex conjugation of the design coefficients.
+No antiunitary operation on an input is needed. The permutations
+make the squared moduli sum to one in each column. Each outcome on
+$|++\rangle$ has probability $1/4$. A single flip changes both $YZ,ZY$
+in sign and conjugation changes both back. Hence the four averages
+are unchanged. The averaged state has uniform populations and vanishing
+$YI,IY,XZ,ZX$. This proves the claimed attainability.
+\end{proof}
+
+\subsection{Consequences for the dephasing channel}\label{ops:diff}
+For duration $T$, equations~\eqref{eq:w-data} and~\eqref{eq:w-output} give
+\[
+  (p,r_A,r_B,q)=(x\cos c,-x\sin c,-y\sin c,y\cos c).
+\]
+Since $I-DD^\top$ has diagonal entries $1-x^2,1-y^2$ and
+off-diagonal $-xy|\sin 2c|$, the exact signed test becomes
+\begin{equation}\label{ops:signed}
+  \sin^2(2c)\le (e^{2a_A}-1)(e^{2a_B}-1).
+\end{equation}
+For positive histories add $x^2+y^2\le1$ if $\cos(2c)<0$.
+The construction in Theorem~\ref{ops:regiontheorem} then matches all
+populations and all coherences differing on one side at this duration
+for \emph{every input}. Indeed, the output on $|++\rangle$ equals
+the entrywise multiplier divided by four. The four additional
+single-flip moments and three population contrasts vanish in both
+outputs. Coherences differing on both sides are unrestricted by this
+argument.
+
+Compare the local condition~\eqref{eq:w-fixed}. The four numbers
+$(p,r_A,r_B,q)=(.6,-.4,-.4,.6)$ meet the positive test but violate
+the separable one. The choice $(0,1,1,0)$ is signed and violates
+the positive test. A controlled
+sign is an entangling signed multiplier.
+
+\begin{corollary}[Every duration, including the double flips]\label{ops:all}
+For the stated time-homogeneous generator, every duration admits
+a representation of the \emph{full unobserved map} by positive
+histories if and only if $g_Ag_B\ge16\omega^2$. The same condition
+is necessary and sufficient for signed histories. It permits
+entanglement when the noise is sufficiently correlated.
+\end{corollary}
+\begin{proof}
+Divide~\eqref{ops:signed} by $T^2$ and take $T\downarrow0$.
+For sufficiency we spell out a Gaussian completion, using the
+self-term freedom in \cite{LP}. Put $G=T\Gamma$ and
+\[
+  S_{12}=S_{21}=-T\omega,\qquad
+  S_{11}=S_{12}g_{AB}/g_B,\qquad S_{22}=S_{12}g_{AB}/g_A .
+\]
+If a denominator vanishes then $\omega=0$ and we take $S=0$.
+Otherwise $G\pm4S$ have nonnegative diagonal entries and determinant
+$T^2(g_Ag_B-g_{AB}^2)(1-16\omega^2/(g_Ag_B))\ge0$.
+Choose $R_\pm^\top R_\pm=G\pm4S$ and stack matrices vertically,
+\[
+ U=\tfrac12\binom{R_+}{R_-},\qquad V^\top=\tfrac14\binom{R_+}{-R_-}.
+\]
+Thus $U^\top U+4VV^\top=G$ and $VU=S$. For $z=(s_A,s_B)^\top$
+of signs, use the multipliers
+\[
+ K_y(z)=(2\pi)^{-n/4}
+   \exp[-|y-Uz|^2/4+i z^\top V y],\quad y\in\mathbb R^n
+\]
+where $n$ counts the rows of $U$. The moduli squared integrate to
+one and the phase is local. Completing the square gives
+\[
+ \int K_y(z)\overline{K_y(z')}\,dy
+ =\exp[-(z-z')^\top G(z-z')/8+i(z-z')^\top S(z+z')/2].
+\]
+The diagonal entries of $S$ cancel because both signs square to one.
+The remaining exponent has phase $-T\omega(s_A s_B-s'_A s'_B)$,
+as required.
+\end{proof}
+This derivation uses the self-term freedom of \cite{LP}. Necessity
+holds even for the wider signed class. For time-dependent coefficients
+in a fixed basis the pointwise product bound implies the integrated
+one by Cauchy--Schwarz. The construction then still applies.
+
+\paragraph{Other models.}
+The fixed-path jump law of Piccione and Bassi \cite{GPSL} belongs
+to the positive class when the rate density is an additive sum
+of the branch densities. Its joint square root is real and the
+phase is a linear functional of this sum. No-jump attenuation is
+also real. This observation allows overlapping profiles and classical
+jump conditioning. It excludes additional two-body coherent terms
+and non-diagonal success filters. It is consistent with the separate
+filtered Bell example in Appendix~\ref{sec:jumpbell}.
+
+\paragraph{Unequal losses.}
+One may fix $0\le t\le1$ before taking data and use
+\[
+ h_t=t p+(1-t)q-\sqrt{t(1-t)}(r_A+r_B).
+\]
+Testing the contraction with unit vector $(\sqrt t,\sqrt{1-t})$
+gives $|h_t|\le1$. The initial slope for the phase convention above
+is $4|\omega|\sqrt{t(1-t)}-[t g_A+(1-t)g_B]/2$. With positive rates
+the choice $t=g_B/(g_A+g_B)$ detects any strict product deficit at
+short times. To select a weight after measuring, construct simultaneous
+confidence intervals for the entries and minimize the appropriate
+test over their joint box. Substituting a data-dependent weight into
+a fixed-weight significance calculation can overstate the evidence.

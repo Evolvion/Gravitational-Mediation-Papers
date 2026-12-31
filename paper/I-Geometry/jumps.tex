@@ -1,0 +1,162 @@
+\section{A separate test for Poissonian feedback}\label{sec:poisson}
+
+Returning to $\hbar=1$, consider a discrete change in the classical
+record. This is a different physical
+assumption from diffusive monitoring \cite{mClasses}. We analyze one
+concrete jump law, the gravitational Poissonian spontaneous localization
+model (GPSL) of Piccione and Bassi \cite{mJump}. We keep the exact jump
+phases. The answer depends on overlap of the measured mass densities.
+It cannot be read off from the determinant of a diffusive approximation.
+
+Write $\nu=\gamma_{\rm jump}/m_0>0$ for the rate per unit mass in
+\cite{mJump}. In two frozen branch registers let $a_s(x),b_t(x)$ be the
+nonnegative smeared mass densities of the two bodies, $s,t=\pm1$,
+of fixed integrals $m_A,m_B$. Put $m=m_A+m_B$. For
+$\Phi[f](x)=(G_N/\nu)\int f(y)/|x-y|\,d^3y$, the diagonal jump at $x$
+has entries
+\begin{equation}
+ k_{st}(x)=\sqrt{a_s(x)+b_t(x)}
+      \exp i\bigl(\Phi[a_s](x)+\Phi[b_t](x)\bigr).
+ \label{eq:poissonK}
+\end{equation}
+Denote the diagonal operator by $K_x$, and write $k(x)$ for the
+$2\times2$ array of its entries. The generator is
+$\nu\bigl(\int K_x\rho K_x^\dagger\,d^3x-m\rho\bigr)$, up to local
+Hamiltonians. Indeed $\int K_x^\dagger K_x\,d^3x=mI$. There is no
+additional direct Newtonian commutator here.
+
+\subsection{Separation and a finite-tail estimate}
+
+If at almost every $x$ one entire laboratory contributes zero to the
+measured densities, the jump is a local measurement followed by local
+unitaries. The no-jump factor is scalar. More explicitly, choose which
+laboratory clicks with probabilities $m_A/m,m_B/m$, measure the
+normalized mass density there, communicate the outcome and apply both
+local phases. This is LOCC, even for many branches and intervening local
+controls. Separation of the \emph{effective} supports suffices here.
+
+For two fixed branches define
+\[
+ \begin{gathered}
+ P(x)=|k_{++}k_{--}|,\qquad Q(x)=|k_{+-}k_{-+}|,\\
+ p=\int P,\quad q=\int Q,\quad H_0=\int |P-Q| .
+ \end{gathered}
+\]
+These integrals use $d^3x$. By Cauchy--Schwarz, $p,q\leq m$.
+The phases in the two products coincide, so $|\det k(x)|=|P-Q|$.
+
+\begin{proposition}[Poissonian tail bound]\label{prop:jump}
+For separable input and a single fixed-basis interval of duration $T$,
+with at most commuting local phases, the unconditional negativity obeys
+\begin{equation}
+ \begin{aligned}
+ \mathcal N(T) &\leq
+ \frac{\nu T H_0}{4}\int_0^1
+ \exp[-\nu T(m-u p-(1-u)q)]\,du\\
+ &\leq\frac{\nu T H_0}{4}.
+ \end{aligned}
+ \label{eq:gpslbound}
+\end{equation}
+If every bare branch of Alice and every bare branch of Bob are
+separated by the same slab of width $d$ and the smoothing is isotropic
+Gaussian with coordinate standard deviation $\sigma$, then
+\begin{equation}
+ H_0 \leq 2\sqrt{m_A m_B}\,\exp[-d^2/(8\sigma^2)] .
+ \label{eq:gpsltail}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By convexity consider a product vector with normalized amplitudes
+$\alpha_s,\beta_t$. After $n$ specified jumps the vector has amplitudes
+$\alpha_s\beta_t\prod_i k_{st}(x_i)$. Its unnormalized negativity is
+the absolute determinant of this amplitude matrix, by the Schmidt
+decomposition. The factor
+$|\alpha_+\alpha_-\beta_+\beta_-|$ is at most $1/4$. The remaining
+absolute difference $|\prod_i P(x_i)-\prod_i Q(x_i)|$ integrates
+to at most $H_0\sum_{j=0}^{n-1}p^j q^{n-1-j}$ by telescoping. Sum
+with weights $e^{-\nu mT}(\nu T)^n/n!$ and use the divided difference
+of the exponential, including the continuous limit $p=q$. This gives
+\eqref{eq:gpslbound}.
+
+Moreover,
+\[
+ \begin{aligned}
+ |P-Q|^2&\leq |P^2-Q^2|\\
+ &=|(a_+-a_-)(b_+-b_-)|\\
+ &\leq(a_++a_-)(b_++b_-).
+ \end{aligned}
+\]
+Choose the normal coordinate $z$ with bare supports at $z\leq-d/2$
+and $z\geq d/2$. Apply Cauchy--Schwarz to the integral of the square
+root of the last product using weights $e^{\lambda z}$ and
+$e^{-\lambda z}$ inside the respective factors. Gaussian convolution
+bounds the result by $2\sqrt{m_A m_B}
+\exp[-\lambda d/2+\sigma^2\lambda^2/2]$. Minimize over $\lambda\geq0$.
+\end{proof}
+
+\subsection{Bare disjointness alone is insufficient}
+
+The distinction is exact, even at any prescribed finite aspect ratio
+$s_0>2$ of the \emph{bare} laboratories. Fix a positive Gaussian width
+$\sigma$, equal point masses, and $\nu>0$. Take the centers at
+$\mp s_0 h\,\mathbf e_y/2$, the two branch offsets in each laboratory at
+$\pm h\mathbf e_x$ and the bare radii $h$. For every fixed $s_0$ and
+all sufficiently small $h>0$, the initial equal product superposition
+becomes entangled. This is a small-displacement result at fixed
+smoothing. The physical separation tends to zero with $h$.
+
+To prove it, let $\mu$ be the common smeared density at $h=0$,
+$f=-\partial_x\mu$ and $\psi=\Phi[f]$. The order-$h$ translations of
+the two centers cancel in the total density. Factoring
+$k_0=\sqrt{2\mu}\,e^{2i\Phi[\mu]}$ out of $K_x$, the order-$h$
+coefficient is
+\[
+ \left(\frac{f}{4\mu}+i\psi\right)(Z_A+Z_B).
+\]
+In $K_x/k_0$ the coefficient of $h^2 Z_AZ_B$ equals
+$-f^2/(16\mu^2)-\psi^2+i f\psi/(2\mu)$.
+The bare second translation derivatives enter only identity and local
+terms. Each expansion may be integrated at fixed $s_0$. Derivatives
+of translated Gaussians divided by the same Gaussians are polynomials
+with uniformly bounded coefficients for bounded offsets, while the
+Gaussian potential and its first two derivatives are bounded. These
+give an integrable polynomial times a wider Gaussian for the products.
+
+For any scalar $k_0$, the terms in the Lindblad dissipator linear
+in $K_x-k_0I$ reduce to a commutator with its anti-Hermitian part
+after multiplication by $\bar k_0$. Consequently the generator modulo
+local Hamiltonians, divided by $h^2$, converges to
+\begin{align}
+ &iJ[Z_AZ_B,\rho]-\tfrac{d_0}{2}
+ [Z_A+Z_B,[Z_A+Z_B,\rho]],\nonumber\\
+ &J=\nu\int f\psi=\|f\|_G^2>0,\qquad
+ d_0=\nu\int\left(\frac{f^2}{8\mu}+2\mu\psi^2\right).
+ \label{eq:jumpnear}
+\end{align}
+The compressed partial-transpose derivative for the equal product
+input therefore has a negative eigenvalue
+$h^2(d_0-\sqrt{d_0^2+J^2})+o(h^2)$, proving the assertion.
+The square inequality $d_0\geq J$ provides a consistency check but
+does not prevent the negative eigenvalue. The effective Gaussian
+profiles almost coincide in this limit and the force is modified on
+the scale of the experiment. No inference about unsmeared forces or
+all jump models follows. Appendix~G of Paper~II gives a finite-parameter
+example of a heralded Bell violation in this jump law. Its bare
+plates can be disjoint, while the smoothed profiles overlap.
+
+\paragraph{Exact numerical test at any spacing.}
+For a diagonal two-branch jump law compute the Hermitian array
+$D_{st,uv}=\nu\int k_{st}\bar k_{uv}-\nu m$ and its reshuffling
+$B_{st,uv}=D_{sv,ut}$. Let $\Pi$ project off the constant vector.
+All-time separability of the channel is equivalent to
+$\Pi B\Pi\succeq0$. Indeed a negative direction gives a negative
+partial-transpose derivative on the equal product input. Conversely
+if $C=\Pi B\Pi\succeq0$, the entries of $B-C$ have the form
+$z_i+\bar z_j$. The entrywise exponential of $TC$ is positive
+semidefinite by its series of Schur powers, so the entrywise
+exponential of $TB$ is too, by diagonal congruence. This is precisely
+the partial transpose of four times the equal product output. The
+local encoding of that output as the channel's Choi state then gives
+separability for these two qubits. Extra independent diagonal jumps
+are included by adding their arrays before the test.

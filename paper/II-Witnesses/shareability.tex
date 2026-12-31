@@ -1,0 +1,52 @@
+\subsection{Which collective measurements still obey a Bell bound?}
+
+A second pair lets each laboratory perform a joint measurement.
+There is a distinction between measuring several pairs together
+and comparing the outcomes of a joint filter before choosing the settings.
+
+\begin{corollary}[Independent pairs and one-way processing]\label{cor:w-share}
+Take any finite number of independently prepared outputs of
+Theorem~\ref{th:active}, including states heralded separately on each
+pair. The parties may perform arbitrary joint measurements on their
+own systems. If either party has at most two settings, the statistics
+have a local hidden-variable model, with any finite numbers of
+outcomes and of settings at the other site.
+
+The conclusion still holds if, before the settings are chosen, Alice
+applies a joint instrument, selects an outcome and sends a message
+to Bob, who applies a trace-preserving channel depending on the
+message. In this case Bob is the party with at most two settings.
+The roles may be exchanged.
+\end{corollary}
+\begin{proof}
+Call a state on $AB$ extendible on $B$ if it has an extension to
+$ABB'$ symmetric in $B,B'$ with the given $AB$ marginal. We show
+that each pair admits such an extension, and separately one on $A$.
+If the Alice marginal has rank one the pair is a product.
+Otherwise filter on Alice by a multiple of $\rho_A^{-1/2}$.
+In the normalized state $\sigma$, Alice has zero spin mean. Write
+$b$ for Bob's spin mean and $T$ for the filtered spin matrix.
+Theorem~\ref{th:active} permits this extra local filter. Thus
+\[
+ \Trq\sigma^2=\tfrac14(1+|b|^2+\|T\|_{\mathrm F}^2)
+ \le\tfrac14(2+|b|^2)\le\Trq\sigma_B^2 .
+\]
+This implies extendibility by the two-qubit criterion of
+Chen et al.~\cite{ChenExtension}, whose right-hand side for the
+required marginal purity is $\Trq\sigma^2-4\sqrt{\det\sigma}$.
+Undo the filter on Alice in the extension and renormalize.
+
+Tensor the extensions and group all the $B$ systems together.
+Alice's instrument preserves the extension on every retained outcome.
+Apply Bob's conditional channel to both $B$ and $B'$. Each marginal
+is correct because the map on the other system is trace preserving.
+Now measure Bob's first setting on $B$ and his second on $B'$.
+Their two outcomes form a classical variable, independent of Alice's
+setting, with Alice's conditional state giving her response
+probabilities \cite{TDS}. Marginalizing reproduces either choice at Bob.
+\end{proof}
+
+In particular, collective measurements alone cannot activate CHSH
+on these independent pairs. Keeping only runs in which both parties'
+joint filters succeed can break the extension. This is the resource
+used by the two-copy protocol in Appendix~\ref{sec:w-two}.

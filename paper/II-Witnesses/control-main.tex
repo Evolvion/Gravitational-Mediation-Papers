@@ -1,0 +1,147 @@
+\subsection{How much entanglement can one pair acquire?}
+Write $\Neg=(\|\rho^{T_B}\|_1-1)/2$ for the negativity and
+$\Ch$ for the two-qubit concurrence. The spin bound alone would
+allow $\Neg=(\sqrt3-1)/4\simeq.18301$. A state reaching that
+value in the invariant set has $T=-I/\sqrt3$ and zero spin means.
+The restriction to initially separable matter lowers the limit.
+
+\input{controlled-limit}
+
+\paragraph{Why there are two numbers.}
+For a full-rank entangled state, the minimizing filter of
+Appendix~\ref{sec:w-activeproof} gives normalized Bell weights
+$(1+s)/2,r_1/2,r_2/2,r_3/2$ with $s>0$.
+The original concurrence is $fs\le s$. Invertible local filters
+preserve these normalized weights, while a rank-one outcome
+returns the pair to a separable state. Appendix~\ref{sec:w-supremum}
+proves two differential inequalities on the weights. First
+\[
+  \sum_{i<j}r_i r_j\ge s^2\big((1-s_3)/(2s_3)\big)^2 .
+\]
+As $\sum_i r_i=1-s$, a missing weight forces $s\le s_3$.
+For $s\ge s_3$, define $t$ by
+$\sum_i[r_i/(1-s)]^2=(1+2t^2)/3$, so $0\le t\le1/2$.
+The second inequality bounds the gain from redistributing the
+smaller weights,
+\[
+  \operatorname{artanh}s-\operatorname{artanh}s_3
+       \le\int_t^{1/2}\frac{v\,dv}{Q(v)} .
+\]
+The largest gain occurs at equal weights. Appendix~\ref{sec:w-supremum} proves
+these inequalities along resolved histories and treats singular
+states and mixtures separately.
+
+To approach the first limit, start with a mixture of parallel
+equatorial spins and alternate filtered interactions with shared
+random rotations. This keeps the singlet unoccupied. A local
+phase flip then moves the dominant weight to the singlet, and a
+second sequence fills the fourth Bell level while approaching
+equality in the integral bound. Both terminal states are stationary
+under the same constant generator $g_A=g_B=g_{AB}=4\omega>0$.
+Consequently one can reset after failure and leave a success
+undisturbed until a predetermined final time. Each finite attempt
+has positive probability, potentially very small. Complex
+conjugation gives the DP sign. The unrestricted value can be
+approached as the relative gap of mirrored equal balls tends to
+zero. This does not determine the optimum at a fixed positive
+gap or within a fixed time budget.
+
+For comparison, a single uninterrupted use without local drives
+has sharp negativities $.0812896481$ raw and $.0923988042$ after
+an output filter. Three local pulses already give $>.11114209$
+without postselection (Appendix~\ref{app:w-passive}). A directly
+testable consequence of Theorem~\ref{th:w-driven} is the upper
+bound $(1+s_4)/2<.662170554$ on fidelity with any fixed Bell
+state, since its partially transposed projector has norm $1/2$.
+
+\paragraph{A test using only three measured averages.}
+Choose the singlet as the Bell target in calibrated local spin
+frames. Write $c_i=-\brx{\sigma_i\otimes\sigma_i}$,
+$F=(1+\sum_i c_i)/4$ and $x=(2F-1)_+$. The preceding bounds
+also constrain these data \emph{jointly}. For $s_3\le x\le s_4$,
+let $t(x)$ solve the displayed integral inequality above at
+equality with $s=x$. Then
+\[
+ \sum_i c_i^2\le
+ 1+2x^2-\tfrac23(1-x)^2\big(1-t(x)^2\big).
+\]
+The bound is sharp throughout this interval by stopping the second
+stage at the appropriate time. For example, $(.66,.54,.44)$
+gives $F=.66$ and squared sum $.9208$, passing both separate
+ceilings. The joint test excludes these values even if each signed
+average is uncertain by $.001$. Appendix~\ref{sec:w-jointspin} proves the
+bound for arbitrary output filters and mixtures. It also gives
+the simpler inequality $\sum_i c_i^2+.7601x^2\le1$ at every
+allowed fidelity.
+
+\paragraph{Several spin directions.}
+The spin and entanglement bounds also hold for a sum of interactions on
+noncommuting axes. Use all three Pauli operators at each site in
+the double commutator of \eqref{eq:w-gen}, with real matrices
+\[
+ \Gamma=\begin{pmatrix}A&D\\D^T&B\end{pmatrix},\qquad
+ H_{\rm int}=\tfrac14\sum_{ij}W_{ij}\sigma_i\otimes\sigma_j .
+\]
+A sufficient pointwise condition is a splitting
+$A=A_++A_-$, $B=B_++B_-$ satisfying
+\[
+ \begin{pmatrix} A_\pm &(D\pm W)/2\\
+ (D\pm W)^T/2&B_\pm\end{pmatrix}\succeq0
+ \quad\text{for both signs}.
+\]
+It includes $W=\pm D$ when $\Gamma\succeq0$. Decompose each
+matrix into real outer products $(a,b)(a,b)^T$. Each term uses
+the noise observable $a\cdot\sigma_A+b\cdot\sigma_B$ and the
+Hamiltonian $\pm(a\cdot\sigma_A)(b\cdot\sigma_B)/4$.
+After local rotations these are scalar generators saturating
+\eqref{eq:w-rate}. Adding the two signs recovers the prescribed
+noise and Hamiltonian. For constant coefficients approximate the
+sum by the product formula. Approximate piecewise continuous
+coefficients by frozen values, then normalize on any history of
+nonzero limiting probability. The closure arguments in
+Appendices~\ref{sec:w-activeproof} and~\ref{sec:w-singular} cover these
+limits, including a drop in rank. The scalar boundary generator
+used for sharpness is in this class. Necessity of the splitting
+for general tensors is a separate question.
+
+\input{shareability}
+
+\subsection{What two stored pairs can do}\label{sec:w-memory}
+Take two independent copies from the first stage of
+Theorem~\ref{th:w-driven}. By local relabeling, the two Bell
+vectors $(|00\rangle\pm|11\rangle)/\sqrt2$ have probabilities
+$p\to(1+s_3)/2$ and zero, respectively. Within each laboratory
+use the first pair as control of a controlled-NOT onto the
+second. Measure the second pair in $Z$ and compare outcomes
+before choosing settings. Agreement means that both input pairs
+had the same computational-basis parity. For even parity the
+retained state is the plus Bell vector, and the odd states
+contribute zero to the CHSH operator $\sqrt2(XX-YY)$. Hence
+\[
+ \begin{gathered}
+ P=p^2+(1-p)^2\ \longrightarrow\ .54456552\ldots,\\
+ S=2\sqrt2\,p^2/P\ \longrightarrow\ 2.18953068\ldots .
+ \end{gathered}
+\]
+Returning $+1$ at both sites on an agreed failure gives an
+all-attempt score tending to $2.10321187\ldots$. This comparison
+uses one shared flag per two prepared outputs. The preparation
+cost of those outputs is unrestricted.
+
+A short alternative uses two independent constant-drive
+intervals at overlap $.999$, followed by filters and the same
+bilateral gate. Including both pairs' filters gives $P>.02045336$
+and $S>2.00435906$. At the same overlap, eight intermediate
+filters with a reset on either failure give $P>.525711$ and
+$S>2.011182$, or $>2.005878$ counting all attempts. The latter
+protocol uses classical feedback within each preparation.
+Thus two independently prepared pairs suffice
+and one is impossible in this model. Appendix~\ref{app:w-memories}
+gives the protocol, its integer certificate and a three-copy
+example with more restrictive passive inputs. These tests require
+local quantum memory and selection using both laboratories'
+outcomes. Neither changes the minimum path counts for one raw use.
+
+A different route changes the generator. A Poissonian joint
+measurement of overlapping effective profiles allows $S>2.04499$
+on a single filtered pair (Appendix~\ref{sec:jumpbell}).

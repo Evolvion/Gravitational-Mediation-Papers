@@ -1,0 +1,458 @@
+\subsection{Simultaneous responses for general measurements}
+\label{sec:w-allpovm}
+
+We now address the balanced family in the general-POVM question CQG-G3
+of Ref.~\cite{Haq}. We adapt the support-function approach of Zhang
+\cite{Zhang}. His sufficient condition for biased states,
+$2\mathbb E|T^Tn|+|a|\le1$ with $n$ uniform on the sphere, fails at
+the raw peak since $\mathbb E|T^Tn|\ge(t_1+t_X+t_3)/3$.
+Our parent measurement stretches the sphere along the bias axis.
+The proof bounds the advantage of every possible separating witness
+by reducing it to two or three directions.
+
+\begin{theorem}[POVMs along the balanced passive curve]
+\label{th:w-allpovm}
+For $\ketq{++}$ and $a_A=a_B=|d|=c$ at any $c\ge0$, the state
+\eqref{eq:w-output} admits a local hidden-state model for all
+single-copy POVMs, in either direction. In particular its statistics
+in an ordinary Bell experiment with arbitrary local measurements are
+local. The same holds after adding any positive semidefinite
+dephasing matrix in the same basis.
+
+There is also a neighborhood result. Whiten Bob as in
+Proposition~\ref{th:w-lhs}, write $D=T^T$ and let $e$ be a right
+singular axis of $D$ with singular value $t_X$. Denote the two
+transverse singular values by $t_1\ge t_3$. A sufficient condition for
+the model from Alice to Bob, with Alice's vector $a e+b$, is
+\begin{equation}
+\label{eq:w-povm-box}
+ t_1\le0.681,\quad t_X\le0.462,\quad t_3\le0.175,\quad
+ |a|\le0.190,\quad |b|\le0.004 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the canonical form from Proposition~\ref{th:w-lhs}, initially
+with $b=0$. For the balanced family at $c>0$ the formulas read
+\begin{align}
+ p&=e^{-c}\cos c,\quad r_c=(1-e^{-4c})/2,\quad h=(1-p^2)^{-1/2},
+ \nonumber\\
+ a&=p r_c h^2,\quad t_X=1-r_c h^2,\quad
+ t_1=h(R_c+r_c)/2,\quad t_3=h(R_c-r_c)/2 .\label{eq:w-canonical}
+\end{align}
+Both signs of $d$ give the same data since changing the sign of
+$r$ preserves the two singular values in the transverse plane.
+The case $c=0$ is separable. We may assume $D$ invertible. Otherwise,
+a reflection on Bob along a left null axis of $D$ leaves the state unchanged
+since his local vector is zero. Such a reflection is a transpose
+up to a unitary, so the state is PPT and separable.
+
+\paragraph{A common parent.}
+For an effect $M=xI+r\cdot\sigma$ the unnormalized state prepared
+on Bob is $F(M)/2$, where $F(M)=(x+\mathbf a\cdot r)I+(Dr)\cdot\sigma$
+and $\mathbf a=a e+b$. Choose a stretch $\nu\ge1$ and define
+\begin{align}
+ E &= I+(\nu-1)ee^T,\qquad w(n)=|DE n|,\qquad m_0=\mathbb E w,\nonumber\\
+ G(n)&=[w(n)I+(DE n)\cdot\sigma]/m_0 .\label{eq:w-parent}
+\end{align}
+Expectations use uniform probability on the unit sphere.
+The parent POVM has positive density $G$ with $\mathbb E G=I$.
+Its hidden qubit has Bloch vector $DE n/w(n)$ and probability
+density $w(n)/m_0$. We seek simultaneous responses
+$p_i(n)\ge0$, $\sum_i p_i(n)=1$, with $F(M_i)=\mathbb E[p_i G]$.
+For any finite number of outcomes the tuples on the right form a
+compact convex set, by weak-star compactness of the response functions
+in $L^\infty$. Its support in arbitrary Hermitian directions $H_i$ is
+$\mathbb E\max_i\Trq(H_iG)$, by choosing a maximizing index at each $n$.
+The support of all tuples on the left is
+\[
+ \max_{(M_i)\ {\rm POVM}}\sum_i\Trq(F^*(H_i)M_i)
+ =\min_{Z\ge F^*(H_i)\ \forall i}\Trq Z,
+\]
+by semidefinite duality with strictly feasible points on both sides.
+Subtract $(F^*)^{-1}(Z)$ from each $H_i$ for an optimum $Z$.
+This subtracts $\Trq Z$ from both supports since $F(I)=\mathbb E G=I$.
+
+It suffices to show the shifted parent support is nonnegative.
+Discard indices with $M_i=0$ at the optimum, which can only decrease
+the maximum. If $P_i=Z-F^*(H_i)$ for the original directions is zero
+for any remaining index, the claim follows. Otherwise $P_i M_i=0$
+by complementary slackness, so
+\[
+ P_i=\alpha_i(I-u_i\cdot\sigma),\qquad
+ M_i=\lambda_i(I+u_i\cdot\sigma),\qquad
+ |u_i|=1,\quad \alpha_i,\lambda_i>0.
+\]
+Here $\sum\lambda_i=1$ and $\sum\lambda_i u_i=0$. Since
+$m_0 F^{-1}(G)=(w-\mathbf a\cdot E n)I+(E n)\cdot\sigma$, it suffices that
+\begin{equation}
+ \mathcal L(\mathbf a)=
+ \mathbb E\max_i\alpha_i[(u_i+\mathbf a)\cdot E n-w(n)]\ge0 .
+ \label{eq:w-dual}
+\end{equation}
+This argument uses only the linear map $F$, even when testing
+auxiliary parameters that need not correspond to physical states.
+
+Carath\'eodory's theorem lets us retain at most four directions
+containing zero in their convex hull and choose new weights
+$\lambda_i$. A pair is antipodal. For three or four put
+$S=\sum_i u_i$, $q_i=1-2\lambda_i\ge0$, using
+$\lambda_i\le1-\lambda_i$. Then $\sum q_i u_i=S$.
+For three this gives $|S|\le1$, while for four
+$\sum q_i|S-u_i|^2=2=\sum q_i$. Thus one can always retain an
+antipodal pair or a triple with $|S|\le1$, as in \cite[App.~B]{Zhang}.
+Any further reduction to a pair below merely discards another index.
+
+\paragraph{Geometry of three directions.}
+The scalar variables $d,t,s,x,y,z$ in the geometric test below
+are local to that test. For a triple, sort the $\alpha_i$ and
+normalize by $\alpha_1+\alpha_3=1$. Write
+\[
+ L=\alpha_1=(1-d)/2,\quad H=\alpha_3=(1+d)/2,\quad
+ \alpha_2=L+td,\qquad 0\le d,t\le1 .
+\]
+Set $\mathcal L=\mathcal L(ae)$ and $V_i=\alpha_i E(u_i+ae)$.
+Define
+\[
+ v=V_3-V_1,\quad v'=(1-t)V_3+tV_1-V_2,\quad
+ P=(v+v')/2,\quad Q=(v-v')/2 .
+\]
+Pairing $n,-n$ in \eqref{eq:w-dual} gives
+$2\mathcal L=\mathbb E\max_{ij}[(V_i-V_j)\cdot n-(\alpha_i+\alpha_j)w]$.
+The pair $3,1$ and the convex combination of pairs $3,2$ and $1,2$
+with weights $1-t,t$ both cost $w$, as do their reversals.
+Use $\max(|v\cdot n|,|v'\cdot n|)=|P\cdot n|+|Q\cdot n|$.
+Also retain the pairs $1,1$, $2,1$ and $1,2$. This gives
+\[
+ 2\mathcal L+m_0\ge
+ \mathbb E\max\big\{|P\cdot n|+|Q\cdot n|,\ dw,\
+ |((2-t)Q-tP)\cdot n|+(1-t)dw\big\}.
+\]
+
+Write $P_0,Q_0$ for the vectors at $a=0,\nu=1$. Then
+\[
+ P=E(P_0+(1-t)da e),\qquad Q=E(Q_0+tda e).
+\]
+Set $p=|P|$, $q=|Q|$ and similarly $p_0,q_0$. Put
+$x=(1+u_1\cdot u_2)/2$, $y=(1+u_2\cdot u_3)/2$,
+$z=(1+u_1\cdot u_3)/2$. The condition $|S|\le1$ gives $x+y+z\le1$.
+Both $p_0^2,q_0^2$ are affine in these three coordinates. Expansion
+gives their values at the four simplex vertices
+\[
+\begin{array}{c|cccc}
+ &0&e_x&e_y&e_z\\ \hline
+ p_0^2&H^2+(1-t)(2-t)LH&(1-tL)^2&((1-t)H)^2&H^2\\
+ q_0^2&L^2+t(1+t)LH&(tL)^2&(L+tH)^2&L^2
+\end{array}
+\]
+so $p_0+q_0\ge1$ by concavity.
+For any pair alone, rescale its two coefficients to sum to one,
+let $d$ be their absolute difference and $z$ their half-shifted dot
+product as above. The paired maximum now gives
+\begin{equation}
+ 2\mathcal L+m_0\ge\mathbb E\max(|P\cdot n|,dw),\qquad
+ P=E(P_0+da e),\qquad p_0^2=1-(1-d^2)z ,
+ \label{eq:w-pair}
+\end{equation}
+where $P$ is the difference of the two $V_i$, larger coefficient
+first. An antipodal pair has $p_0=1$.
+Thus for $\nu=1$, the condition $2m_0+|a|\le1$ already suffices.
+Indeed $p+q\ge1-d|a|$ in a triple, with the same bound on $p$
+for an antipodal pair, and $\mathbb E|P\cdot n|=p/2$.
+
+\paragraph{A stretched norm.}
+For $\nu>1$ put $\beta=1-\nu^{-2}$. For any vector $v$ of length
+$r$ and any axial displacement of magnitude $u$,
+\begin{equation}
+ |E(v\pm u e)|\ge f(r,u):=
+ \begin{cases}
+ \sqrt{r^2-u^2/\beta},& u\le \beta r,\\
+ \nu(r-u),&u>\beta r .
+ \end{cases}
+ \label{eq:w-stretch}
+\end{equation}
+Minimize $r^2-v_e^2+\nu^2(v_e\pm u)^2$ over $|v_e|\le r$.
+The signed second line is a lower bound even for $u>r$.
+The function is concave in $(r,u)$, increasing in $r$ and
+decreasing in $u$. Indeed the first line is the perspective of
+$\sqrt{1-x^2/\beta}$ and the second is its tangent continuation.
+Consequently $f(\sqrt{R},u)$ is concave in $(R,u)$ for $R,u\ge0$.
+This will allow finite certificates at corners of parameter boxes.
+
+\paragraph{Belt and cap estimates.}
+Let $\tau_1\ge\tau_2\ge\tau_3$ be the singular values of $DE$,
+and let $B_0$ be the circle average of
+$\sqrt{\tau_2^2\cos^2\phi+\tau_3^2\sin^2\phi}$.
+For $0\le s<1$, take the belt $|\widehat P\cdot n|\le s$ and put
+$I_s=\int_0^s\sqrt{1-r^2}\,\ddq r$. By the ring argument of
+Proposition~\ref{th:w-lhs} and singular value interlacing on
+$\widehat P^\perp$,
+\[
+ \mathbb E[\mathbf1_{\rm belt} w]\ge B_0 I_s,\quad
+ \mathbb E[\mathbf1_{\rm belt}|P\cdot n|]=p s^2/2,\quad
+ \frac{s^2}2q\le\mathbb E[\mathbf1_{\rm belt}|Q\cdot n|]
+ \le\frac{2I_s}{\pi}q .
+\]
+For the last two bounds orient the belt along the third axis and
+put $\widehat Q=(\sin\theta,0,\cos\theta)$,
+$0\le\theta\le\pi/2$. The integral of
+$|n_1\sin\theta+n_3\cos\theta|$ over the belt increases with
+$\theta$. Its derivative is the boundary integral
+\[
+ \int_0^{2\pi} x\,|x\sin\theta+s\cos\theta|\,
+              \frac{\ddq\phi}{2\pi},\qquad x=\sqrt{1-s^2}\cos\phi,
+\]
+nonnegative by pairing $x,-x$. To see this, the rotation field
+$(-n_3,0,n_1)$ has zero spherical divergence and differentiates
+the integrand in $\theta$. Its latitude velocity is $n_1$.
+Integration over the belt gives equal contributions from the two
+boundaries. Evaluating at the two endpoint angles proves the bounds.
+
+Use the first term of the triple maximum off the belt. On the belt
+use either $dw$ or the last term with its absolute value bounded
+below by $(2-t)|Q\cdot n|-t|P\cdot n|$. This yields
+\begin{align}
+ 2(2\mathcal L+m_0)&\ge k p+\ell q+g B_0,\label{eq:w-kld}\\
+ (k,\ell,g)&=
+ \begin{cases}
+ (1-s^2,1-4I_s/\pi,2d I_s),\\
+ (1-4I_s/\pi,1-s^2,2d I_s),\\
+ (1-(1+t)s^2,1+(1-t)s^2,2(1-t)d I_s).
+ \end{cases}\nonumber
+\end{align}
+The second choice uses a belt perpendicular to $Q$. We use only
+nonnegative coefficients. For zero lengths any belt axis suffices
+for the corresponding vector.
+
+For pairs, let $\epsilon\ge0$ be a requested margin, so the goal is
+$2\mathcal L\ge\epsilon$. Taking $dw$ on the belt in
+\eqref{eq:w-pair}, we may either lower bound the integral of $w$
+there or subtract its integral on the complementary caps from $m_0$.
+Either line in the following inequality is sufficient,
+\begin{equation}
+ (1-s^2)p\ \ge \begin{cases}
+ 2m_0+2\epsilon-2d B_0 I_s,\\
+ 2(1-d)m_0+2\epsilon+2d(1-s)U_s ,
+ \end{cases}
+ \label{eq:w-cap}
+\end{equation}
+where $J_s=(1+s+s^2)/3$ and
+$U_s^2=\tau_1^2 J_s+\tfrac12(\tau_2^2+\tau_3^2)(1-J_s)$.
+Indeed the caps have conditional second moments
+$J_s,(1-J_s)/2,(1-J_s)/2$ in their axial frame. Placing the
+largest singular direction along the axis maximizes the mean of
+$w^2$. Jensen's inequality then bounds the mean of $w$ by $U_s$.
+
+\paragraph{Short and long phases.}
+Return to the physical phase $c$. For $0<c\le0.001$ choose
+$\nu=1/\sqrt c$. With $p$ now the marginal in \eqref{eq:w-canonical},
+the elementary bounds
+\[
+ 2c-1.01c^2\le1-p^2\le 2c-0.996c^2,\qquad
+ 2c-4c^2\le r_c\le 2c-3.98c^2
+\]
+follow from the alternating series for $e^{-2c},e^{-4c},\sin c$
+using $1-p^2=1-e^{-2c}+e^{-2c}\sin^2c$.
+With $p\le1-0.998c$ and $R_c\le2\sqrt2\,c$ they give
+\[
+ |a|\le1-2.47c,\qquad
+ (\nu t_X,t_1,t_3)\le\sqrt c\,(1.51,1.71,0.30)
+\]
+componentwise. Hence $a^2/\beta\le1-3.9c$, $m_0\le1.34\sqrt c$
+by the second moment and $w\le1.71\sqrt c$.
+In a triple at least one pair has $z\le1/3$. For that pair, or an
+antipodal pair, $p_0\ge d$ and $|a|\le\beta$. Thus the first line
+of \eqref{eq:w-stretch} applies. If $d\le0.99$,
+$p^2\ge(1-d^2)(1-z)\ge 2(1-0.99^2)/3>4m_0^2$ for the pair length.
+If $d>0.99$, $p\ge d\sqrt{3.9c}$. The excess over $dm_0$ in
+the expectation in \eqref{eq:w-pair} is at least
+\[
+ \int_0^1 (p r-1.71d\sqrt c)_+\,\ddq r
+ \ge \frac{0.99(1.97-1.71)^2}{2(1.97)}\sqrt c>(1-d)m_0.
+\]
+Both cases prove \eqref{eq:w-dual}.
+
+For $c\ge5/4$ take $\nu=1$.
+Now the marginal obeys $|p|<0.1$ by $|\cos c|\le |c-\pi/2|$
+up to $\pi/2$ and $e^{-\pi/2}\sup_{u\ge0} u e^{-u}<0.1$ thereafter.
+Since $e^{-2c}<0.083$, $t_X\le(1+e^{-4c})/2<0.504$ and
+$t_1^2+t_3^2=h^2(r_c^2+2e^{-2c}\sin^2 c)$,
+\[
+ 2m_0+|a|\le
+ 2\sqrt{\big[0.504^2+(0.25+2(0.083))/0.99\big]/3}
+ +0.05/0.99 <1 .
+\]
+The unstretched test therefore applies.
+
+\paragraph{Enclosing the remaining arc.}
+The remainder is a computer-assisted proof by rational inequalities.
+We first reduce $0.001\le c\le1.25$ to 87 upper bounds on
+$(a,t_X,t_1,t_3)$, then certify responses at each of these nodes.
+We explain the steps so the coverage of the continuum can be
+checked independently of the choice of grid.
+
+For fixed axes the map $F$ is affine in these four parameters,
+with the signs of the singular directions fixed as needed.
+A convex mixture of maps with a common parent per map again has
+a parent, by sampling which one to use. For any one certificate,
+decreasing $|a|$ preserves the stretched lower bounds in
+\eqref{eq:w-stretch}. Decreasing singular values coordinatewise
+contracts the corresponding coordinates of the hidden Bloch vectors,
+with the same probabilities and responses. This preserves the model
+because the resulting vectors remain in the Bloch ball.
+It follows that any point dominated coordinatewise by the linear
+interpolation of two certified nodes is also covered. Indeed each
+of the four coordinates at both endpoints can be scaled by the
+ratio of the desired and interpolated values in that coordinate.
+The two parent stretches need not agree.
+
+The script \texttt{balanced.py} starts at $0.001$, multiplies by
+$1.1$ up to $0.15$, then takes steps of $0.015$, $0.03$, $0.05$
+up to $0.30$, $0.60$, $1.25$, clipping to each endpoint.
+For each scalar function $y$ in \eqref{eq:w-canonical} on an interval
+of length $h_0$, take an upper bound $M$ on $(-y'')_+$ using
+interval differentiation on its four equal parts. Increase both
+endpoint values by $Mh_0^2/8$, taking the larger allowance at a
+shared node. The linear interpolant of the enlarged endpoints is
+an upper bound by the second derivative remainder. The exponential
+and trigonometric intervals use the alternating sums in
+\texttt{certify.py}. All further differentiation is by the product,
+reciprocal and square-root rules on intervals.
+
+\paragraph{Verification of one node.}
+For each node the script chooses a rational $\nu>1$ by the explicit
+function \texttt{stretch}. All geometric bounds use directed integer
+rounding in units of $10^{-12}$, keeping products exact until division.
+For the stretched $X$ length we round $\nu t_X$ upward \emph{before}
+computing either spherical mean. The proof is at the enlarged
+auxiliary axis $\lceil\nu t_X\rceil_{12}/\nu$, where the ceiling
+rounds up to that lattice. Contracting the hidden vectors as above
+then gives the requested axis. This step matters for the lower bound
+on $B_0$.
+
+For $\sqrt{1-X}=1-\sum_{j\ge1}c_j X^j$ use $c_1=1/2$ and
+$c_{j+1}=(2j-1)c_j/(2j+2)$. For $m_0$, factor out $\tau_1$, take
+$X=\sum_{i=2,3}(1-\tau_i^2/\tau_1^2)n_i^2$ in singular coordinates and
+retain 100 negative terms for an upper bound. Spherical moments are
+\[
+ \mathbb E[n_2^{2i}n_3^{2j}]
+ =\frac{(2i-1)!!(2j-1)!!}{(2i+2j+1)!!},
+ \qquad (-1)!!=1 ,
+\]
+by separating radius and direction in a standard Gaussian.
+For $B_0$ factor out $\tau_2$ and use
+$X=(1-\tau_3^2/\tau_2^2)\sin^2\phi$ with circle moments
+$\binom{2j}{j}/4^j$. For $I_s$ integrate the same series with
+$X=r^2$ to 80 terms. Bound the respective tails by geometric sums
+starting at the next term with ratios $1-\tau_3^2/\tau_2^2$ and $s^2$.
+The bounds on $\pi$ use Machin's identity and alternating series.
+
+For a pair, subdivide the geometric parameter $d\in[0,1]$ into
+128 equal bins. For each of the two rules in \eqref{eq:w-cap},
+denote its right side divided by $1-s^2$ by $R(d)$, using upper
+bounds on $m_0,U_s$ and lower bounds on $B_0,I_s$. Take
+$s=j/40$, $0\le j\le34$, for the first rule and $s=j/50$,
+$29\le j\le49$, for the second. To ensure
+$f(p_0,|a|d)\ge R(d)$ it suffices to have
+\[
+ p_0^2\ge
+ \begin{cases}
+ R(d)^2+u^2/\beta,&R(d)\ge u/(\nu\beta),\\
+ (u+R(d)/\nu)^2,&R(d)< u/(\nu\beta),
+ \end{cases}
+ \qquad u=|a|d .
+\]
+This is the inverse of \eqref{eq:w-stretch}. The right side is convex
+in $d$, also seen from the convex epigraph
+$f(\sqrt{p_0^2},|a|d)\ge R(d)$ since $R(d)$ is affine.
+The left side $1-(1-d^2)z$ dips below its chord by at most
+$1/(4\cdot128^2)$. Subtract this allowance from both endpoints.
+Solve the resulting two inequalities for the largest covered $z$
+using a single rule and width for both endpoints. Maximize over
+the finite choices to get a positive threshold in each bin.
+In particular, this covers every antipodal pair.
+
+For triples let $X_*$ be the least pair threshold in all bins.
+Group four consecutive bins at a time for the difference between
+the largest and smallest coefficients, and let $Z_*$ be the least
+threshold in that group. Any remaining triple lies in
+\[
+ x,y\ge X_*,\qquad z\ge Z_*,\qquad x+y+z\le1 .
+\]
+Empty interiors have already been covered by pairs. For nonempty
+ones, round $X_*,Z_*$ down to even multiples of the lattice unit
+and split the resulting tetrahedron at its six edge midpoints into
+four corner tetrahedra and a central octahedron.
+
+For each piece and rectangle in $(d,t)$, try the three rules of
+\eqref{eq:w-kld} with $s=j/40$, $0\le j\le29$ for the first two
+and $0\le j\le27$ for the last. We require one rule and one width
+that prove $kp+\ell q+gB_0\ge2(m_0+\epsilon)$ throughout.
+First round $k,\ell$ down to nonnegative lower bounds valid across
+the rectangle, using the upper endpoint of $t$ in the last rule.
+This step acts on the true nonnegative lengths $p,q$. Only
+\emph{after} fixing these coefficients do we substitute the
+possibly signed bounds \eqref{eq:w-stretch}.
+
+It remains to justify the vertex checks. The displayed table for
+$p_0^2,q_0^2$ shows that separately in $d,t$ the two squared lengths
+are quadratic, with respective leading coefficients at most $1/4$
+and $1$. Thus each exceeds or equals its bilinear interpolant
+minus
+\[
+ (\Delta d)^2/16+(\Delta t)^2/4
+\]
+for rectangle widths $\Delta d,\Delta t$. This follows by applying
+the chord estimate once in each variable. Both squared lengths are
+affine on the tetrahedron. Subtract the allowance at every corner
+of the rectangle and every vertex of the piece, subdividing if
+any corrected square is negative. The displacements
+$(1-t)d|a|,td|a|$ and the coefficient $g$ interpolate exactly.
+Concavity of $f(\sqrt{R},u)$ now bounds the desired expression below
+by the interpolation of the vertex bounds. If no rule succeeds,
+bisect the longer edge of the rectangle. For $\epsilon=0$ the
+certificate closes on 22,877 rectangles across all nodes, at depth
+at most seven.
+
+\paragraph{Stability and outcome spaces.}
+For the upper endpoints in \eqref{eq:w-povm-box} take $\nu=1.09$.
+The same check with $\epsilon=1.09\cdot0.004$ closes on 1,011
+rectangles in \texttt{povm.py}. In the normalization of whichever pair or triple
+succeeds, adding $b$ changes the support by at most
+$\max_i\alpha_i\mathbb E|b\cdot E n|\le\nu|b|/2$.
+This is covered by $2\mathcal L\ge\epsilon$. Restoring the positive
+scale and any discarded indices preserves \eqref{eq:w-dual}.
+Separation now gives normalized responses for each POVM with one
+ensemble independent of the setting.
+
+For standard Borel outcome spaces the finite-outcome conclusion
+extends by embedding the space as a Borel subset of $[0,1]$.
+Coarse-grain into dyadic bins, assign one point to each nonempty
+bin and combine the responses with the fixed hidden probability.
+The resulting joint laws on the compact hidden Bloch ball times
+$[0,1]$ have a weakly convergent subsequence. Testing against
+continuous functions of the outcome gives the desired operator-valued
+measure in the limit. Its trace puts probability one on the embedded
+space. Disintegrating over the hidden state gives a response kernel.
+
+Undoing the trusted filter and using exchange symmetry completes
+both directions for the balanced family. Additional commuting
+dephasing is a mixture of local phase rotations. Such mixtures
+preserve both models by including the rotations in the shared
+variable.
+\end{proof}
+
+For example, the last inclusion covers $\Gamma\succeq W$ when
+$W_{AA}=W_{BB}$ and $4\omega=-W_{AB}$ with fixed coefficients.
+Indeed $W$ exceeds the balanced matrix with the same cross entry by
+$(W_{AA}-|W_{AB}|)I\succeq0$. The input condition is important.
+Arbitrary nonunitary filters on the untrusted side need separate tests.
+
+\paragraph{Independent finite check.}
+A separate implementation in the companion witness review uses
+94 upper nodes and 20,015 cells for the balanced curve, and 774
+cells for the neighborhood of \eqref{eq:w-povm-box}. Its
+\texttt{steering.py} uses different subdivisions and a 120-term
+recurrence for spherical moments. Its \texttt{tails.py} treats the
+analytic ends. Both checks enclose whole intervals of the interaction
+strength. Sampling isolated strengths would leave a gap in the proof.

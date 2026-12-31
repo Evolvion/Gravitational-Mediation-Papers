@@ -1,0 +1,128 @@
+\section{Experimental decisions with error margins}
+\label{sec:w-experimental}
+
+\paragraph{Trusted path readout.}
+For one uninterrupted use of \eqref{eq:w-gen} with no local
+drive, use equatorial input, cancel known local phases and choose three
+pairs of settings $XX,YZ,ZY$. Keep the two single-spin means from the
+$XX$ pair. The product outcome for $XX$ itself is unnecessary for
+\eqref{eq:w-shadow}. Reject the rate class if the left side exceeds
+the right after accounting for uncertainty. For unitary evolution
+from $\ketq{++}$ the two sides are $2|\sin c|$ and $\sin^2c$.
+At $c=\pi/2$ only $YZ,ZY$ are needed because the right side is at
+most one. This is a trusted-path test. No fair-sampling inference
+from a setting-dependent subset is valid.
+
+For a concrete confidence rule, suppose each setting samples a common
+state on independent trials. Let $\hat e_i$ estimate $n_{\rm obs}$ bounded
+expectations, with $n_i$ samples in $[-1,1]$ per expectation. Choose a
+family error probability $\alpha$ in advance. If the ideal reference
+state in the null model could be within trace distance
+$\varepsilon=\|\rho-\rho_{\rm ref}\|_1/2$ of the actual state and
+$\eta_i$ bounds the operator-norm error of observable $i$, use
+\begin{equation}
+ \delta_i=2\varepsilon+\eta_i+
+     \sqrt{\frac{2\log(2n_{\rm obs}/\alpha)}{n_i}},\qquad
+ b_i=\max(0,|\hat e_i|-\delta_i).
+ \label{eq:w-margin}
+\end{equation}
+The bounded-variable exponential inequality \cite{Hoeffding} and
+a union bound give simultaneous confidence at least $1-\alpha$.
+No independence between the two sample means taken in the same $XX$
+setting is needed. With $n_{\rm obs}=4$ and $b_i\le1$, reject if
+\[
+ b_{YZ}+b_{ZY}>\sqrt{(1-b_{XI}^2)(1-b_{IX}^2)} .
+\]
+With $n_{\rm obs}=2$ reject if $b_{YZ}+b_{ZY}>1$. For example, with $10^4$
+shots per setting, $\alpha=0.01$, $\varepsilon=0.01$ and
+$\eta_i=0.01$, the latter rule requires a measured sum above
+$1.1293$ rounded upwards. These are illustrative precision assumptions.
+They do not estimate the achievable accuracy of a mass interferometer.
+
+\paragraph{A basis-independent alternative.}
+The overlap $F_\Phi$ with any predetermined maximally entangled
+two-qubit vector is at most $1/2+\Neg$, by the operator norm of its
+partially transposed projector. This turns the sharp bounds into
+three-correlator fidelity thresholds \cite{Guff}. For the target
+$e^{\idq\pi Z_AZ_B/4}\ketq{++}$ one has
+$4F_\Phi=1+\brx{XX}-\brx{YZ}-\brx{ZY}$. A lower confidence bound
+above $0.581289649$ on the unfiltered fidelity or above $0.592398805$
+after a single-copy output herald excludes the corresponding class.
+These thresholds apply in any fixed target frame for one uninterrupted
+interval with no local driving. Under the controls of
+Theorem~\ref{th:active}, Theorem~\ref{th:w-driven} instead gives
+$F_\Phi\le(1+s_4)/2<.662170554$. The path test
+\eqref{eq:w-shadow} requires the distinguished interaction axes.
+
+\paragraph{Joint spin test.}
+For the singlet test in Proposition~\ref{prop:w-jointspin}, fix the
+three axes in advance. Use \eqref{eq:w-margin} with $n_{\rm obs}=3$
+and estimates $\hat c_i$ of the signed correlations. Put
+\[
+  x_L=\tfrac12\max\{0,\textstyle\sum_i(\hat c_i-\delta_i)-1\}.
+\]
+Reject if $x_L>s_4$. Otherwise reject if
+$\sum_i b_i^2+J(x_L)>1$. On the simultaneous confidence event,
+$x_L\le x$ and $b_i\le|c_i|$, so monotonicity of $J$ justifies both
+decisions. With $\alpha=.01$ and zero calibration and state errors,
+$12{,}793{,}860$ trials per axis suffice for $\delta_i\le.001$.
+This count controls precision. Power depends on the actual state.
+
+\paragraph{Bell readout.}
+For a preselected CHSH expression on one accepted copy, subtract the
+sum of four statistical and calibration errors from the measured
+value. If the trace-distance uncertainty is assessed directly on
+the accepted ensemble, one can use the single additional penalty
+$4\sqrt2\,\varepsilon$ for the CHSH operator by its norm bound
+$2\sqrt2$. A pre-filter trace-distance uncertainty can grow with
+postselection. For an identical success operation on the two states,
+let $\sigma,\tau$ denote unnormalized successes of respective
+probabilities $p,q>0$. Retaining a failure flag gives
+$\|\sigma-\tau\|_1+|p-q|\le2\varepsilon_{\rm in}$ by contraction.
+Normalize first by the larger probability, then apply the triangle
+inequality to the remaining change in normalization. This yields
+\[
+ \varepsilon_{\rm out}\le\min\left(1,
+          \frac{\varepsilon_{\rm in}}{\max(p,q)}\right)
+ \le\min\left(1,\frac{\varepsilon_{\rm in}}{p_{\min}}\right)
+\]
+for a common positive lower bound $p_{\min}$. This estimate presumes
+the same calibrated success operation, independent of the settings.
+The number of settings, estimated success probability and calibration
+checks must be reflected in the confidence budget.
+
+In the heralded Bell protocols one may keep every trial by using
+the agreed flag as an input to the devices. On failure each party
+returns $+1$ for either setting. If success has probability $P$
+and value $\beta>2$, independent fresh settings give the overall
+value $2+P(\beta-2)$. This exceeds $2.00018$ for the Poissonian
+example, $2.00008915$ for the two constant-drive pairs,
+$2.005878$ for the two-pair protocol with resets at $k=.999$,
+and $2.0158$ for three passive copies. These protocols retain a
+classical flag. They do not demonstrate a violation by measuring
+the raw qubits alone.
+
+\paragraph{Cost of resolving a small excess when every attempt counts.}
+For independent uniformly distributed CHSH settings $x,y$ and
+outcomes $a,b\in\{\pm1\}$, the per-trial score $4(-1)^{xy}ab$
+has mean $S$ and range $[-4,4]$. On independent trials, a predeclared
+threshold halfway between two and an alternative $S_{\min}>2$
+makes each one-sided error probability at most $.01$ if
+\[
+  N_{\rm trials}\ge\frac{128\log(100)}{(S_{\min}-2)^2}.
+\]
+Indeed Hoeffding's inequality bounds either tail of size $\Delta$
+by $\exp(-N_{\rm trials}\Delta^2/32)$. Taking $S_{\min}=2.03062$
+in the ideal minimal example gives $628{,}703$ trials. Using
+$2.01092$ for the perturbed plate example of
+Appendix~\ref{app:w-profiles} gives $4{,}943{,}225$. For the
+two-pair protocol with resets, using the score $2.005878$ over
+all outcomes gives $17{,}060{,}687$ attempts, each requiring two
+pair preparations. These sufficient counts omit calibration costs. They refer to a different experiment
+from the two-spin discrimination test in Appendix~\ref{ops:design}.
+
+Every exclusion presumes that non-gravitational interactions, initial
+correlations, the preparation model, and setting-dependent loss are
+controlled within the stated error budget. An excess rules out a
+specified dynamical explanation. It cannot identify the cause of the
+excess by itself.

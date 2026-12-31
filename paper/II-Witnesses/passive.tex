@@ -1,0 +1,567 @@
+\subsection{Uninterrupted evolution in the fixed basis}
+For the calculation without drives $a_A,a_B$
+are integrated local attenuations, $d$ is integrated cross noise
+and $c$ is the absolute interaction phase. The coordinates $x,y$
+of the many-path experiment are no longer used.
+
+\subsection{The output as an entrywise multiplier}
+Write
+\begin{equation}
+ a_A=\tfrac12g_A t,\quad a_B=\tfrac12 g_Bt,\quad
+ d=\tfrac12 g_{AB}t,\quad c=2|\omega|t,\quad z=\sqrt{a_A a_B},
+ \quad x=e^{-a_A},\quad y=e^{-a_B}.
+ \label{eq:w-data}
+\end{equation}
+Relabel a branch so that $\omega\le0$, changing the sign of
+$d$ if needed. Then $|d|\le z$ follows from positivity, and $c\le z$
+expresses \eqref{eq:w-rate}. For time-dependent coefficients with
+unchanged basis, use $a_A=\tfrac12\int g_A\,\ddq t'$,
+$a_B=\tfrac12\int g_B\,\ddq t'$, $d=\tfrac12\int g_{AB}\,\ddq t'$ and
+$c=2|\int\omega(t')\,\ddq t'|$. All terms commute.
+A pointwise product bound implies $c\le z$ by Cauchy--Schwarz.
+
+For $\ketq{++}$ with $\ketq{+}=(\ketq{0}+\ketq{1})/\sqrt2$, set
+\begin{equation}
+ p=x\cos c,\quad q=y\cos c,\quad s=xy\cosh(2d),
+ \qquad r=xy\sinh(2d).
+\end{equation}
+The resulting state $\rho_+$ obeys
+\begin{align}
+ 4\rho_+={}&II+p\,XI+q\,IX+s\,XX+r\,YY \nonumber\\
+ &\quad-x\sin c\,YZ-y\sin c\,ZY .
+ \label{eq:w-output}
+\end{align}
+Here $YZ$ means $Y_A\otimes Z_B$. In the computational basis the
+generator multiplies each element indexed by $\nu,\nu'\in\{1,-1\}^2$
+by the scalar
+\begin{equation}
+ -\idq\omega(\nu_A\nu_B-\nu'_A\nu'_B)
+ -\tfrac18(\nu-\nu')^{\!T}\Gamma(\nu-\nu').
+ \label{eq:w-element}
+\end{equation}
+Exponentiating gives \eqref{eq:w-output}. The state $4\rho_+$ is also
+the coefficient matrix of the entrywise channel applied to an arbitrary
+input. This observation will let us construct local simulations from
+states and optimize over inputs using local filters.
+
+\subsection{Exact limits of measurements that flip at most one path}
+\label{sec:w-shadow}
+
+Call a matrix element a single flip when the two strings labeling it
+differ on just one side. The populations and single flips span twelve
+real observables, the Pauli products with at least one factor $I$ or
+$Z$. These data determine every conditional fringe in which only one
+mass interferes. The other four products $XX,XY,YX,YY$ connect strings
+that differ on both sides.
+
+\begin{theorem}[A local simulation of the measured data]
+\label{th:w-shadow}
+At fixed time, a channel built from local operations and classical
+communication (LOCC) agrees with \eqref{eq:w-gen} on all populations
+and single flips for \emph{every input} if and only if
+\begin{equation}
+ \sin^2 c\ \le\ (e^{a_A}-1)(e^{a_B}-1).
+ \label{eq:w-fixed}
+\end{equation}
+One classical message, in a direction chosen by shared randomness,
+suffices. For constant rates the condition holds at every time if and
+only if \eqref{eq:w-rate} holds. The local protocol can depend on the
+duration. Its unmeasured entries need not agree with the original
+channel.
+\end{theorem}
+
+\begin{proof}
+Every separable state satisfies
+\begin{equation}
+ |\brx{YZ}|+|\brx{ZY}|
+ \le \sqrt{\big(1-\brx{XI}^2\big)\big(1-\brx{IX}^2\big)}.
+ \label{eq:w-shadow}
+\end{equation}
+Apply Cauchy--Schwarz to the $Y,Z$ components of each pair of product
+Bloch vectors, then to the average over the separable decomposition.
+The average of each squared $X$ component is at least the square of
+its mean. Apply \eqref{eq:w-shadow} to the output of the proposed
+simulation on $\ketq{++}$. With \eqref{eq:w-output}, the right side
+squared minus the left side squared factors as
+\[
+ [(1-x)(1-y)-xy\sin^2c]\,
+ [(1+x)(1+y)-xy\sin^2c].
+\]
+The second factor is positive. This proves necessity.
+
+Conversely, let $a_0=\sqrt{1-p^2}$ and $b_0=\sqrt{1-q^2}$. The
+inequality is exactly $(x+y)|\sin c|\le a_0 b_0$. With probability
+$x|\sin c|/(a_0b_0)$ prepare a pair of local Bloch vectors
+\[
+ (p,\epsilon a_0,0),\qquad (q,0,-\epsilon b_0\,\operatorname{sgn}(\sin c)),
+\]
+using a fair sign $\epsilon$. With probability $y|\sin c|/(a_0b_0)$
+use $(p,0,-\epsilon a_0\,\operatorname{sgn}(\sin c))$ and
+$(q,\epsilon b_0,0)$. For the residual probability use the product
+with Bloch vectors $(p,0,0),(q,0,0)$. If $a_0b_0=0$ the residual case
+suffices. The resulting separable state $\sigma$ has precisely the
+prescribed twelve coefficients. In particular it replaces $s$ by $pq$
+and $r$ by zero.
+
+To realize the entrywise channel of $4\sigma$ in the first case, let
+$\alpha_\epsilon,\beta_\epsilon$ be the two local pure state columns.
+Bob measures with diagonal Kraus operators
+$\operatorname{diag}(\beta_\epsilon)$, complete because the two $Z$
+components are opposite. He sends $\epsilon$ to Alice, who applies
+$\sqrt2\operatorname{diag}(\alpha_\epsilon)$, a unitary since her $Z$
+component vanishes. The two Kraus products implement the equal mixture
+above as an entrywise channel. Exchange the roles in the second case.
+Independent local dephasing with factors $p,q$ gives the residual case.
+Agreement on the specified entries for every input follows directly.
+
+Finally, $(e^{a_A}-1)(e^{a_B}-1)\ge a_Aa_B$ and $\sin^2c\le c^2$ prove sufficiency
+at every time. The quadratic terms as $t\downarrow0$ give necessity.
+\end{proof}
+
+The all-time LOCC test for the \emph{entire} channel has the stronger
+determinant condition $g_Ag_B-g_{AB}^2\ge16\omega^2$ in this convention
+(Paper~I and \cite{LP,Sperzel}). Thus the measured-data theorem covers
+channels whose full outputs are entangled. The stronger test asks for agreement on the double flips as well.
+For a different restriction on the channel, the phase of each resolved
+history, see Appendix~\ref{ops:regions}.
+
+\subsection{Sharp raw and filtered negativity}
+\label{sec:w-bound}
+
+We use the trace-norm negativity
+$\Neg(\rho)=(\|\rho^{T_B}\|_1-1)/2$. For two qubits it is the magnitude
+of the negative partial-transpose eigenvalue when present. Its
+logarithmic counterpart in bits is $\log_2(1+2\Neg)$, a distinct
+quantity. A herald means a local filter at the output, with success
+known before any later Bell settings are selected.
+
+\begin{theorem}[Sharp uninterrupted, fixed-basis envelopes]
+\label{th:w-neg}
+Start separable across the laboratories and use one uninterrupted
+interval of \eqref{eq:w-gen} satisfying \eqref{eq:w-rate}, without
+local fields during the interaction apart from removable commuting
+phases. Local quantum references may remain spectators. Put
+\[
+ b=e^{-2c},\qquad r_c=\tfrac12(1-b^2),\qquad
+ R_c=\sqrt{r_c^2+4b\sin^2c},\qquad
+ P_c=\sqrt{R_c^2+2(1-b)^2}.
+\]
+For $c>0$ define the two balanced curves
+\begin{align}
+ \nr(c)&=\frac{R_c-r_c}{4},
+ &
+ \nf(c)&=\frac{R_c-r_c}{2(P_c+r_c)} .
+ \label{eq:w-peak}
+\end{align}
+At fixed $c$, the maximum raw negativity over admissible rates and
+preparations is $\nr(c)$. For heralded local output filtering on one
+copy, the maximum at fixed mean attenuation $m=(a_A+a_B)/2$ is $\nf(m)$
+for $0<m\le7/5$. At larger $m$ the filtered optimum is below $0.09$.
+Both curves are realized by $\ketq{++}$ with $a_A=a_B=|d|=c$, with the
+filter below for the second. At $c=0$ every output is separable. Over all
+times and admissible rates the maxima, to ten decimal places, are
+\[
+ \boxed{\max\nr=0.0812896481,\qquad \max\nf=0.0923988042.}
+\]
+These are sharp for the stated matrix class. A given spatial geometry
+may only approach the optimal rank-one noise matrix, or exclude it.
+\end{theorem}
+
+\subsection{Two scalar quantities for each protocol}\label{sec:w-scalar-pair}
+
+Define $\Sigma_a=a_A+a_B$, $D=a_A-a_B$, $\zs=\sin^2c$ and
+\begin{align}
+ P^2&=(1+s)^2-(p+q)^2, &Q^2&=(1-s)^2-(p-q)^2, \nonumber\\
+ R^2&=r^2+(x+y)^2\zs, &R_-^2&=r^2+(x-y)^2\zs,
+ \label{eq:w-pqr}
+\end{align}
+using nonnegative square roots. The symbols $P,Q,R$ here describe
+state coefficients. In particular $R$ is unrelated to a laboratory
+radius. Applying both local Hadamards to $4\rho_+$ gives the matrix
+\begin{equation}
+ \begin{pmatrix}
+ 1+s+p+q&0&0&-r-\idq(x+y)\sin c\\
+ 0&1-s+p-q&r-\idq(x-y)\sin c&0\\
+ 0&r+\idq(x-y)\sin c&1-s-p+q&0\\
+ -r+\idq(x+y)\sin c&0&0&1+s-p-q
+ \end{pmatrix}.
+ \label{eq:w-xstate}
+\end{equation}
+The two diagonal block products are $P^2,Q^2$. Positivity implies
+$P\ge R$, $Q\ge R_-$ and $P\ge Q$ follows from $s\ge pq$. Wootters'
+concurrence formula \cite{Wootters} on the two blocks therefore gives
+\begin{equation}
+ \Ch(\rho_+)=\tfrac12[R-Q]_+,\qquad
+ \Neg(\rho_+)\le\tfrac12\Ch(\rho_+).
+ \label{eq:w-concurrence}
+\end{equation}
+For example, the four spin-flip square roots are
+$(P\pm R)/4,(Q\pm R_-)/4$. The inequality follows from equality for
+pure states, convexity of negativity and the convex roof of concurrence.
+If $a_A=a_B$, the middle diagonal entries in \eqref{eq:w-xstate} coincide.
+The partial transpose of that block then gives equality.
+
+For a normalized local pure input with coefficients
+$(\alpha_0,\alpha_1)$ the entrywise form replaces $\ketq{+}$ by a
+filter $\sqrt2\operatorname{diag}(\alpha_0,\alpha_1)$ on the output.
+The state stays normalized and each determinant has modulus at most
+one. Under product filtering $F\otimes G$ the concurrence is multiplied
+by $|\det F\det G|$ divided by the success probability
+\cite{VDD}. This follows also from the pure-state determinant formula
+and transport of optimal decompositions by invertible filters.
+Singular local qubit filters make a separable output. Thus
+$[R-Q]_+/4$ is an upper bound for raw negativity on every product input.
+
+For later use the complete real Pauli array
+$\mathsf R_{ij}=\Trq(\rho_+\,\sigma_i\otimes\sigma_j)$, ordered by
+$I,X,Y,Z$, splits into
+\begin{equation}
+ \mathsf R=
+ \begin{pmatrix}1&q\\p&s\end{pmatrix}
+ \oplus
+ K_\perp,\qquad
+ K_\perp=\begin{pmatrix}r&-x\sin c\\-y\sin c&0\end{pmatrix}.
+ \label{eq:w-pauli}
+\end{equation}
+Apply determinant-one filters $e^{\alpha X/2},e^{\beta X/2}$ with
+\begin{equation}
+ \tanh(\alpha+\beta)=-\frac{p+q}{1+s},
+ \qquad
+ \tanh(\alpha-\beta)=-\frac{p-q}{1-s}.
+ \label{eq:w-boost}
+\end{equation}
+They mix $I,X$ by hyperbolic rotations and leave $Y,Z$ unchanged.
+The first block becomes diagonal with entries
+$\ell_0=(P+Q)/2,\ \ell_1=(P-Q)/2$ before normalization. The filters
+are finite when $c>0$ and $z\ge c$, as proved below.
+Rescale each filter by its operator norm to make it an admissible Kraus
+operator. The success probability is then
+$\ell_0 e^{-|\alpha|-|\beta|}$. The normalized result has vanishing
+local Bloch vectors, so local rotations bring it to Bell diagonal form
+\cite{VDD,VW}.
+
+No further local filter can increase its concurrence. Indeed, after
+removing irrelevant scales, write the two positive filter effects as
+$I+\vec f\cdot\vec\sigma$ and
+$I+\vec h\cdot\vec\sigma$. For a state with zero local
+means and correlation matrix $T$ their normalization factor is
+\[
+ 1+\vec f^T T\vec h
+ \ \ge\ 1-|\vec f||\vec h|
+ \ \ge\ \sqrt{(1-|\vec f|^2)(1-|\vec h|^2)}.
+\]
+The last expression is the modulus of the product of filter
+determinants. Since \eqref{eq:w-boost} is invertible, this covers every
+filter on $\rho_+$, including those encoding a product preparation.
+Bell diagonal states have $\Neg=\Ch/2$. Consequently the exact
+single-copy filtered maximum at these rates is
+\begin{equation}
+ \frac{[R-Q]_+}{2(P+Q)} .
+ \label{eq:w-filt}
+\end{equation}
+
+Both optimum concurrences are twice the corresponding optimum
+negativities. In the raw argument this follows because the upper bound
+already controls half the concurrence, with equality at balance. In the
+heralded argument the normal form is Bell diagonal. Thus the global
+argument below also addresses the concurrence optimization itself.
+
+The reductions extend to local references. A pure local input with a
+reference has two orthogonal branch sectors
+$\ketq{0}\ketq{\psi_0},\ketq{1}\ketq{\psi_1}$. On their span the
+interaction is a qubit interaction up to a local isometry. A single
+success branch of local processing maps this span to at most two
+dimensions. General separable inputs and forgotten success records give
+convex mixtures with success-adjusted weights. Convexity preserves the
+bounds.
+
+\subsection{Which rates maximize the two bounds?}
+
+We prove Theorem~\ref{th:w-neg} in three steps. First balance the
+attenuations at fixed $z,c,d$. Put
+\begin{align*}
+ H&=\cosh\Sigma_a-\cosh D=2\sinh a_A\sinh a_B,\qquad M=\cosh D,\\
+ \delta&=\cosh(2d)-1,\qquad \chi=\sinh(2d).
+\end{align*}
+Then $H\ge 2\sinh^2z\ge\delta$. The first inequality follows by
+convexity of $\log\sinh(e^v)$ in $v$, since the derivative
+$e^v\coth(e^v)$ is increasing. Direct expansion yields
+\begin{align}
+ e^{2\Sigma_a}P^2&=\chi^2+2e^{\Sigma_a}[H+\delta+(M+1)\zs],\nonumber\\
+ e^{2\Sigma_a}Q^2&=\chi^2+2e^{\Sigma_a}[H-\delta+(M-1)\zs],\nonumber\\
+ e^{2\Sigma_a}R^2&=\chi^2+2e^{\Sigma_a}(M+1)\zs,\nonumber\\
+ e^{\Sigma_a}(R^2-Q^2)&=2(\delta+2\zs-H).
+ \label{eq:w-hyp}
+\end{align}
+If $c>0$, then $z>0$. Either $\chi\ne0$ or $H-\delta>0$, proving
+$Q>0$ and $P>0$ as required above. When $c=0$ the channel is a mixture
+of local phase rotations, including singular noise covariances.
+
+All of $e^{\Sigma_a}P,e^{\Sigma_a}Q,e^{\Sigma_a}R$ are minimized at $a_A=a_B=z$, whereas
+$[e^{\Sigma_a}(R^2-Q^2)]_+$ is maximized there. Thus
+\[
+ [R-Q]_+=\frac{[e^{\Sigma_a}(R^2-Q^2)]_+}{e^{\Sigma_a}(R+Q)}
+\]
+is largest at balance.
+Next, for fixed $a_A,a_B,c$, increasing $|d|$ up to $z$ increases $R$
+and decreases $Q$. At $a_A=a_B=|d|=z$ the upper bound is
+\[
+ \tfrac14\left(\sqrt{r_z^2+4e^{-2z}\sin^2c}-r_z\right).
+\]
+Since $r_z$ increases, this is largest at $z=c$. Equality in
+\eqref{eq:w-concurrence} proves the unfiltered claim.
+
+If $\Gamma=W$ one can instead fix the geometry through
+$\kappa=|W_{AB}|/\sqrt{W_{AA}W_{BB}}$. For $c>0$ this fixes
+$z=c/\kappa$ and $|d|=c$. Before maximizing $|d|$, the same argument
+gives the more restrictive upper bound
+\begin{equation}
+ \Neg\le \frac14\left[
+ \sqrt{e^{-4z}\sinh^2(2c)+4e^{-2z}\sin^2c}
+ + e^{-2z}\cosh(2c)-1\right]_+ .
+ \label{eq:w-geometry}
+\end{equation}
+It vanishes at all times if $\kappa\le1/\sqrt2$. For instance,
+$\sinh^2 z\ge 2\sinh^2 c\ge\sinh^2c+\sin^2c$ then suffices in
+\eqref{eq:w-hyp}. The bound still holds for $\Gamma\succeq W$ when
+$z$ in \eqref{eq:w-geometry} is computed from $W$. The excess channel
+commutes with the benchmark and is a mixture of local rotations, obtained
+by averaging $e^{-\idq(\xi_A Z_A+\xi_B Z_B)/2}$ over a real centered
+Gaussian with covariance $t(\Gamma-W)$. Convexity gives the claim.
+
+\subsection{Filtering requires a different optimization}
+
+The factor $P+Q$ in \eqref{eq:w-filt} changes the optimum. For example,
+at $c=d=0.2$ the filtered negativity is about $0.08316$ for $a_A=a_B=0.2$,
+and about $0.08403$ for $a_A=0.4,a_B=0.1$. Both have $z=0.2$. We therefore
+optimize at fixed \emph{arithmetic} mean $m$, allowing the phase to vary.
+
+Assume $R>Q$. Define
+\begin{equation}
+ J=e^{\Sigma_a} Q^2,\quad E=\delta+2\zs-H,\quad L=\delta+\zs,
+ \qquad j=J/E,\quad l=L/E .
+\end{equation}
+By \eqref{eq:w-hyp}, $E>0$, $e^{\Sigma_a} R^2=J+2E$, $e^{\Sigma_a} P^2=J+4L$ and
+\begin{equation}
+ \Neg_{\mathrm{filt}}^{\max}
+ =f(j,l):=\frac{\sqrt{j+2}-\sqrt j}
+             {2(\sqrt{j+4l}+\sqrt j)} .
+ \label{eq:w-jl}
+\end{equation}
+This decreases in both arguments. We can maximize $\delta$ and $\zs$
+independently at fixed $a_A,a_B$. Indeed,
+$\partial_\delta J=2[e^{-\Sigma_a}(\delta+1)-1]\le0$ and
+$\partial_\delta l=(\zs-H)/E^2\le0$. Increasing $\zs$ decreases
+both ratios since $J$ is affine in $\zs$ with nonnegative intercept,
+$E$ has nonpositive intercept and
+$\partial_{\zs} l=-(H+\delta)/E^2$. Thus take
+$|d|=z$, $c=\min(z,\pi/2)$.
+
+Put $v=D^2/4=m^2-z^2$ and $\tau=(H-\delta)/\zs$. Here
+$\zs>0$ and $0\le\tau<2$. The power series of $\cosh$ gives
+\begin{equation}
+ H-\delta=\cosh(2m)-\cosh(2\sqrt v)-\cosh(2z)+1
+ \ \ge\ \tfrac43 v z^2,\qquad \tau\ge\tfrac43 v .
+ \label{eq:w-slack}
+\end{equation}
+The first term on the right is the degree-four contribution. All
+higher mixed terms are nonnegative. It follows that
+\begin{align}
+ J/\zs&=e^{-2m}\frac{\sinh^2(2z)}{\zs}+2\tau+2(\cosh D-1)
+ \ \ge\ e^{-2m}\frac{\sinh^2(2z)}{\zs}+\tfrac{20}3v, \nonumber\\
+ j&=\frac{J/\zs}{2-\tau},\qquad
+ l=\frac{1+2\sinh^2 z/\zs}{2-\tau}.
+ \label{eq:w-slack2}
+\end{align}
+
+For $m\le7/5$ define
+\[
+ F(u)=\frac{\sinh^2(2\sqrt u)}{\sin^2\sqrt u},\qquad
+ G(u)=1+2\frac{\sinh^2\sqrt u}{\sin^2\sqrt u},
+\]
+using continuous limits at zero. We need the elementary estimates
+\begin{equation}
+ e^{-2m} F'(u)\le20/3,\qquad G'(u)/G(u)\le 2/3,
+ \qquad 0\le u\le m^2,\quad m\le7/5 .
+ \label{eq:w-deriv}
+\end{equation}
+Here is a verification. At $u=w^2$, the logarithmic derivative
+of $F$ with respect to $u$ is
+\[
+ \frac{2\coth(2w)-\cot w}{w}
+ =2\sum_{n\ge1}\left(\frac{4}{n^2\pi^2+4u}
+             +\frac{1}{n^2\pi^2-u}\right).
+\]
+This follows from the sine and hyperbolic sine products
+\cite{DLMF}. Each summand decreases on the stated range, since
+$8u\le3\pi^2$. The derivative ratio starts at $5/3$ and is below
+$1.45$ at $w=1$. The function $e^{-2w} F(w^2)$ is log convex in $w$
+because $\sinh(2w)\ge 2\sin w$. Its endpoint values at $0,1,7/5$
+are $4$, less than $2.52$, and less than $4.5$, respectively.
+Applying the endpoint bound separately on $[0,1]$ and $[1,7/5]$, and
+using $m\ge w$, proves the first inequality. For the second,
+\[
+ \frac{G'}G=\left(1-\frac1G\right)\frac{\coth w-\cot w}{w}.
+\]
+Both factors increase. For the last factor the same products give the
+sum of $4n^2\pi^2/(n^4\pi^4-u^2)$. At $w=7/5$ the product is below
+$0.61$. The endpoint inequalities are also checked in
+\texttt{certify.py}.
+
+Using \eqref{eq:w-deriv} and $c=z$ in this range gives
+\[
+ j\ge \tfrac12 e^{-2m}F(m^2),\qquad
+ l\ge \frac{G(m^2)e^{-2v/3}}{2-\tau}\ge \tfrac12 G(m^2).
+\]
+The second step uses $e^{-2v/3}\ge1-2v/3\ge1-\tau/2$.
+These are exactly the balanced values. Equation~\eqref{eq:w-jl}
+proves optimality at $a_A=a_B=c=|d|=m$.
+
+For $m\ge7/5$ and $z\le6/5$ one has $v\ge13/25$, whence
+$j\ge3/2$ from \eqref{eq:w-slack2}. Also $l\ge3/2$ since
+$\sinh^2z\ge\zs$. For $z\ge6/5$, $l\ge11/4$, and $2m\le 2z+|D|$
+gives
+\[
+ J/\zs\ge e^{-|D|}\big(1+e^{-2z}\sinh^2(2z)\big)+e^{|D|}-2
+ \ge 2\sqrt{1+e^{-2z}\sinh^2(2z)}-2 > 1.8 .
+\]
+The last expression increases with $z$. Thus $j\ge0.9$ in this case.
+Both $f(3/2,3/2)$ and $f(0.9,11/4)$ are below $0.09$. This finishes the
+reduction of the filtered optimum to a single variable.
+
+\subsection{Uniqueness and certified maxima}
+
+For $0<c<\pi$ let
+\begin{align*}
+ u&=\frac{2 e^{-c}\sin c}{r_c},\qquad
+ v=\frac{2\sqrt2}{1+e^{-2c}},\qquad U=\sqrt{1+u^2},\qquad
+ V=\sqrt{1+u^2+v^2},\\
+ L&=\frac{u'}u=1+\cot c-2\coth(2c),\qquad w=\frac{v'}v=1-\tanh c .
+\end{align*}
+Then $\nr=r_c(U-1)/4$ and $\nf=(U-1)/(2(V+1))$.
+The signs of their derivatives are the signs of
+\begin{align}
+ J_0&=U(\cot c-1)+L, &
+ K_0&=L-w\frac{U}{U+1}\frac{v^2}{v^2+V+U},
+ \label{eq:w-stationary}
+\end{align}
+respectively, by logarithmic differentiation. Both are negative on
+$[\pi/4,\pi)$. On $(0,\pi/4)$ one has
+$L'=-\csc^2c+4/\sinh^2(2c)\le-1$. Indeed $\sinh(2c)\ge2\tan c$
+there, as follows by differentiation from
+$\tan c\le 4c/\pi\le\sqrt2\sinh c$. Hence $L$ decreases from $1$
+to a negative value. While $L\ge0$, $J_0$ is positive. Afterwards $U$
+and $\cot c-1$ both decrease up to $\pi/4$, so $J_0$ has exactly one root.
+
+Where $L>0$, one has $L\le1-c\le w$. Thus $U'/U\le w$, $V'/V\le w$,
+and both factors multiplying $w$ in $K_0$ are positive, increasing
+and below one. Since $w'>-1$, their product with $w$ has derivative
+greater than $-1$. The function $K_0$ decreases strictly until $L=0$,
+changing from positive to negative. For $L\le0$ it remains negative.
+For $c\ge\pi$ the bound $\nr\le e^{-\pi}/2$ excludes a later raw
+maximum. The large-attenuation argument already excludes a later
+filtered maximum. At $c\downarrow0$, $\nf$ approaches
+$(\sqrt2-1)/6$, with the successful filter probability tending to zero.
+At $c=0$ no entanglement is possible.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Outward enclosures of the optimum phase and negativity. Each
+displayed number is a lower endpoint. Add $10^{-14}$ for an upper
+endpoint. In the frequency convention of \eqref{eq:w-gen},
+$|\omega|t=c/2$.}
+\label{tab:w-opt}
+\begin{tabular}{lcc}
+\toprule
+Protocol & Optimal phase $c$ & Peak negativity\\
+\midrule
+Unconditional & 0.74746242798787 & 0.08128964807015\\
+Heralded, one copy & 0.52921436720685 & 0.09239880417361\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rational interval checks in \texttt{certify.py} place opposite
+derivative signs at both ends of a narrower bracket in each case.
+They enclose $\exp(-c),\sin c,\cos c$ by alternating sums, and square
+roots by integer bounds. The analytic uniqueness argument converts
+the brackets to global certificates. The heralding probability for
+\eqref{eq:w-boost} at the filtered optimum lies between $0.37257$ and
+$0.37258$. Expanding the raw curve gives
+$\nr=(\sqrt2-1)c/2+O(c^2)$, recovering the initial rate of
+Ref.~\cite{LP}. This completes the proof of Theorem~\ref{th:w-neg}.
+
+\begin{figure}[htbp]
+\centering
+\input{curves}
+\caption{Balanced rank-one benchmark, $a_A=a_B=|d|=c$.
+\textbf{A} shows the two attainable curves. The open circle is the
+one-sided limit for a herald of vanishing probability. Balancing
+optimizes the filtered curve at fixed mean attenuation in the range
+proved above. \textbf{B} compares the optimized spin CHSH value on
+one unfiltered copy with the explicit three-copy protocol of
+Appendix~\ref{sec:w-copies}. The dashed line marks the local bound. Filled
+circles identify the maxima in Table~\ref{tab:w-opt} and the value
+of the three-copy test at the raw maximum.}
+\label{fig:w-curves}
+\end{figure}
+
+\subsection{A direct fixed-basis spin bound}
+\label{sec:w-bell}
+
+\begin{theorem}[One copy cannot violate CHSH]
+\label{th:w-chsh}
+Under the assumptions of Theorem~\ref{th:w-neg}, let $T$ be the
+$3\times3$ spin correlation matrix of a two-qubit output. After
+arbitrary local endpoint filters with success announced before the
+choice of settings,
+\begin{equation}
+ \|T\|_{\mathrm F}^2\le1,\qquad
+ |\brx{\mathcal B_{\rm CHSH}}|\le2 .
+ \label{eq:w-chsh-static}
+\end{equation}
+The Bell bound extends to local references and arbitrary binary
+measurements on the outputs. The constant $2$ can be attained, for
+example by an input pair of branch eigenstates.
+\end{theorem}
+
+\begin{proof}
+First consider the locally normalized state of \eqref{eq:w-boost}.
+Its spin matrix is $\operatorname{diag}(\ell_1,K_\perp)/\ell_0$ in block
+notation. Since $\ell_0^2-\ell_1^2=PQ$, it suffices to show
+\begin{equation}
+ PQ\ge T_0,\qquad T_0=r^2+(x^2+y^2)\zs .
+ \label{eq:w-pq}
+\end{equation}
+For $c=0$ the claim follows from separability. For $c>0$, expanding
+\eqref{eq:w-hyp} gives
+\begin{equation}
+ \tfrac14 e^{2\Sigma_a}(P^2Q^2-T_0^2)
+ = H^2+2HM\zs-(\delta+\zs)^2+e^{-\Sigma_a}H\delta(\delta+2).
+ \label{eq:w-quadratic}
+\end{equation}
+This polynomial in $\delta$ is concave, since $e^{-\Sigma_a}H<1$.
+Let $\Delta=\cosh(2z)-1$. We have
+$0\le\delta\le\Delta\le H$ and $\Delta\ge2\zs$. The expression at
+$\delta=0$ is nonnegative. At $\delta=\Delta$ its lower bound is
+\[
+ -\zs^2+2H(M-1)\zs+e^{-\Sigma_a}H\Delta(\Delta+2).
+\]
+Since $e^{\Sigma_a}\le 2(H+M)$ and $H/(H+M)\ge\Delta/(\Delta+M)$, the last
+term is at least $\Delta^2/(2M)\ge 2\zs^2/M$. Thus the lower bound is
+at least $\zs^2[-1+4(M-1)+2/M]\ge0$. This proves \eqref{eq:w-pq}
+for the full interval of cross rates.
+
+Lemma~\ref{lem:w-frame} now gives the claimed bounds for any subsequent
+filters. The invertible change \eqref{eq:w-boost} and convexity extend
+the estimate to all preparations, spectator references and success
+branches of Theorem~\ref{th:w-neg}. This provides a direct algebraic
+proof in the fixed basis, independent of the differential inequality
+in Appendix~\ref{sec:w-activeproof}.
+\end{proof}
+
+The same norm bound implies that the usual two- and three-axis linear
+steering tests with orthonormal trusted directions and normalization
+$1/\sqrt n$ cannot exceed one, by Cauchy--Schwarz. This fact alone
+does not give a local hidden-state model.

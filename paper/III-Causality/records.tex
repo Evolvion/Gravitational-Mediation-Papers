@@ -1,0 +1,208 @@
+\section{What does a local classical record cost?}
+\label{sec:records}
+
+The phase assignment in Appendix~\ref{sec:response} leaves the
+dephasing matrix unspecified. We now derive it from a local
+instrument. Entanglement can occur within certain classical-gravity
+models \cite{TN,AC}. A nonlocal measurement can evade the local
+instrument hypothesis even if its output is classical \cite{LP}.
+The role of additional quantum degrees of freedom and subsystem
+structure is discussed in \cite{DiBiagio,Feng}. The quantum-matter-field
+mechanism of Aziz and Howl \cite{Aziz} is disputed \cite{Critique}
+and is unnecessary for the following result.
+
+Consider a finite family of independent unit-variance
+Gaussian records $y$. For the diagonal branch labels the measurement
+amplitude and the subsequent feedback phase are
+\begin{equation}
+ K_y(z)=(2\pi)^{-m/4}
+   \exp[-\|y-Sz\|^2/4-\ii y^t Bz],\qquad y\in\R^m .
+ \label{eq:kraus}
+\end{equation}
+Here $S,B$ are real matrices with two columns. Each row of $S$
+is confined to one laboratory. Each entry of $B$ describes a local
+phase applied after the record can arrive. All branch operations
+commute, so the final channel can be written as a single integral
+even when the transmissions and measurements are interspersed.
+No independent joint measurement has been added by this notation.
+
+\begin{theorem}[Cost at fixed record resolution]
+\label{th:records}
+Put $A=B^tS$. For symmetric $A$, integration in \eqref{eq:kraus}
+gives \eqref{eq:channel} with
+\begin{equation}
+ G=S^tS+4B^t B,\qquad \Theta=A_{AB}.
+ \label{eq:integrated}
+\end{equation}
+Let $c_i=S_{iA}B_{iB}-S_{iB}B_{iA}$. For local measurement rows,
+\begin{equation}
+  \sqrt{\det G}\ \ge\ 2\sum_i |c_i|\ \ge\ 4|\Theta|.
+ \label{eq:resolved}
+\end{equation}
+The first bound is attained for prescribed reciprocal cross
+contributions and source sites, when diagonal feedback and measurement
+strengths are free. If the full response including its diagonal is fixed
+to $A=-T W^\tau/4$, there is also a matrix bound $G\succeq T W^\tau$.
+\end{theorem}
+\begin{proof}
+The overlap of the two measurement amplitudes is
+$\exp[-\|S(z-z')\|^2/8]$. The remaining integral is the characteristic
+function of a normal vector with mean $S(z+z')/2$ and identity
+covariance. Its phase is $-(z-z')^t A(z+z')/2$ and the real exponent
+is $-\|B(z-z')\|^2/2$. Symmetry removes the mixed phase and the
+diagonal of $A$ drops out since $z_j^2=1$.
+
+Write $v_j=(S_j,2B_j)$ for the stacked columns. Their Gram matrix
+is $G$. On each record plane rotate through a signed right angle
+so that the resulting skew orthogonal map $J$ satisfies
+$\langle Jv_A,v_B\rangle=2\sum|c_i|$. Since $Jv_A$ is perpendicular
+to $v_A$, the squared inner product is at most the squared area
+$\det G$. The two directed sums of the cross couplings equal
+$\Theta$ by reciprocity. The local-row assumption separates these
+sums, so the triangle inequality gives the second bound.
+
+For each nonzero cross product $k$ choose the local $S$ entry
+$\sqrt{2|k|}$ and the opposite $B$ entry $k/\sqrt{2|k|}$. Set
+the self entry of $B$ to zero and omit zero rows. The Gram matrix
+is $2\sum|c_i|$ times the identity. Finally for symmetric $A$,
+$(S+2B)^t(S+2B)=G+4A$, which proves the additional result at
+the specified full response.
+\end{proof}
+
+The sharp construction need not meet an independently imposed
+self response. A phase experiment is insensitive to the diagonal
+of $A$, so one cannot extract that extra assumption from
+$\Theta$ alone. The absolute sum is tied to which independent
+measurements are prescribed. Processing several source elements in
+a common local measurement can change it. Locality and reciprocity
+still give the last inequality. A row measuring both labels could
+invalidate that step. This distinction is relevant to the nonlocal
+measurement mechanism in Ref.~\cite{LP}.
+
+The instantaneous local force-noise determinant bound is already
+present in Miki et al.~\cite[Sec.~IV and App.~A]{Miki}.
+Equation~\eqref{eq:resolved} concerns integrated commuting branch
+phases. It retains cancellation information lost by keeping only
+the two net directional responses. It is also consistent with the
+simpler observation that every $K_y$ in the local case is a product
+operator. The latter observation needs no Gaussian or reciprocity
+hypothesis once local implementation is established.
+
+\subsection{How record labels affect the bound}
+
+\begin{proposition}[Orthogonal recombination]\label{prop:rotation}
+For a group of interchangeable simultaneous records measured at A
+let $u=S_A$ and $v=B_B$ be the two columns restricted to this group.
+Under orthogonal relabeling of the whole group the resolved sum
+ranges exactly over
+\begin{equation}
+ \left\{\sum_i |(Ou)_i(Ov)_i|:O^t O=I\right\}
+    =[\,|u^t v|,\ \|u\|\|v\|\,] .
+ \label{eq:relabel}
+\end{equation}
+The complete instrument is unchanged up to labels.
+\end{proposition}
+\begin{proof}
+Replace $y,S,B$ on the group by $Oy,OS,OB$. Both exponents in
+\eqref{eq:kraus} are unchanged and the absolute Jacobian is one.
+The triangle inequality and Cauchy--Schwarz give the two bounds.
+Align $u$ with a coordinate axis to attain the lower one. For
+nonparallel nonzero columns choose axes along the sum and difference
+of their unit vectors. In those axes the two unit vectors have
+equal component magnitudes, attaining the upper bound. Changing
+one row sign if necessary fixes the orientation of either frame
+without changing the sum. A continuous rotation connects them.
+Zero or parallel columns give a single value.
+\end{proof}
+
+For an explicit example take two records at A with
+\[
+ S_A=(1,1)^t,\qquad B_B=(1,-1)^t,\qquad S_B=B_A=0,
+ \qquad O=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+The response is zero and $G=\diag(2,8)$, so $\sqrt{\det G}=4$.
+Before the rotation $2\sum_i|c_i|=4$. Afterwards $OS_A$ and
+$OB_B$ have disjoint support and that bound becomes zero. The
+actual dephasing is the same. If both column norms within the
+group are specified one can use the strongest bound from
+\eqref{eq:relabel}. The phase alone fixes neither norm.
+Recombination of records at different times or positions need
+not be available under a given causal feedback schedule.
+
+\subsection{A prescribed resolution with zero net phase}
+
+Here is a specific choice of record resolution. Each point $x$
+of A supplies independent records at emission times $t\in[0,T]$.
+In the continuum limit prescribe its cross product density by
+\begin{equation}
+ S_A B_B(x,t)=-\frac{\GM}{4}\rho_A(x)
+       \int_{|x-y|\le c(T-t)}\frac{\rho_B(y)}{|x-y|}\dd^3y.
+ \label{eq:continuum}
+\end{equation}
+Use the exchanged rule at B. A receiver can apply the integrated
+local phase from a record by the end of the hold since only points
+already reached by that record contribute. The response is reciprocal
+after time integration and gives $4\Theta=-T W^\tau_{AB}$.
+Equation~\eqref{eq:continuum} is a prescribed coupling of a commuting
+branch variable to a causal scalar record. The sharp choice of
+strengths may use both profiles and the designated hold time as
+prior design data. It requires no knowledge of the actual remote
+branch. The continuum can be defined by approximating the product
+density by simple functions of a common measure. The sharp factors
+in the proof of Theorem~\ref{th:records} are square-integrable
+whenever the absolute product is integrable. The reduced matrix
+elements converge by \eqref{eq:integrated}. A finite signed surface
+measure can be treated by taking its variation as the spatial
+reference measure.
+
+Let each laboratory use $m(\sigma_a-\sigma_b)$ for the difference
+of two spherical shells, $0<a<b=R$, where $\sigma_r$ is uniform
+probability on radius $r$. Define $\mathcal C=2\int |c_i|$ over
+both sets of records, the minimum $\sqrt{\det G}$ in
+Theorem~\ref{th:records} with free self feedback. In units
+$\GM m^2/(cD)$ one obtains
+\begin{equation}
+ \begin{array}{c|cc}
+     &4|\Theta| &\mathcal C\\ \hline
+   \tau\le D-2b &0&0\\
+   \tau=D &(b-a)^2/(6b)&(b-a)/2\\
+   \tau\ge D+2b &0& b-a
+ \end{array}
+ \label{eq:shell}
+\end{equation}
+Thus the noise-to-phase ratio at the front is $3b/(b-a)$.
+The late-time cost persists for this specified resolution even when
+the signed phase vanishes. It is not a minimum over every implementation
+of the same phase.
+
+To check \eqref{eq:shell}, let $d$ denote the distance from an
+emitter to the other center and put $v=c(T-t)-d$. The potential
+of the reached part of the opposite unit shell is
+$[(v+r)_+-(v-r)_+]/(2rd)$. Subtract the $b$ shell from the $a$
+shell and call the result $f(v)/d$. The function $f$ is odd, is
+nonpositive for $v<0$, and vanishes outside $[-b,b]$. Its primitive is
+\[
+  F(v)=\frac{(v+a)_+^2-(v-a)_+^2}{4a}
+       -\frac{(v+b)_+^2-(v-b)_+^2}{4b}.
+\]
+The primitive of $|f|$ is $J(v)=-F(v)$ on $v\le0$ and
+$F(v)+(b-a)/2$ on $v\ge0$. Both primitives start at zero.
+Across the emitting shell of radius $r$, the distance $d$ has density
+$d/(2Dr)$ on $[D-r,D+r]$. Put
+$\overline F_r(u)=(2r)^{-1}\int_{u-r}^{u+r}F(v)\dd v$ and similarly
+for $J$. Integrating first in $t$, then in $d$, gives the two columns
+as $|\overline F_a-\overline F_b|$ and $\overline J_a+\overline J_b$
+at $u=\tau-D$. The values in \eqref{eq:shell} follow by integration
+of these quadratics.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{front.pdf}
+ \caption{Two effects of the same rectangular hold.
+ (A) For the prescribed records with $b=R$, $a=R/2$, the phase $4|\Theta|$ and minimum
+ resolved cost $\mathcal C$ are divided by $\GM m^2 R/(cD)$.
+ (B) At $\tau=D$ the axial translation already exceeds the
+ static upper bound at $s=7/2$. The radial maximum also
+ exceeds it by $s=40$.}
+ \label{fig:front}
+\end{figure}

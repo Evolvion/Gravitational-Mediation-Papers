@@ -1,0 +1,602 @@
+\input{limit-proof}
+\subsection{Exclusion for short interactions}\label{app:w-exclusion}
+We prove Theorem~\ref{th:exclusion}. Write $U=.1479886$.
+Increasing $u$ at fixed $C,h$ adds only a local phase-flip
+mixture at Alice. Use the same $K$ and adjust $L$ when comparing
+different overlaps. We take $u=U$ except where the middle-range
+calculation explicitly uses $.148$.
+By convexity start with a pure product. Local spectator systems can be absorbed in the normalized path vectors of a pure
+preparation, with measurements compressed to their span. Write
+$a,b$ for Alice's path probabilities, $a+b=1$ with $ab>0$.
+The deterministic cases are separable. Remove local phases and take $a\ge b$ by exchanging Alice's labels and reversing Bob's coordinates.
+For several density directions, choose the first coordinate along
+Alice's projection onto Bob's difference span. Alice's perpendicular
+component contributes independent dephasing at her site and the
+remaining perpendicular components at Bob contribute a local
+dephasing channel at his. We retain Alice's full attenuation in the
+calculation and absorb Bob's extra local channel in his measurements.
+This reduces to the one-dimensional notation of~\eqref{eq:pathlaw}.
+
+If $kL=0$, the state is separable. Otherwise $h>0$. Let $f$ be
+the centered normal density of variance $C$. Define
+\[
+ g(p)=af(p)+bf(p-K),\qquad P(p)=af(p)/g(p),\qquad Q(p)=1-P(p).
+\]
+\paragraph{The short-interaction case, $0<h\le5/3$.}
+We construct a positive state on two copies of Alice and one Bob,
+with both one-Alice marginals equal to~\eqref{eq:momentblocks}
+after integration. One can then measure the two choices on different
+copies and give their joint classical outcomes as a hidden variable,
+with Bob's conditional state providing his responses \cite{TDS}.
+
+Choose $0\le d(p)\le\min(P(p),Q(p))$ and write
+$D_0=P-d$, $D_1=d$, $D_2=Q-d$ as functions of $p$.
+For each $p$ take unit ancillary vectors $e_0(p),e_1(p),e_2(p)$ and put
+\[
+ |\Psi_p\rangle=
+ \sum_{i,j=0}^1\sqrt{g(q)\,D_{i+j}(q)}\,|ij\rangle |v_q\rangle
+             |e_{i+j}(p)\rangle,\qquad q=p+(i+j)K
+\]
+with $q$ evaluated separately in each term. Integrate the projectors
+against $dp$ and trace the ancilla. On tracing either qubit the
+diagonal entries are exactly as required by a shift of variable.
+To match the off-diagonal entries it suffices that, at every $q$,
+\begin{align*}
+ V&\le F(q)=\sqrt{(1-X)Y}+\sqrt{X(1-Y)},\\
+ X&=d(q)/P(q),\qquad Y=d(q+K)/Q(q+K).
+\end{align*}
+Indeed prescribe
+$\langle e_{j+1}(p)|e_j(p)\rangle=V e^{-iKq}/F(q)$
+at $q=p+jK$, $j=0,1$. Consecutive overlaps in the closed unit disk
+can be assigned successively with fresh perpendicular vectors.
+The two terms after tracing the redundant qubit have the common
+factor $\sqrt{ab}\, f(q)$ and the displayed square roots. The
+extension is symmetric and has unit trace.
+
+Write $t=\log(b/a)+Kq/C$ and $z=e^{-h}$. For $h\le7/6$
+choose $d=PQ$. Then $X,Y$ have odds $e^{t-h},e^{-t-h}$ and
+\[
+ F^2=\frac{1+\cosh t}{\cosh h+\cosh t}\ge
+ \operatorname{sech}^2(h/2).
+\]
+Since $\cosh x\le e^{x^2/2}$ by the power series and
+$h^2/8\le Uh$, this gives $F\ge V$.
+
+For $7/6\le h\le5/3$ choose $d=\min(P,Q)$. Now
+$X=\min(1,z e^t)$ and $Y=\min(1,z e^{-t})$.
+If both are uncapped, $XY=z^2$ and $s=X+Y$ ranges between
+$2z$ and $1+z^2$. The concave function
+$s-2z^2+2z\sqrt{1+z^2-s}=F^2$ attains its minimum at an
+endpoint. If one is capped then $F^2\ge1-z^2$.
+Since $z<1/3$, both cases give $F^2\ge4z(1-z)$.
+At $7/6$ and $5/3$ the value of $e^{(1-2U)h}+4e^{-h}$ is below
+four. By convexity it is below four throughout, so
+$4z(1-z)>e^{-2Uh}=V^2$.
+
+\subsection{Two-axis test and the unbounded ranges}\label{app:w-edges}
+It suffices to consider projective settings at Alice by extremality.
+A constant setting commutes with the other and yields $|S|\le2$.
+Otherwise the half-sum and half-difference of the spin directions
+are orthogonal with squared lengths adding to one. Suppose the
+correlation with each binary Bob observable is a real inner product
+of a vector linear in Alice's axis and a vector of norm at most one
+for Bob. By Cauchy--Schwarz, $|S|\le2\sqrt\kappa$ if the sum of
+the squared lengths for any two orthonormal Alice axes is at most
+$\kappa$. One can rotate those axes within their plane without
+changing that sum, choosing the first transverse to $Z$.
+
+For $h\ge5/3$ write $q=\sqrt{a/b}$ and put
+\[
+ R=4ab,\quad x=a-b,\quad v=V^2,\quad
+ w(p)=\frac{f(p)f(p-K)}{g(p)},\quad J=\int w(p)\,dp .
+\]
+Use the space of Bob-valued functions with real inner product
+$\Re\int g(p)\langle U_p|W_p\rangle\,dp$. For any Hermitian
+contraction $B$, the vector function $p\mapsto Bv_p$ has norm
+at most one. By multiplying the blocks in~\eqref{eq:momentblocks},
+the correlations of $Z$ and $X_\phi$ with $B$ are its inner
+products with $Z_*$ and $\sqrt{Rv}\,W_\phi$, where
+\begin{align*}
+ Z_*(p)&=(P-Q)v_p,\\
+ W_\phi(p)&=P e^{i(Kp-\phi)}v_{p+K}
+              +Q e^{-i(K(p-K)-\phi)}v_{p-K}.
+\end{align*}
+The second term uses Hermiticity and a shift of the integration
+variable. This representation is linear in Alice's real spin axis.
+
+In fact $J\le1$ by the arithmetic and harmonic mean inequality.
+Expanding $(P-Q)^2$ gives $\|Z_*\|^2=1-RJ$. The pointwise triangle
+inequality gives $\|W_\phi\|\le1$. Also
+$|(Z_*,W_\phi)|\le D=e^{-h}+RJ$. Indeed, up to a constant factor
+of modulus at most one and a real part, this cross term is
+\begin{align*}
+ &\int f(p)e^{iKp}[a(P-Q)(p)+b(P-Q)(p+K)]\,dp\\
+ &\hspace{9mm}=(a-b)e^{-C^2h}
+          +2ab(e^{-iK^2}-1)\int e^{iKp}w(p)\,dp .
+\end{align*}
+The transverse axis costs at most $Rv$. For the other axis the
+diagonal slacks relative to $1-Rv$ are at least
+$Rv(J/v-1)$ and $1-2Rv$. Thus the determinant test is
+\begin{equation}\label{eq:det}
+   J/v\ge1,\qquad 1-2Rv\ge0,\qquad
+   (J/v-1)(1-2Rv)\ge D^2 .
+\end{equation}
+
+Write $s=(p-K/2)/\sqrt C$, $m=\sqrt{h/2}$ and let $\varphi$
+denote the standard normal density. Then
+\[
+ w(p)\,dp=e^{-h/4}\frac{\varphi(s)\,ds}{a e^{-ms}+b e^{ms}} .
+\]
+Let $\mathbb E_*$ denote expectation with density proportional to
+$\varphi(s)\operatorname{sech}(ms)$. Averaging the denominators
+in the preceding reciprocal expression at $s$ and $-s$ gives
+\[
+ J=e^{-h/4}\left(\int\varphi(s)\operatorname{sech}(ms)\,ds\right)
+       \mathbb E_*\frac{1}{1-x^2\tanh^2(ms)} .
+\]
+
+\paragraph{Long interactions, $h\ge25$.}
+Write $\lambda=2U-1/4=.0459772$. Substitution of $t=ms$ and
+$e^{-t^2/h}\ge1-t^2/h$ gives
+\[
+ \frac Jv\ge \frac{e^{\lambda h}}{\sqrt{\pi h}}
+            \left(\pi-\frac8h\right)>1.004 .
+\]
+Here $\int\operatorname{sech}t\,dt=\pi$ on the line and
+$\int t^2\operatorname{sech}t\,dt\le8$ by comparison with
+$2e^{-|t|}$. The bound increases from $h=25$. The denominator
+$a e^{-ms}+b e^{ms}\ge\sqrt R$ gives $RJ\le e^{-h/4}$, hence
+$D<.004$ and $1-2Rv>.99$. These imply \eqref{eq:det}.
+
+\paragraph{Unequal populations, $q\ge10$ and $5/3\le h\le25$.}
+Here $x\ge99/101>.98$, $R<.04$, $D<.23$ and $1-2Rv>.92$.
+For $T=\mathbb E_*\tanh^2(ms)$, integration by parts gives
+$\mathbb E_*[s\tanh(ms)]=m(1-2T)$ and
+$\mathbb E_*s^2=1-m^2(1-2T)$. Cauchy--Schwarz implies
+$m^2(1-2T)(1-T)\le T$.  Thus
+\[
+ T\ge t(h)=\frac{3h/2+1-\sqrt{h^2/4+3h+1}}{2h}.
+\]
+This smaller root increases with $h$, since $T/[(1-2T)(1-T)]$
+increases on $[0,1/2)$. Jensen's inequality in the expectation
+for $J$ and $\operatorname{sech}(ms)\ge e^{-m^2s^2/2}$ give
+\[
+ \frac Jv\ge
+ \frac{e^{\lambda h}}{\sqrt{1+h/2}\,[1-.98^2t(h)]}>1.053 .
+\]
+The last comparison uses the intervals $[j/30,(j+1)/30]$,
+$50\le j<750$, with the exponential and $t$ at the left endpoint
+and the square root at the right. On $h\le3$ the same comparison
+gives $J/v>1.06$. For $h\ge3$ use $D<.09$. These bounds
+imply \eqref{eq:det} in both ranges.
+All endpoint comparisons are included in \texttt{threshold.py}.
+
+\subsection{Covering the remaining continuous parameters}\label{app:w-cells}
+It remains to treat $5/3\le h\le25$ and $1\le q\le10$.
+Consider a rectangle $[h_0,h_1]\times[q_0,q_1]$. Hold
+$\omega_0$ and all $Ky_j$ fixed while varying $h$. Require only
+$\omega_0\ge2h_0$. This enlarges the set of states at the
+corners but includes every physical state in the rectangle.
+
+\paragraph{Population interpolation.}
+At either endpoint of $h$ multiply $V$ at both extreme populations by
+\[
+             B=\frac{q_0+q_1}{2\sqrt{q_0q_1}} .
+\]
+The check requires $BV\le1$. Linearly interpolate the states
+in $a=q^2/(1+q^2)$. The chord of $\sqrt{ab}$ has value
+$(q^2+q_0q_1)/[(1+q^2)(q_0+q_1)]$. Multiplying this by $B$
+majorizes $\sqrt{ab}$ by the arithmetic and geometric mean
+inequality. A mixture of local phase flips therefore gives the
+desired coherence. Any uniform bound on nonconstant spin settings
+at the boosted corners holds at every intermediate population.
+
+\paragraph{Interaction interpolation.}
+Next interpolate linearly in $h$ at the desired population with
+the original visibility. The trace-norm error is at most
+\[
+               E_h=\frac38\left(\frac{h_1-h_0}{h_0}\right)^2 .
+\]
+Indeed $\int|\partial_h f_h|\le1/(\sqrt2 h)$ and
+$\int|\partial_h^2 f_h|\le 1/h^2$ by Gaussian moments.
+For $V f_h$ the second bound acquires a factor at most
+$e^{-uh}(1+\sqrt2\,uh+(uh)^2)\le2$. The diagonal blocks
+have total coefficient one, and the paired off-diagonal blocks
+have coefficient $2\sqrt{ab}\le1$. Integrate the linear
+interpolation remainder to obtain $E_h$.
+
+\paragraph{Positive quadrature with a common offset.}
+At a corner with parameter $h$, let $n$ be an integer resolution,
+$t_j=(j+1/2)/n$, $m=\lfloor6n/\sqrt h\rfloor+2$.
+Let $\beta$ be the density of the sum of four independent uniforms
+on $[-1/2,1/2]$. Use the following approximation to $f_h(t)$,
+\begin{equation}\label{eq:spline}
+  \sum_{j=-m}^{m-1}nF_j\beta(n(t-t_j)),\qquad
+  F_j\simeq\frac1n\left[f_h(t_j)-\frac{f_h''(t_j)}{6n^2}\right].
+\end{equation}
+The nonnegative $F_j$ are directed lower endpoints, taken as zero
+outside this range. Their total rounding error is below $10^{-13}$.
+We show that the full $L^1$ error is bounded by
+\[
+                          E_s=5h^2/n^4+10^{-12}.
+\]
+Start with the exact coefficients on all integers. The moments
+$\sum_j\beta(n(t-t_j))(t_j-t)^k$ for $0\le k\le3$ are
+$1,0,1/(3n^2),0$. They follow by substitution on one period of
+$\beta(x)=\sum_{d=0}^4(-1)^d\binom4d(x+2-d)_+^3/6$.
+Taylor expansion about $t$ to degree three for $f_h$ and one for
+$f_h''$ cancels all terms except $f_h(t)$. In the remainder the
+coefficient of $|f_h^{(4)}(v)|$ on the segment from $t$ to $t_j$,
+apart from $\beta$, is bounded by
+$|w^3-w|/(6n^3)$ with $w=n|v-t_j|$. For fixed $v$ substitute
+$x=n(t-t_j)$ in the integral over $t$. At most $\lceil|x|\rceil$
+indices contribute almost everywhere and $w\le |x|\le2$.
+For $|x|\le1$ the factor $|w^3-w|/6$ is at most $1/15$,
+and elsewhere at most one. Since
+$\int_{|x|>1}\beta(x)\,dx=1/12$, the integrated factor is
+less than $1/(4n^4)$. Use $\|f_h^{(4)}\|_1<20h^2$ as above.
+The absolute discarded coefficients sum to at most
+$2\int_6^\infty(1+2x^2)e^{-x^2}\,dx/\sqrt\pi<10^{-14}$
+by monotonicity on the tail and $h/(3n^2)<1$.
+
+The approximation changes the state by at most $E_s$ in trace
+norm since each conditional state is positive of trace one.
+At a corner we require a score at most $2-3(E_s+E_h)$ for
+the approximation. It suffices to obtain the two-axis bound
+with $\kappa=1-3(E_s+E_h)$, since $2\sqrt\kappa\le2-3(E_s+E_h)$.
+A trace-norm error $E$ costs at most $2\sqrt2 E$ in CHSH. After paying for $E_s$
+each corner has the same margin of at least $2\sqrt2 E_h$.
+This argument permits different spline errors at the endpoints.
+
+\subsection{A scalar weight and a split of each coherence}
+Draw $\sigma$ with density $\beta$, write $T_j=t_j+\sigma/n$, and abbreviate
+$v_j=v(T_j)$. Use all indices $-m\le j<m+n$ so $T_{j+n}=T_j+1$
+at paired sites. Choose any positive weights $g_j$ summing to
+one. Work with the real inner product
+$\Re\mathbb E_\sigma\sum_j g_j\langle U_j,W_j\rangle$.
+For a Hermitian contraction $B_0$ the function $(B_0 v_j)_j$
+has norm at most one. Define
+\[
+ z_j=aF_j-bF_{j-n},\qquad
+ \ell_j=\frac{F_j}{g_j+g_{j+n}},\qquad r=2\sqrt{ab}\,B V ,
+\]
+where $\ell_j=0$ if $F_j=0$. Correlations with $Z$ and $X_\phi$
+are represented by
+\begin{align*}
+ \mathcal Z_j&=(z_j/g_j)v_j,\\
+ \mathcal X_{\phi,j}
+   &=r\big[\ell_j e^{i(\omega_0 T_j-\phi)}v_{j+n}
+       +\ell_{j-n}e^{-i(\omega_0(T_j-1)-\phi)}v_{j-n}\big].
+\end{align*}
+Indeed split the edge mass $F_j$ into $g_j\ell_j$ and
+$g_{j+n}\ell_j$, using Hermiticity for the second contribution.
+
+
+Let $\gamma_l=\langle v_j,v_{j+ln}\rangle$, independent of $j,\sigma$.
+For $\mathcal X=\mathcal X_\phi$ and
+$\mathcal Y=\mathcal X_{\phi+\pi/2}$ put
+\[
+ Z_0=\sum_j z_j^2/g_j,\quad W=\sum_j F_j\ell_j,\quad
+ O_j=2g_j\ell_j\ell_{j-n},\quad D_j=\ell_j(z_j+z_{j+n}).
+\]
+For a real sequence $A$ write
+\[
+ L_A(\nu)=\left|\frac{\sin(\nu/(2n))}{\nu/(2n)}\right|^4
+              \left|\sum_j A_j e^{i\nu j/n}\right|,
+ \qquad o=L_O(2\omega_0),\quad d=L_D(\omega_0).
+\]
+Expanding the inner products gives
+\begin{align*}
+ \|\mathcal Z\|^2&=Z_0,\qquad
+ |(\mathcal Z,\mathcal Y)|\le r d|\gamma_1|,\\
+ \|\mathcal X\|^2&=r^2(W+\delta),\qquad
+ \|\mathcal Y\|^2=r^2(W-\delta),\qquad
+ |\delta|\le o|\gamma_2|.
+\end{align*}
+The two edge directions have opposite changes of phase under
+$\phi\mapsto\phi+\pi/2$. This reverses their interference.
+The fourth power is the characteristic function of the common
+offset. Define the slacks
+\[
+          A_*=(\kappa-Z_0)/r^2-W,\qquad B_*=\kappa-2r^2W .
+\]
+Require $A_*,B_*>0$. For axes represented by $\mathcal X$ and
+$s_0\mathcal Z+c_0\mathcal Y$, $s_0^2+c_0^2=1$, the
+slack is at least
+\begin{equation}\label{eq:quad-slack}
+ s_0^2 r^2(A_*-o|\gamma_2|)+c_0^2 B_*
+      -2|s_0 c_0|r d|\gamma_1| .
+\end{equation}
+Thus $o+d^2/B_*<A_*$ suffices directly.
+
+
+\subsection{A matrix weight on three consecutive sites}\label{app:w-triples}
+Near the threshold the preceding test loses too much information.
+Two adjacent edges share a site. We now weight their three columns
+together, retaining a correlation between the two outer columns.
+The same inner product must work for both of Alice's axes.
+
+\paragraph{Grouping the edges.}
+Each $F_j$ in \eqref{eq:spline} is an edge mass, coupling $T_j$ to
+$T_j+1$. For each residue $0\le i<n$ consider in order the four
+masses $u_0,l,r,v_0$ at $i-2n,i-n,i,i+n$. Form the adjacent pairs
+\[
+             (u_0,l'),\qquad (l-l',r-r'),\qquad (r',v_0).
+\]
+Here $l',r'$ are small portions chosen near
+$\sqrt{l u_0}/50,\sqrt{r v_0}/50$. Omit empty pairs and charge
+three times the total mass outside these four edges, an upper
+bound by CHSH. The splitting is exact even with integer weights.
+Each pair contributes one three-column block. Blocks sharing a
+physical column are allowed, since their contributions to the
+expectations add.
+
+For the spin plane under test, choose a transverse axis
+$X_\phi$, then write the second axis as $s_0 Z+c_0 Y_\phi$,
+where $Y_\phi=X_{\phi+\pi/2}$. Let $x,y$ be the two edge masses
+of a block with center $t$. Write $R_b=4ab B^2V^2$, allowing
+upward rounding so long as $R_b\le4ab$. Local dephasing recovers
+the requested visibility. Multiply the columns $v(t-1),v(t),v(t+1)$
+by phases whose successive increments are
+$\omega_0(t-1)-\phi,\omega_0 t-\phi$. Call the result $W_b$.
+In these coordinates the three coefficient matrices in
+\eqref{eq:jacobi-bell} are
+\[
+ D_Z=\operatorname{diag}(s,z,-t_1),\qquad
+ (s,z,t_1)=(ax,ay-bx,by).
+\]
+The two upper edges of $D_X$ are $\sqrt{R_b}(x,y)/2$,
+and those of $D_Y$ are $i\sqrt{R_b}(x,y)/2$. Complete them
+by Hermiticity, with all other entries zero. The Gram matrix
+$G_b=W_b^\dagger W_b$ has unit diagonal, neighboring moduli
+$|\gamma_1|$ and outer entry
+$\gamma_2 e^{i(2\omega_0 t-\omega_0-2\phi)}$.
+
+\paragraph{Representation.}
+Choose a metric $M$ separately on each triple,
+\[
+ M=\alpha\begin{pmatrix}s&0&d\\0&c&0\\d&0&t_1\end{pmatrix},
+ \qquad \alpha\ge1,\quad c\ge |z|,\quad
+ d\ge0,\quad \Delta=st_1-d^2>0 .
+\]
+Use the real inner product
+$\sum\mathbb E_\sigma\Re\operatorname{tr}(M U^\dagger V)$, summing
+over triples and averaging the common spline offset. At $c=0$
+take the quotient by zero-norm columns and read $z/c$ as zero.
+For Bob use the collection $(B_0 W_b)$, of squared norm at most
+$L=\sum\mathbb E_\sigma\operatorname{tr}(M G_b)$. For Alice use
+$\mathcal Z,\mathcal X,\mathcal Y$ with blocks $W_b H_j$ where
+\[
+                (M H_j+H_j M)/2=D_j,\qquad H_j=H_j^\dagger .
+\]
+Indeed the inner product with Bob's vector is the correlation
+by taking the real part. Project onto the real space of collections
+$(B_0 W_b)$ with a common Hermitian $B_0$, writing $\Pi$ for the
+projection. The two-axis argument now bounds the paired score by
+$2\sqrt{L P}\le L+P$ where
+\[
+ P=\|\Pi\mathcal X\|^2+
+             \|\Pi(s_0\mathcal Z+c_0\mathcal Y)\|^2 .
+\]
+The metric is chosen after fixing the plane. With that metric the
+representation is linear on the whole plane, so the rotation used
+to evaluate $P$ is legitimate.
+
+For explicit formulas put
+\[
+ N=\begin{pmatrix}s+c&d\\d&t_1+c\end{pmatrix},\qquad
+ \binom{h_1}{h_2}=N^{-1}\binom{x}{y},\qquad
+ \binom{v_1}{-v_2}=N^{-1}\binom{x}{-y}.
+\]
+Choose $d$ so $h_1,h_2\ge0$. Both $v_1,v_2$ are positive.
+Then $H_Z=\operatorname{diag}(1,z/c,-1)/\alpha$.
+The upper edges of $H_X,H_Y$ are respectively
+$\sqrt{R_b}(h_1,h_2)/\alpha$ and $i\sqrt{R_b}(v_1,v_2)/\alpha$.
+The following sums contain one term per triple. Put
+$T=s+t_1+c$, $T_z=s+t_1+z^2/c$ and $U_b=xh_1+yh_2$.
+Direct multiplication gives
+\begin{align*}
+ L+\|\mathcal Z\|^2+\|\mathcal X\|^2
+   &\le P_0+o|\gamma_2|,\qquad
+ P_0=\sum\left[\alpha T+(T_z+R_b U_b)/\alpha\right],\\
+ \|\mathcal Z\|^2&\ge Z_0=\sum(T_z-2d)/\alpha,\\
+ \|\mathcal Y\|^2&\le Y_0=\sum R_b(xv_1+yv_2+2c v_1v_2)/\alpha,\\
+ |(\mathcal Z,\mathcal Y)|&\le D_0|\gamma_1|,\\[-3pt]
+ D_0&=\sum\frac{\sqrt{R_b}}{\alpha}
+         (|x+(z-c)v_1|+|y-(z+c)v_2|).
+\end{align*}
+Here $o=L_O(2\omega_0)$ uses the same transform as before, now
+with the coefficient at the index of the center given by
+\[
+ O_j=2\big[(\alpha-1/\alpha)d+R_b c h_1h_2/\alpha\big].
+\]
+The three terms arise respectively from $M,H_Z M H_Z,H_X M H_X$.
+The transform retains the center phases instead of maximizing
+them separately. Write $o_0=\sum_j|O_j|$.
+
+\paragraph{The loss imposed by Hermiticity.}
+Let $E=(1-\Pi)\mathcal Z$. For columns $i,k$ of a triple the
+difference
+$\langle W_{b,k},E_i\rangle-\langle E_k,W_{b,i}\rangle$
+has modulus $|(H_Z)_{ii}-(H_Z)_{kk}|\,|(G_b)_{ik}|$.
+The projected part contributes zero by Hermiticity. This modulus
+is at most $\|E_i\|+\|E_k\|$. We obtain two simultaneous bounds
+$\|E\|^2\ge C_j|\gamma_j|^2$, where
+\begin{align*}
+ C_1&=\sum_{c>0}
+   \frac{(c+|z|)^2\Delta}{c\alpha(\Delta+c\,s_*)},\qquad
+ s_*=\begin{cases}s&z\ge0,\\t_1&z<0,\end{cases}\\
+ C_2&=\sum\frac{4\Delta}{\alpha(s+t_1+2d)} .
+\end{align*}
+For the first, pair the center with the outer column of opposite
+sign. Completing the square in the unused column leaves weights
+$\alpha c,\alpha\Delta/s_*$, giving $C_1$ by weighted
+Cauchy--Schwarz. For the second let $p_1,p_3$ be the outer
+error norms. Their squared cost is at least
+$\alpha(sp_1^2+t_1p_3^2-2d p_1p_3)$, bounded below by
+$\alpha\Delta(p_1+p_3)^2/(s+t_1+2d)$. This proves $C_2$.
+
+Let $F_{\rm tail}$ be the unpaired mass and take $0<\eta<1$.
+Define
+\begin{align*}
+ A&=2-3(E_h+E_s)-3F_{\rm tail}-P_0,\\
+ B_\eta&=Z_0-Y_0/(1-\eta)-o_0,\qquad
+ \tau=\eta-D_0^2/(C_1 B_\eta).
+\end{align*}
+The sufficient test for the block calculation is
+\begin{equation}\label{eq:projection}
+        A>0,\quad B_\eta>0,\quad \tau>0,\qquad
+                         o^2<4A C_2\tau .
+\end{equation}
+To verify it, the loss from projection is at least
+$\eta s_0^2\|E\|^2-\eta c_0^2Y_0/(1-\eta)$ by completing a square.
+Split $o|\gamma_2|$ between the coefficients $s_0^2,c_0^2$,
+charging $c_0^2 o_0$ for the latter. The excess over $P_0$ is
+therefore at most
+\[
+ s_0^2(o|\gamma_2|-\eta\|E\|^2)
+      -c_0^2 B_\eta+2|s_0c_0|D_0|\gamma_1|.
+\]
+Maximize first in $|c_0|$ with $s_0$ held fixed and use $C_1$.
+The result is at most
+$s_0^2(o|\gamma_2|-\tau C_2|\gamma_2|^2)\le o^2/(4\tau C_2)$.
+This leaves the required interpolation margin after charging the
+tail. No assumption on Bob's dimension entered the estimate.
+
+\subsection{Rational certificate for the middle range}\label{app:w-rational}
+Here are the details needed to replay the computer-assisted part of
+the proof. The file \texttt{threshold.py} uses integer arithmetic
+and rational endpoints. It bisects rectangles along one coordinate,
+retaining both children, until the four corners pass with the
+interpolation margins of Appendix~\ref{app:w-cells}.
+For $h\le21/4$ use the scalar test, extending it to $h\le6$
+when $q\ge3/2$. For the rest use the matrix test
+\eqref{eq:projection}. Every rectangle uses a single test and
+a single resolution for all its corners. Use $u=.148$ on
+\[
+ \mathcal R=[37/4,21/2]\times[1,17/16]
+\]
+in $(h,q)$ and $u=U$ outside it.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$n$ &64&96&128&160&192&320&512&768&1536\\
+\midrule
+Rectangles &86&99&469&104&91&101&101&55&94\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent This gives $1200$ rectangles and $4800$ corner checks counting
+repetitions. Of these rectangles, $281$ cover $\mathcal R$ and
+$919$ cover its exterior.
+
+\paragraph{Choice of weights.}
+The routine \texttt{build} starts at weights proportional to
+$aF_j+bF_{j-n}$. Given unnormalized weights $t_j$, split
+$F_j$ in proportion to $t_j,t_{j+n}$, calling the first part
+$\mu_j$. Use the rounded update
+\[
+ t_j\ \leftarrow\
+ \sqrt{z_j^2+4ab V^2\{\mu_j^2+(F_{j-n}-\mu_{j-n})^2\}} .
+\]
+The implementation floors the components and keeps each weight
+at least one in integer units. After six steps it
+normalizes the positive integers exactly. This is a choice of
+test weights. No convergence or optimality of the iteration enters
+the proof. The final scalar check uses the boosted $r^2$ and upper bounds
+for $Z_0,W$.
+
+For the matrix test \texttt{triples} uses $c$ close to
+$|z|(1+R_b\min(x,y)/(2\max(x,y)))$. Choose $d$ by rounding down
+the minimum of $(t_1+c)x/y$, $(s+c)y/x$ and
+$\zeta\sqrt{st_1}$, with $\zeta=.8,.95$ or $.9998$ depending on
+the interval. Choose $\alpha$ near
+$\max(1,\sqrt{(T_z+R_b U_b)/T})$. These choices favor a small
+$P_0$. Only positivity and the final inequalities matter. The
+calculation rounds $P_0,Y_0,D_0,o_0$ up and $Z_0,C_1,C_2$ down.
+It tries $\eta=k/20$ for integers $1\le k\le19$. One successful
+choice suffices.
+
+\paragraph{Elementary functions.}
+One unit is $1/Q_0$ with $Q_0=10^{24}$. Integer square roots give
+adjacent endpoints. Machin's formula uses $24$ terms of each
+alternating arctangent series and the first omitted term. For
+$e^{-x}$ reduce $x$ by repeated halving to $[0,1/2]$, enclose by
+Taylor degrees $23$ and $22$, then square outwards. In
+\eqref{eq:spline} the Gaussian samples start at $e^{-h/(4n^2)}$
+with successive ratios $e^{-2h(j+1)/n^2}$ for $j\ge0$. Both
+samples and ratios are propagated with outward rounding. The
+program checks the total coefficient error and nonnegativity.
+
+\paragraph{All frequencies.}
+For each trigonometric sequence round each coefficient down in
+units $1/Q_0$ and charge one unit per term. On the rounded sequence
+extend by zero and take forward differences $\Delta$. Summation by
+parts and the fourth power of the sine factor imply
+\[
+ L_A(\nu)\le\min\{\|A\|_1,\ n\|\Delta A\|_1/\nu,\
+                              n^2\|\Delta^2 A\|_1/\nu^2\}.
+\]
+Indeed each difference supplies a factor $2|\sin(\nu/(2n))|$.
+The bound holds at the zeros by continuity. This decreasing
+majorant checks a whole half-line in one step.
+
+On finite intervals of width $\delta$ one may instead drop the
+sine factor, center the indices at an integer $j_0$ by removing
+a unit phase and interpolate the complex polynomial. Its modulus
+is at most the larger endpoint modulus plus
+$\delta^2\sum_j|A_j|(j-j_0)^2/(8n^2)$. At endpoints with
+$0\le \nu/n\le2$, evaluate $e^{i\nu/n}$ by cosine and sine
+through degrees $38,39$. The coordinate remainders are at most
+$2^{40}/40!$ each. Including floors the complex error is below
+$4/Q_0$. Horner evaluation in reverse frequency order preserves
+the modulus for real coefficients. Each rounded step contributes
+at most $(2+4\|A\|_1)/Q_0$, amplified by at most
+$(1+4/Q_0)^{16384}<2$ in subsequent steps. The endpoint bound
+adds these errors and rounds the modulus up.
+
+Starting at $\omega_0=2h_0$, \texttt{fourier} and
+\texttt{block\_vertex} cover successive closed intervals for the
+scalar and matrix tests respectively, using the doubled interval
+for $o$. They accept only after certifying the remaining half-line. The code checks the full
+ranges for both $h$ and $q$ by the interpolation argument, and
+\eqref{eq:det} and the extension cover their complement. This
+proves the uniform assertion in Theorem~\ref{th:exclusion}.
+
+\input{fast-proof}
+
+\subsection{Why optimizing only the split and weight leaves a gap}
+Consider the continuous two-axis test before projection, with
+$a=b=1/2$, $\gamma_1=\gamma_2=0$, $h=8$, $u=.14937$.
+These two moments vanish, for instance, for the uniform fifth
+roots. Write $f=f_h$, $z(t)=(f(t)-f(t-1))/2$ and split each
+edge as $\mu(t)+\nu(t)=f(t)$. For any positive weight of integral
+one, Cauchy--Schwarz bounds the sum of the squared representing
+lengths for $Z,X$ \emph{from below} by
+\[
+ \left(\int_{-\infty}^{\infty}
+  \sqrt{z(t)^2+V^2[\mu(t)^2+\nu(t-1)^2]}\,dt\right)^2 .
+\]
+This follows by integrating the squared expression divided by the
+weight, since the two transverse neighbors are orthogonal. For
+any real functions $p,l$ with $p(t)^2+l(t)^2+l(t-1)^2\le1$,
+the unsquared integral is at least
+\begin{equation}\label{eq:obstruction}
+               \int_{-\infty}^{\infty}[p(t)z(t)+V l(t)f(t)]\,dt .
+\end{equation}
+Take the inner product with $(p(t),l(t),l(t-1))$ before integrating.
+A change of variable eliminates the split.
+
+The routine \texttt{obstruction} in \texttt{grid\_limit.py} constructs
+piecewise constant $l$ on the four unit intervals of $[-2,2)$,
+with $512$ bins in each. It takes $l=0$ outside and chooses the
+sign of $p$ from the approximate bin mean of $z$ on $[-2,3)$,
+zero elsewhere. Integer square roots and a common downward
+rescaling enforce the pointwise constraint exactly. The bin
+calculation \eqref{eq:bin-rule} bounds \eqref{eq:obstruction}
+below by $1+3\times10^{-6}$, charging twice the integrated
+density error including both Gaussian tails. Thus no such scalar
+weight and split can pass this unprojected test at that point.
+It is an obstruction to the estimate alone. It supplies no
+violating observables.

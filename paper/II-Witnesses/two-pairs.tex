@@ -1,0 +1,153 @@
+\subsection{Two driven pairs and a joint success flag}\label{sec:w-two}
+
+One controlled pair obeys CHSH even after filtering
+(Theorem~\ref{th:active}). Corollary~\ref{cor:w-share} extends this
+bound to collective measurements on independently prepared pairs
+without conditioning on joint success.
+Here both laboratories retain two qubits and compare flags before
+the settings. We first give a short preparation with fixed rates
+strictly inside the overlap limit.
+
+\paragraph{Constant drives at $k=.999$.}
+For each of two independent pairs, in dimensionless units use
+\begin{align*}
+ H&=-Z_AZ_B/2+(X_A+X_B)/4+(Z_A+Z_B)/2,\\
+ \dot\rho&=-i[H,\rho]-\tfrac14[Z_A+Z_B,[Z_A+Z_B,\rho]]
+       -\tfrac14(k^{-1}-1)\sum_{j=A,B}[Z_j,[Z_j,\rho]] .
+\end{align*}
+Thus $g_A=g_B=2/k$, $g_{AB}=-4\omega=2$, consistent with the
+DP rates at this overlap. Prepare each qubit in
+$(10,3-3i)^T/\sqrt{118}$ and evolve for $8/5$. At each site
+on each pair apply the filter
+\[
+ F=\tfrac1{13}\begin{pmatrix}7&-i\\1&-12-4i\end{pmatrix}.
+\]
+It is a contraction since $169(I-F^\dagger F)$ has diagonal
+$(119,8)$ and determinant $687$. Write $t$ for the trace
+of the unnormalized filtered pair and $U,w$ for its unnormalized
+populations on $\Psi^\pm=(|01\rangle\pm|10\rangle)/\sqrt2$,
+respectively.
+
+Bob flips $X$ on his half of each pair. The parties apply the same
+random Pauli at both sites, independently for each pair, to remove
+coherences between Bell vectors. In the labeling
+$\beta_{ab}=(I\otimes X^aZ^b)(|00\rangle+|11\rangle)/\sqrt2$,
+the $00,01$ populations are now $U,w$.
+Use the bilateral controlled-NOT purification step \cite{Bilateral}.
+Each laboratory uses pair one as control and pair two as target,
+then measures the target in $Z$. Accept when all filters succeed
+and the two target outcomes agree. The gates change the target
+bit to $a_1\oplus a_2$ and the control phase to $b_1\oplus b_2$.
+Hence acceptance requires $a_1=a_2$. The unnormalized retained
+weights at $00,01$ are $U^2+w^2,2Uw$.
+
+After comparison Alice measures $X,Y$ and Bob measures
+$(X-Y)/\sqrt2,(X+Y)/\sqrt2$. Their CHSH operator
+$\sqrt2(XX-YY)$ has eigenvalues $2\sqrt2,-2\sqrt2,0,0$ in
+the order $00,01,10,11$. The pass probability per two attempted
+pairs and the conditional score therefore obey
+\begin{equation}\label{eq:w-two}
+ P=(U+w)^2+(t-U-w)^2>.0204533673,\qquad
+ S=2\sqrt2\,(U-w)^2/P>2.0043590685 .
+\end{equation}
+If both parties return $+1$ for either setting on an agreed
+failure, all attempts together give $2+P(S-2)>2.0000891576$.
+This uses a shared decision before fresh independent settings.
+
+\paragraph{Certificate.}
+In matrix-unit coordinates the generator multiplied by $8/5$ has
+absolute row sum at most $12$. With $n=999$ and denominator $5n$,
+each row has four off-diagonal entries of magnitude $2n$ in the
+numerator. Its diagonal numerator for the coherence between
+basis labels $a,b$ is
+\[
+ -2\{n(x+y)^2+(1000-n)(x^2+y^2)\}-8in(h_a-h_b),
+\]
+where $x,y$ are the differences of the two $Z$ eigenvalues and
+$h=(0,0,0,-2)$ is the diagonal of $H$ up to a scalar.
+The degree-100 exponential series has entrywise error at most
+$e=12^{101}(102/90)/101!<1.2\times10^{-51}$ on this input.
+The error in trace norm is at most twice the Frobenius error,
+hence at most $8e$. Contraction by the filter preserves that
+bound. Each of $U+w,t-U-w,U-w$ is an expectation of an operator
+of norm one. The script \texttt{heralded.py} uses Gaussian-integer
+Horner steps and propagates this error in rational intervals.
+It gives $t\simeq.1974016655844$, $U\simeq.1205558425058$ and
+$w\simeq.0001638297077$ and verifies \eqref{eq:w-two}.
+
+\paragraph{A fixed-time protocol that retains failed preparations.}
+One can raise the acceptance probability without waiting for
+arbitrarily many attempts. Use the same dephasing at overlap $k$,
+now with $H=-Z_A Z_B/2+2(X_A+X_B)/9$. Start each independent pair
+in $|++\rangle$. Repeat the following step eight times. Evolve for
+$1/4$, apply the local filter $(10I+X)/11$ at each site and
+compare the two flags. On either failure, reset both qubits of
+that pair to $|++\rangle$. Finish with an uninterrupted evolution
+of length $5/4$. Thus each pair receives $13/4$ units of exposure,
+even on a failed history. Only the final bilateral parity test
+selects attempts. A second version keeps a pair only if all eight
+rounds succeed. In that case the parties can defer every flag
+comparison to the end of preparation.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Preparation & $k$ & $P$ & $S$ on success & $2+P(S-2)$\\
+\midrule
+Reset on failure & .999 & .525711 & 2.011182 & 2.005878\\
+Keep all-success histories & .999 & .051948 & 2.053538 & 2.002781\\
+Keep all-success histories & .996 & .051616 & 2.007044 & 2.000363\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each of the last three entries in every row is a strict lower
+bound within $10^{-6}$ of the value. The denominator for $P$ includes
+both preparations. Resetting improves the score per attempt here, even
+though the retained pairs give a smaller conditional violation.
+These comparisons assume instantaneous local operations and flag
+exchange in the ideal control model.
+
+\paragraph{Six real coordinates suffice to check the table.}
+In the ordered basis $(\Phi^+,\Psi^+,\Phi^-,\Psi^-)$ write
+$p,q,r,w$ for the populations and $x+iy$ for the first off-diagonal
+entry, with all other upper off-diagonals zero. Initially
+$p=q=x=1/2$. Set $b=4/9$, $h=k^{-1}+1$ and $e=k^{-1}-1$.
+The evolution preserves this form and gives
+\[
+ \begin{aligned}
+ \dot p&=h(r-p)-2by,& \dot q&=e(w-q)+2by,\\
+ \dot r&=h(p-r),&\dot w&=e(q-w),\\
+ \dot x&=-y-x/k,&\dot y&=x+b(p-q)-y/k .
+ \end{aligned}
+\]
+The product filter is $[(101I+20X)\oplus99I]/121$.
+On a reset add the lost trace times the initial state.
+For \eqref{eq:w-two} take $U=q$ and $t=p+q+r+w$ at the end.
+
+The generator times $1/4$ has absolute row sums below $5/4$.
+An error of $\epsilon$ per coordinate costs at most
+$2\sqrt8\,\epsilon$ in trace norm. With degree $40$ Taylor
+steps, set $R=(5/4)^{41}/[41!(1-5/168)]$. Starting at $E_0=0$,
+a trace-norm error bound updates as
+$E_{j+1}=E_j+6R(1+E_j)$ since the exact evolution and the
+filter maps contract Hermitian trace norm. Thus $E_{13}<3\times
+10^{-44}$. The integer computation in \texttt{heralded.py}
+encloses all three observables $U+w,t-U-w,U-w$ before computing
+the scores. A separate density-matrix calculation implements the
+gates and measurements on all four qubits.
+
+\paragraph{A larger violation with unrestricted preparation time.}
+The first stage of Appendix~\ref{sec:w-match} prepares an
+unconditional triplet mixture with $U\to p=(1+s_3)/2$,
+$w=0$ and $t=1$. With two such independent outputs, omit the
+initial filters and apply the same flip and purification circuit.
+Equation~\eqref{eq:w-two} now gives the limits
+\[
+ P\to p^2+(1-p)^2=.54456552\ldots,\qquad
+ S\to\frac{2\sqrt2\,p^2}{p^2+(1-p)^2}=2.18953068\ldots .
+\]
+The all-attempt value tends to $2.10321187\ldots$. The probabilities
+here are per two prepared outputs. Preparing each may itself take
+many failed attempts. Two independent outputs are minimal for
+this violation under the control assumptions. Whether two copies
+of the specific passive state below suffice is a separate question.

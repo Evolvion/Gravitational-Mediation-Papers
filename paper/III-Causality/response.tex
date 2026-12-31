@@ -1,0 +1,313 @@
+\section{How far can a retarded scalar response reach?}
+\label{sec:response}
+
+When the two laboratories are in causal contact, a
+response can accumulate a phase during the experiment. Two
+separate calculations show why this phase leaves the accompanying
+noise undetermined. Neither calculation enters the spacelike
+detector theorems.
+
+\paragraph{Propagation.}
+This appendix assumes a retarded massless scalar kernel.
+A six-shell construction crosses the common-kernel entanglement
+threshold at a gap of $4.54\%$ of one radius, where all static
+fixed-mass profiles fall short. This is an achieved gap in the
+scalar model. It gives no critical distance for a conserved spin-two
+source.
+
+\paragraph{Measurement.}
+Appendix~\ref{sec:records} fixes a local Gaussian measurement
+and reciprocal feedback. A prescribed record resolution can
+carry a positive noise cost even if the net phase vanishes.
+Recombining interchangeable records can change that bound
+without changing the physical instrument.
+
+\paragraph{Retarded kernel.}
+Retarded phases occur in linearized
+quantum gravity \cite{Christodoulou}. Local monitoring models
+constrain the accompanying fluctuations \cite{KTM,TD,TDleast,Miki}.
+A phase calculation alone specifies neither the noise kernel nor
+a quantum instrument. To isolate propagation we first analyze a
+massless \emph{scalar} response. In this section $R$ denotes a
+ball radius, $D$ a center separation and $\tau=cT$ a length. We
+work in units $\hbar=1$ and write $\GM$ for Newton's constant.
+
+Take a flat-background scalar Green function proportional to
+$\delta(t-t'-r/c)/r$ in three space dimensions, with no incoming
+branch-dependent field. Apply a constant source and integrate the
+response over the same time interval $[0,T]$. Writing $\tau=cT$,
+the response per unit hold time is
+\begin{equation}
+ K_\tau(r)=\frac{1}{Tr}\int_0^T\!\int_0^T
+   \delta(t-t'-r/c)\,\dd t'\,\dd t
+       =\left(\frac1r-\frac1\tau\right)_+ .
+ \label{eq:response}
+\end{equation}
+The value at a single endpoint has no effect on the time integral.
+This is a scalar benchmark for the retardation argument. Switching a
+mass density on and off in this way would require a specification of
+the rest of a conserved stress tensor for a gravitational calculation.
+No tensor, gauge, constraint or radiation terms are inferred from
+\eqref{eq:response}.
+
+Let $E(f,h)$ be the real Coulomb form with kernel $1/r$,
+$\|f\|_E^2=E(f,f)$, and $E_\tau(f,h)$ its replacement by $K_\tau$.
+We use nonzero, finite-energy signed sources supported in disjoint
+closed balls of radius $R$ with centers a distance $D>2R$ apart.
+Each has integral zero, as for the difference between two equal-mass
+branches. Define
+\begin{equation}
+ W^\tau_{ij}=\GM E_\tau(\rho_i,\rho_j),\qquad
+ \kappa_\tau=\frac{|W^\tau_{AB}|}{\sqrt{W^\tau_{AA} W^\tau_{BB}}},
+ \qquad s=D/R.
+ \label{eq:kappa}
+\end{equation}
+We also use the energy completion of smooth neutral profiles. Dilation
+toward the center followed by mollification gives smooth interior
+approximations, since both operations converge strongly in the
+Coulomb norm, equivalently a constant multiple of $\dot H^{-1}$.
+Smooth signed neutral profiles can be realized as differences of
+nonnegative equal-mass densities by taking a sufficiently large
+common background. An overall scale cancels from $\kappa_\tau$.
+A restriction to rigid displacements would change this class.
+
+Denote spherical averaging over translations of length $u$ by $S_u$.
+Newton's shell formula gives
+\begin{equation}
+ E_\tau(f,h)=E(f,h)-E(f,S_\tau h),\qquad
+ \widehat K_\tau(k)=\frac{4\pi}{|k|^2}\,[1-\sinc(|k|\tau)] ,
+ \qquad \sinc x=\frac{\sin x}{x}.
+ \label{eq:sphere}
+\end{equation}
+We use $\widehat f(k)=\int\ee^{-\ii k\cdot x} f(x)\dd^3x$.
+This proves positivity and continuity on the energy completion.
+If $\tau\le D-2R$ the cross term vanishes. At $\tau\ge2R$ the
+self terms equal their Newtonian values. At $\tau\ge D+2R$ the
+entire matrix equals the static matrix $W_{ij}=\GM E(\rho_i,\rho_j)$
+because the constant term integrates to zero.
+Thus the transient is confined to a wavefront of width $4R$ in
+light-travel distance.
+
+\subsection{A benchmark for the overlap}
+
+During a hold of duration $T$ let $z=(z_A,z_B)^t$, $z_j=\pm1$,
+label two commuting branches at each site. A reciprocal channel
+of interest acts as
+\begin{equation}
+ \rho_{zz'}\longmapsto
+ \exp\left[-\frac18(z-z')^t G(z-z')
+      -\ii\Theta(z_Az_B-z'_Az'_B)\right]\rho_{zz'} .
+ \label{eq:channel}
+\end{equation}
+Here $G$ is dimensionless integrated dephasing, distinct from Newton's
+constant $\GM$. For constant rates $G=T\Gamma$ and $\Theta=T\omega$.
+For branch density differences $\rho_A,\rho_B$, the static Newtonian
+convention is $4\omega=-W_{AB}$, where $W$ is their positive Coulomb
+Gram matrix times $\GM$. We use $\rho$ also for a density operator when
+the meaning is fixed by its subscripts.
+
+For comparison with the two-branch channel criterion of Paper~I
+and \cite{LP}, interpolate the parameters by $(uG,u\Theta)$,
+$u\ge0$. Every interpolated channel has a product Kraus decomposition
+exactly when $\det G\ge16\Theta^2$. Indeed, conjugating the generator
+by partial transposition at B gives a Kossakowski matrix in the two
+$Z$ operators with diagonal $G_{jj}/4$ and off-diagonal
+$-G_{AB}/4-\ii\Theta$ and its conjugate. Positivity gives a completely
+positive conjugated semigroup. The original diagonal channel has
+a Choi state equal, up to local isometries, to its output on
+$|++\rangle$. PPT on that two-qubit support implies separability
+\cite{HHH}, hence a product Kraus decomposition. Conversely the
+initial derivative of the transposed output on $|++\rangle$,
+compressed to $|-+\rangle,|+-\rangle$, equals that matrix.
+A negative direction gives entanglement for sufficiently small
+positive $u$.
+
+For the scalar phase set $4\Theta=-T W^\tau_{AB}$. Imposing
+$G=T W^\tau$ in addition gives the common-kernel condition
+$\kappa_\tau\le1/\sqrt2$ \cite{Sperzel}. The matrix is positive
+by \eqref{eq:sphere}. The interpolation can be implemented
+mathematically by scaling both profiles by $\sqrt u$ at fixed hold.
+A failed inequality alone gives no entanglement verdict at a
+prescribed finite strength. The scalar propagation law implies
+neither this choice of $G$ nor its local implementation.
+
+\subsection{A finite-delay crossing}\label{sec:finitescalar}
+
+\begin{proposition}[A gap of $4.54\%$ in the scalar model]
+\label{prop:delay}
+At $s=2.0454$, every neutral static overlap is less than $.699$.
+At the same separation with $\tau/R=1.02$, six nested shells per
+laboratory give
+\begin{equation}
+ .707190808768<\kappa_\tau<.707190808769 .
+ \label{eq:six}
+\end{equation}
+In particular the common-kernel threshold $1/\sqrt2$ can be
+exceeded by smooth neutral profiles with these supports.
+\end{proposition}
+Appendix~\ref{app:shells} gives the integer coefficients and
+rational integrals. A weighted row bound there proves the static
+comparison directly. For context the optimized static crossing
+at equal radii and fixed mass from Paper~I corresponds to a gap of
+about $3.5824\%$ of one radius. The delayed value $4.54\%$ is an
+achieved gap. An upper bound matching the delayed construction
+over all holds and all source shapes remains open.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Restricted numerical estimates for the retarded scalar
+ kernel. The second column uses a single shell at long hold, the
+ last uses eight shells at the trial hold shown. These values
+ estimate attainable overlaps within finite spaces. Only
+ \eqref{eq:six}, at a different hold, uses the rational certificate.}
+ \label{tab:delays}
+ \small
+ \begin{tabular}{@{}rrrr@{}}
+ \toprule
+ $s=D/R$ & Static estimate & Trial $\tau/R$ & Delayed estimate\\
+ \midrule
+ $2.0454$ & $.67266$ & $1.02692$ & $.70731$\\
+ $2.05$   & $.65776$ & $1.05362$ & $.69312$\\
+ $2.10$   & $.53637$ & $1.28275$ & $.57607$\\
+ $2.20$   & $.39542$ & $1.61247$ & $.43815$\\
+ $2.50$   & $.20888$ & $2.15573$ & $.25344$\\
+ $3.00$   & $.10019$ & $2.73678$ & $.13856$\\
+ $3.50$   & $.05751$ & $3.28157$ & $.08899$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The finite-dimensional search in \texttt{retarded.py} gives the
+trend in Table~\ref{tab:delays}. It uses equally spaced radii from $1$ to $.2$ in units
+of $R$ and axial harmonics through degree $31$ for $s<2.1$ or
+$18$ otherwise. Eliminate one monopole coefficient to impose
+neutrality and take the largest absolute generalized eigenvalue of
+the cross matrix against the self matrix. Refining the outer Gaussian
+quadrature from $66$ to $105$ points changed the delayed estimates
+by less than $2\times10^{-8}$. This checks numerical stability in
+the trial space.
+
+\subsection{Radial profiles and rigid displacements}
+
+\begin{proposition}[Radial reversal]\label{prop:radial}
+For radial neutral sources about their own centers the static cross
+term is zero. At $\tau=D$ their maximum normalized response is
+\begin{equation}
+ \sup_{\mathrm{radial}}\kappa_D=\frac{R^2}{2\pi^2D^2}.
+ \label{eq:radial}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Place each profile at the origin and write $U_j=(1/r)*\rho_j$.
+The potentials vanish outside the radius-$R$ ball by neutrality and
+spherical symmetry. With $F(r)$ the static cross energy at center
+distance $r$, put $H(r)=\int U_A(x)U_B(x-r e_3)\dd^3x$. Then
+$F=-\Delta H/(4\pi)$ in the separation coordinate and both vanish
+for $r>2R$. Rotational averaging in \eqref{eq:sphere} gives
+\[
+  E_D(\rho_A,\rho_B)
+  =-\frac{1}{2D^2}\int_0^{2R} r F(r)\dd r
+  =-\frac{H(0)}{8\pi D^2}.
+\]
+The last step integrates the radial Laplacian. The self energies
+are $\|\nabla U_j\|_2^2/(4\pi)$. Cauchy--Schwarz and the Dirichlet
+ground eigenvalue $\pi^2/R^2$ of the ball give \eqref{eq:radial}.
+Equality holds in the energy completion for potentials proportional
+to $\sin(\pi r/R)/r$ in the ball, extended by zero. Their distributional
+Laplacians include a surface term. Smooth compact potential
+approximations have neutral Laplacians and approach the same value.
+\end{proof}
+
+A convenient static trace bound from Paper~I is
+\begin{equation}
+ h(s)=\frac{1}{\sqrt{s^2-4}}-\frac1s,\qquad s>2.
+ \label{eq:static}
+\end{equation}
+Indeed after removing column signs the axial matrix has entries
+$\binom{i+j}{i}s^{-i-j-1}$, $i,j\ge1$. It is a Gram matrix of
+$x^i/i!$ in $\ee^{-sx}\dd x$ on the positive half-line. Its trace
+is $h(s)$, and the other angular blocks are bounded by the axial
+block (Appendix~\ref{app:shells}). The first entry $2/s^3$ and the trace
+sandwich the static supremum to leading order. At $s=40$ even the
+radial response \eqref{eq:radial} exceeds $h(s)$. Causality alone
+therefore supplies no monotone tightening of that static overlap bound.
+
+If the center of mass is fixed across branches, the static matrix
+in Paper~I starts at degree two and its trace falls to $h(s)-2/s^3$.
+A radial neutral profile already annihilates every harmonic
+polynomial by the mean-value property. It obeys this stronger
+constraint, and its maximum in \eqref{eq:radial} exceeds the
+corresponding static upper bound at $s=6$.
+
+\paragraph{An example from rigid motion.}
+A larger effect occurs already at $s=7/2$. Work at $R=1$.
+Let $v=3\mathbf1_B/(4\pi)$ be uniform probability in the unit ball
+and take $f=-\partial_z v$ at each site along the line of centers.
+This is the derivative of a translation of the ball. It has
+$\|f\|_E^2=1$ since the interior potential of $v$ is
+$(3-|x|^2)/2$. Its exact wavefront overlap is
+\begin{equation}
+ \kappa_D(f,f)=\frac{3}{5s^2}+\frac1{s^3}+\frac{18}{35s^4}.
+ \label{eq:dipole}
+\end{equation}
+To verify the formula, let $r$ be the distance between two independent
+points in a unit ball centered at zero. The overlap volume of two
+balls at separation $r$ is twice the volume of a spherical cap of
+height $1-r/2$, so the density of $r$ is
+$3r^2(1-3r/4+r^3/16)$ on $[0,2]$. At fixed $\tau$ and separation
+$x>2$ the angular mean of $K_\tau$ equals
+\[
+  \frac{1}{2xr}\int_{x-r}^{x+r}(1-t/\tau)_+\dd t
+    =\frac{(\tau-x+r)^2}{4\tau x r}\quad\text{if }|x-\tau|<r .
+\]
+The cross form for the two derivatives is minus the second derivative
+in $x$, evaluated at $x=\tau=D$. The angular mean has locally
+Lipschitz first derivative with Lipschitz bound $O(1/r)$, integrable
+against the distance density. Averaging $(D+r)^2/(2D^4 r)$ gives
+\eqref{eq:dipole}. At $s=7/2$ this is $6364/84035>0.0757$, while
+$h(7/2)<0.0625$. This example allows a change of first moment. The strict gap survives sufficiently small finite
+translations of slightly smaller balls, since their normalized
+differences converge in the energy norm. For example, the Fourier
+difference quotient is dominated by $|k_z\widehat v(k)|$ in that norm.
+
+\subsection{Sharp wavefront asymptotics}
+
+\begin{theorem}[Uniform peak over profiles and hold duration]
+\label{th:front}
+With the two balls and neutral profiles above,
+\begin{equation}
+ \begin{gathered}\lim_{s\to\infty}s^2\sup_{\rho_A,\rho_B}\kappa_D
+ =\lim_{s\to\infty}s^2\sup_{\tau>0,\,\rho_A,\rho_B}\kappa_\tau
+ =\Cstar,\\
+ 0.63617486527514<\Cstar<0.63617486527515 .\end{gathered}
+ \label{eq:front}
+\end{equation}
+At every $s\ge3$ one has $\kappa_\tau<0.60$ for every $\tau>0$.
+This sufficient finite-distance bound is conservative.
+\end{theorem}
+The proof in Appendix~\ref{app:front} handles profiles that vary
+with separation. The leading term comes from the jump in the
+radial derivative at the advancing front. The regular Hessian
+contributes only $O(s^{-3})$. In particular the large-distance
+enhancement for a rectangular hold changes the leading power from
+cubic to quadratic. The uniform $.60$ bound excludes a crossing
+of $1/\sqrt2$ at $s\ge3$ for all hold durations.
+
+The endpoint hypothesis matters. With identical drive and sampling
+shapes $h(t/T)$, nonincreasing autocorrelation and the regularity
+of Appendix~\ref{sec:taper}, the quadratic coefficient is multiplied
+by $h(0)h(1)/\int_0^1 h^2$. A zero endpoint restores at least
+cubic decay. When both endpoints vanish, \eqref{eq:taper} gives
+the leading coefficient, which still exceeds two for a sine taper.
+
+\paragraph{Why a conserved source changes the question.}
+For a compact isolated stress tensor,
+$\partial_t^2\int x_iT^{00}\dd^3x=0$ by local conservation and
+constant total momentum. A difference with common past and future
+cannot switch the energy dipole on and off as in the rigid
+translation example without a compensating source. Spherical
+perturbations of fixed mass have no radiative transverse traceless
+component, consistent with the separate isolated-source statement
+of Birkhoff's theorem \cite{Birkhoff}. The radial scalar reversal
+therefore supplies no gravitational radiation pulse. The conserved
+quadrupole in Section~\ref{sec:pulse} addresses a different problem.

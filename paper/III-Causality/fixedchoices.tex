@@ -1,0 +1,159 @@
+\subsection{Optimality over all fixed sets of displacements}
+\label{sec:finitechoices}
+
+The loss in \eqref{eq:Nlaw} is intrinsic to a finite number of choices.
+It persists when the locations, probabilities and decoder all vary
+with separation. We prove this using the probability that a local
+detector fires on vacuum.
+
+\begin{theorem}[Fixed number of coherent choices]\label{th:fixedchoices}
+Use a matched Gaussian pair of \eqref{eq:moments}.
+Fix $N\ge3$ and suppose $m=o(d^{(N-3)/(N-2)})$.
+The ideal pair with $d=\Dstar$ is one example by \eqref{eq:slope}.
+At each site allow one controlled displacement on that mode with at
+most $N$ branches, an independent local probe with ancillas, and any
+trace-preserving local decoding to a qubit. The modes are discarded
+and the parties do not communicate. The supremum of the Bell fidelity excess in this class is
+\[
+ \frac{N-2}{N-1}\big((N-2)!\big)^{1/(N-2)}
+ d^{(N-1)/(N-2)}(1+o(1))\qquad(d\downarrow0).
+\]
+For three choices it suffices that $m\to0$, and the optimum is
+$d^2/2$ to leading order. The upper bound applies to all mixtures
+in Lemma~\ref{lem:near} without an assumption on $m$.
+\end{theorem}
+
+\begin{lemma}[Vacuum and one-photon response]\label{lem:localchoices}
+For one such detector choose a qubit basis and let $t_k$ be the
+probability of output one on input number state $|k\rangle$.
+Write $e=t_0$, $\gamma=1/(N-1)$. As $e\to0$,
+\[
+ t_1\le ((N-1)!\,e)^\gamma(1+o(1)),\qquad
+ t_k=O_{k,N}(e^\gamma)\quad\text{for each fixed }k .
+\]
+No bound on the displacement amplitudes is imposed.
+\end{lemma}
+
+\begin{proof}
+Purifying the preparation and retaining local ancillas gives an
+isometry $J|k\rangle=\sum_i\sqrt{p_i}|i\rangle D(\alpha_i)|k\rangle$,
+where $D(\alpha)=\exp(\alpha a^\dagger-\bar\alpha a)$. The labels
+are orthogonal even with ancillas. Merge equal amplitudes and omit
+zero weights. If $L$ is the output-one block of a decoder isometry,
+then $\|L\|\le1$ and $t_k=\|(L\otimes I)J|k\rangle\|^2$.
+For $e=0$, linear independence of finitely many distinct coherent
+states forces $L|i\rangle=0$ on this support, so all $t_k$ vanish.
+
+\emph{Coalescing amplitudes.}
+First consider $r\le N$ points whose diameter tends to zero.
+Translation by a common amplitude changes only a discarded field
+unitary and local label phases. Set $\delta=\max_i|\alpha_i|\to0$,
+$T=\diag(\alpha_i)$ and $v_i=\sqrt{p_i}\ee^{-|\alpha_i|^2/2}$.
+For later use the weights may sum to less than one. Projecting
+the displaced vacuum onto number $j$ gives
+\begin{equation}
+ \|LT^jv\|\le\sqrt{j!\,e} .
+ \label{eq:vacmom}
+\end{equation}
+The case $r=1$ gives $t_k=e$. Otherwise orthonormalize
+$v,Tv,\ldots,T^{r-1}v$ in this order to obtain $V_0,\ldots,V_{r-1}$.
+These vectors span by the Vandermonde determinant. In this basis
+$T$ is upper Hessenberg with positive subdiagonals $\beta_i$ at
+$(i,i-1)$. For the cut before $i$, normality gives
+\[
+ \sum_{a<i,\ b\ge i}|T_{ab}|^2
+ =\sum_{a\ge i,\ b<i}|T_{ab}|^2=\beta_i^2 ,
+\]
+by tracing $TT^\dagger=T^\dagger T$ over the first $i$ indices.
+
+Let $\pi_i$ be the monic characteristic polynomial of the first
+$i$ rows and columns. Its other coefficients are $O_N(\delta)$.
+Cayley--Hamilton on the compression and the single subdiagonal give
+$\pi_i(T)v=\|v\|\beta_1\cdots\beta_i V_i$.
+Set $a_i=\|v\|\|LV_i\|\le1$ and
+$b_i=\min_{1\le j\le i}\beta_j$. From \eqref{eq:vacmom},
+\[
+ a_i b_i^i\le (\sqrt{i!}+O_N(\delta))\sqrt e,\qquad
+ a_i b_i\le (i!\,e)^{1/(2i)}(1+O_N(\delta)).
+\]
+The term $a_0$ is at most $\sqrt e$. In $LT^\dagger v$ each
+coefficient $|T_{0i}|$ for $i>0$ is at most $b_i$ by the cut formula.
+Thus only $i=N-1$, if present, can contribute to the leading
+$e^{\gamma/2}$ term, with coefficient at most
+$((N-1)!)^{\gamma/2}$.
+
+To control the remaining number components, a word of length $j\ge1$
+in $T,T^\dagger$ has entry from $0$ to $i>0$ bounded by
+$r^{j-1}\delta^{j-1} b_i$. Each path crosses the cut attaining
+$b_i$, and all other entries are at most $\delta$.
+For final number $h$ the one-photon amplitude before $L$ is
+$(hT^{h-1}-T^\dagger T^h)v/\sqrt{h!}$, with the first term absent
+at zero. For $h\ge1$ the first terms at $h=1,2$ cost $O(\sqrt e)$
+by \eqref{eq:vacmom}. All words of length at least two together
+cost $O_N(\delta e^{1/[2(r-1)]})$ in norm by the factorial denominator.
+For general fixed $k$ use
+$D(\alpha)|k\rangle=(a^\dagger-\bar\alpha)^k|\alpha\rangle/\sqrt{k!}$.
+At $h$ the terms indexed by $0\le j\le\min(k,h)$ are
+\[
+ \binom{k}{j}\frac{\sqrt{h!/k!}}{(h-j)!}
+ (-T^\dagger)^{k-j}T^{h-j}v .
+\]
+The same summable bound gives $t_k=O_{k,N}(e^{1/(r-1)})$.
+This also covers $r=2$, for which no sharp coefficient is needed.
+
+\emph{Separated groups.}
+Along any sequence pass to a subsequence with a fixed number of
+points and group together those whose mutual distances tend to zero.
+Relative centers of different groups either converge to distinct
+finite positions after a common translation, or diverge. We justify
+that each group's vacuum probability with its original weights
+is $O(e)$ even when the decoder mixes labels from different groups.
+
+After recentering, the coherent-state span of $r$ coalescing points
+converges to the first $r$ number levels. Indeed a unit vector in
+that span has coefficients $M_h/\sqrt{h!}$ with
+$M_h=\sum_i c_i\alpha_i^h$. For $h<r$ these moments are bounded
+by $\sqrt{h!}$. For $h\ge r$ the recurrence from
+$\prod_i(z-\alpha_i)$ bounds $|M_h|$ by $O_r(\delta)$ times the
+largest of the preceding $r$ moments. The entire tail tends uniformly
+to zero in norm. The dimensions are equal, so the subspaces converge.
+At distinct finite centers the limiting translated spaces are
+linearly independent. In the power series representation
+$|h\rangle\mapsto z^h/\sqrt{h!}$ they consist of polynomials times
+distinct exponentials. Applying powers of $\partial_z-\alpha_i$
+annihilates all but any chosen exponential. Between diverging centers
+each fixed number-state overlap tends to zero by Gaussian decay.
+Within each family at bounded relative distance, a common translation
+is unitary, so its Gram bound is independent of its absolute center.
+Thus summing vectors from the groups has a positive lower bound in
+norm relative to their direct sum along this subsequence. Tensoring
+with the decoder environment preserves the bound. Applying it to
+the output-one vacuum vectors proves the promised $O(e)$ estimate.
+
+If there is more than one group each has at most $N-1$ points.
+The estimates just proved and the triangle inequality then give
+$t_k=o(e^\gamma)$ for fixed $k$. The subsequence argument rules out
+any sequence violating the stated bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixedchoices}]
+Proposition~\ref{prop:fixedN} supplies the lower bound.
+For the upper bound use Lemma~\ref{lem:near} to work on
+$|\psi_q\rangle$ and use the basis and notation of
+\eqref{eq:purebound}. For any competitive sequence,
+$e=O(q)$ and hence $B_2=o(1)$ by Lemma~\ref{lem:localchoices}.
+With $\gamma=1/(N-1)$, the same lemma and the arithmetic--geometric
+mean inequality give
+\[
+ B_1\le \big((N-1)!\,e/2\big)^\gamma(1+o(1)).
+\]
+As $q=d+O(d^2)$ and $e_Ae_B\le e^2/4$, we obtain
+\[
+ F-\tfrac12\le d\big((N-1)!\,e/2\big)^\gamma(1+o(1))
+ -(1-o(1))e/2+o(d^2).
+\]
+The error is small even at the three-choice scale.
+Maximize over $x=((N-1)!\,e/2)^\gamma$.
+The leading polynomial is $dx-x^{N-1}/(N-1)!$, the same one as
+in the polygon construction. Its maximum gives the asserted result.
+\end{proof}

@@ -1,0 +1,672 @@
+\subsection{How far can control take one pair?}\label{sec:w-supremum}
+
+The spin bound in Theorem~\ref{th:active} after arbitrary filtering implies
+$\Neg\le\Ch/2\le(\sqrt3-1)/4$. Indeed the normalized Bell form below
+has $\sum_i d_i^2\le1$ and hence $\sum_i d_i\le\sqrt3$. Equality in
+that estimate is possible in the invariant set. Starting from a
+separable input imposes two further constraints. The first limits the
+gain in the three-dimensional triplet subspace. The second bounds
+what can be gained by moving into the fourth dimension.
+
+We now prove Theorem~\ref{th:w-driven}. The constants $s_3$ and
+$s_4$ are defined in \eqref{eq:w-suprema}.
+
+We prove the upper bounds first for full-rank trajectories, treating
+singular limits and mixing in Appendix~\ref{sec:w-singular}. The
+two stages in Appendix~\ref{sec:w-match} approach the two bounds in
+succession. The proof of Theorem~\ref{th:active} uses
+neither stage nor the estimates below.
+
+\paragraph{Bell coordinates.}
+For a full-rank state minimize the trace $f$ after determinant-one
+product filtering by $F\otimes G$, and normalize \cite{VDD}.
+As in Appendix~\ref{sec:w-activeproof}, the objective is coercive on
+positive effects since $\rho\ge\epsilon I$ for some $\epsilon>0$.
+Variation by left multiplication with
+$\exp(\mathbf a\cdot\sigma/2)$ at either site gives zero local spin
+means. Diagonalize the spin matrix $T$ by local rotations.
+A further pair of positive determinant-one effects with boost
+lengths $a,b$ has trace ratio at least
+$\cosh a\cosh b-\|T\|_{\rm op}\sinh a\sinh b$. This exceeds one
+unless both vanish, since full rank implies $\|T\|_{\rm op}<1$.
+Thus the minimizing effects are unique. Their Hessian in boost
+coordinates, divided by $f$, is
+$\left(\begin{smallmatrix}I&T\\ T^T&I\end{smallmatrix}\right)>0$,
+so the effects vary smoothly locally by implicit differentiation.
+
+The normalized state is Bell diagonal. On an entangled component
+put its largest weight at the singlet by local unitaries.
+Writing the other Bell vectors as the three single-site Pauli
+images of that singlet gives the following parametrization
+\begin{equation}\label{eq:w-bellcoords}
+ \begin{gathered}
+  T=-\operatorname{diag}(d_1,d_2,d_3),\qquad
+  d_i=s+r_i,\qquad s=(\textstyle\sum_i d_i-1)/2>0,\\
+  \text{weights}\quad (1+s)/2,\ r_1/2,\ r_2/2,\ r_3/2,\qquad
+  r_i>0,\quad \sum_i r_i=R=1-s .
+ \end{gathered}
+\end{equation}
+In this form $\Ch=s$ and $\Neg=s/2$ by the spin flip
+\cite{Wootters} and the partial-transpose spectrum (one half minus
+each Bell weight). The original concurrence is $fs\le s$. Indeed
+the homogeneous pure-state concurrence is twice the absolute
+determinant of the amplitude matrix, and invertible filters give
+a bijection of decompositions. Convexity and the pure-state
+formula give $\Neg\le\Ch/2$ for the original state.
+
+\paragraph{A common derivative formula.}
+At the instant in question freeze $F,G$. Infinitesimal boosts of
+this frame contribute zero to both trace and spatial block because
+the local means vanish. Rotations preserve the functions being
+differentiated. Even at repeated singular values, $\sum_i d_i$
+and $\sum_i d_i^2$ are smooth since the first is
+$\Trq\sqrt{T^T T}$ with all $d_i>0$. Their derivatives use only
+the diagonal entries in this instantaneous frame. In particular
+$\dot s=-\sum_i\dot T_{ii}/2$. Local Hamiltonians drop out by
+unitary invariance.
+
+Write $\sqrt{g_A}FZF^{-1}=(\mathbf x+i\mathbf u)\cdot\sigma$
+and $\sqrt{g_B}GZG^{-1}=(\mathbf y+i\mathbf v)\cdot\sigma$.
+Squaring gives $\mathbf x\cdot\mathbf u=\mathbf y\cdot\mathbf v=0$.
+The derivative is affine in
+$h=g_{AB}/\sqrt{g_Ag_B}$ and $w=4\omega/\sqrt{g_Ag_B}$, both
+in $[-1,1]$. It suffices to check their four corners, with zero
+rates obtained by continuity. For the diagonal derivatives the
+substitution
+$(\mathbf y,\mathbf u,\mathbf v)\mapsto
+ (h\mathbf y,hw\mathbf u,w\mathbf v)$
+reduces each corner to $h=w=1$.
+
+Here are details of the multiplication used for both bounds. With
+$[x]_\times z=x\times z$, set
+\[
+ K(x,u)=\begin{pmatrix}0&u^T\\u&[x]_\times\end{pmatrix},\qquad
+ L(x,u)=K(-u,x),\qquad \mathsf R=\operatorname{diag}(1,T).
+\]
+In Pauli coordinates the frozen derivative before renormalizing is
+\[
+ D=\tfrac12(K_A^2\mathsf R+\mathsf R(K_B^2)^T)
+ +hK_A\mathsf R K_B^T+\tfrac w2(K_A\mathsf R L_B^T+L_A\mathsf R K_B^T).
+\]
+Indeed for $H=(x+iu)\cdot\sigma$, $K,L$ represent
+$E\mapsto-i(HE-EH^\dagger)/2$ and $E\mapsto(HE+EH^\dagger)/2$,
+respectively. The diagonal derivative is $D_{ii}+d_iD_{00}$.
+
+For any weights $W_i$, and $j,k$ the two indices other than $i$,
+define
+\[
+ p_i=W_jd_j+W_kd_k,\qquad q_i=W_jd_k+W_kd_j,\qquad
+ m_i=W_i(1-d_i^2)-d_ip_i .
+\]
+At $h=w=1$ the part of $\sum_i W_i\dot T_{ii}$ from axis $i$ is
+\[
+ \tfrac12 p_i(x_i^2+y_i^2+u_i^2+v_i^2)-q_ix_i y_i+m_i u_i v_i
+    +\tfrac12(m_i+q_i)(x_i v_i+u_i y_i).
+\]
+In the variables $(x_i\pm y_i,u_i\pm v_i)/\sqrt2$ this gives
+two quadratic forms per axis with matrices
+\begin{equation}\label{eq:w-blocks}
+ \begin{pmatrix} A_\pm & \pm G_i-M \\ \pm G_i-M & B_\pm\end{pmatrix},
+ \qquad
+ A_\pm=\tfrac12(p_i\mp q_i),\quad B_\pm=\tfrac12(p_i\pm m_i),
+ \quad G_i=\tfrac14(m_i+q_i).
+\end{equation}
+The same scalar $M$ can be subtracted in all six off-diagonals
+since it changes the sum by
+$-2M(\mathbf x\cdot\mathbf u+\mathbf y\cdot\mathbf v)=0$.
+
+\subsection{The constraint at rank three}\label{sec:w-first}
+Let $e_2=\sum_{i<j}r_i r_j$. We will show
+\begin{equation}\label{eq:w-first}
+ \alpha=e_2/s^2\ \ge\ \alpha_*=
+       \big((1-s_3)/(2s_3)\big)^2=1.38008736\ldots .
+\end{equation}
+Since $\sum_i d_i^2=1+2(s^2-e_2)$, differentiation yields
+\[
+  2s^2\dot\alpha=2\sum_i(r_i+\alpha s)\dot T_{ii}.
+\]
+It suffices to prove $\dot\alpha\ge0$ on the strip
+$4/3\le\alpha\le\alpha_*<7/5$.
+
+In \eqref{eq:w-blocks} take $W_i=2(r_i+\alpha s)$.
+Write $y\ge z$ for the other two $r$'s, $l=y+z$, and $m$ for
+the median of all three. Substitution using $e_2=\alpha s^2$
+gives
+\[
+\begin{array}{ll}
+ A_+=(y-z)^2, & B_+=y^2+z^2+2\alpha s(l+s),\\
+ A_-=(l+2s)(l+2\alpha s), & B_-=y^2+z^2+2sl+2\alpha s^2,\\
+ G_i=yz+\alpha s(l+s), & M=m^2+\alpha s(2m+s).
+\end{array}
+\]
+For every axis $z\le m\le y$. Evaluating $M$ at these endpoints
+gives $|G_i-M|\le(y-z)(y+\alpha s)\le\sqrt{A_+B_+}$.
+
+For the minus determinant divide $y,z,m,l$ by $s$ and reuse the
+letters. The determinant divided by $s^4$ is $AB-F^2$, with
+\[
+ A=(l+2)(l+2\alpha),\quad B=y^2+z^2+2l+2\alpha,\quad
+ F=m^2+yz+\alpha(2+2m+l).
+\]
+It increases with $y$ at fixed $m,z,\alpha$. Indeed
+$F\le y(l+2\alpha)+\alpha(l+2)\le A$, $A'B/A\ge2$,
+$B'=2(y+1)$ and $F'=z+\alpha$, so its derivative is at least
+$2A(2+y-z-\alpha)>0$. At $y=m$ the coefficients of $z$ through
+$z^4$ are
+\[
+\begin{gathered}
+ (8-6\alpha)m^2+(8+8\alpha-6\alpha^2)m+12\alpha,\qquad
+ m^2+8m+4+10\alpha-\alpha^2,\\
+ 2\alpha+2m+4,\qquad 1.
+\end{gathered}
+\]
+All are positive because $m^2\le\alpha$ by the median property
+and $4/3\le\alpha<7/5$. The constant term
+\[
+ -4(\alpha-1)m^3+(4+6\alpha-9\alpha^2)m^2+
+ (12\alpha-8\alpha^2)m+4\alpha^2
+\]
+is concave in $m$ on $[0,\sqrt\alpha]$. At zero it is positive.
+At $\sqrt\alpha$ it is $\alpha$ times
+$4+16a+10a^2-12a^3-9a^4$ at $a=\sqrt\alpha$.
+This polynomial decreases for $a\ge1$ and vanishes at
+$a=(1-s_3)/(2s_3)$ by \eqref{eq:w-suprema}.
+Thus all blocks are positive semidefinite on the strip.
+
+At entry into entanglement along a full-rank trajectory, $s$
+tends to zero and the three smaller weights remain positive.
+Consequently $\alpha$ starts above the strip and cannot cross it
+downward. If one $r_i$ vanishes in a limit, $e_2\le R^2/4$,
+which gives $s\le s_3$ by \eqref{eq:w-first}.
+
+\subsection{The gain available at full rank}\label{sec:w-second}
+
+There can be a further gain if all three smaller Bell weights are
+nonzero. We track how evenly they are distributed. On $s\ge s_3$
+write
+\[
+ \Lambda=\frac{1+s}{R},\qquad \xi_i=\frac{r_i}{R},\qquad
+ E=\sum_i\xi_i^2=\frac{1+2t^2}{3},\qquad t\ge0.
+\]
+Indeed $1/3\le E=1-2e_2/R^2\le1/2$ by \eqref{eq:w-first}, so
+$0\le t\le1/2$. We claim that
+\begin{equation}\label{eq:w-gain}
+ \mathcal I=\log\Lambda-\int_t^{1/2}\frac{2v\,dv}{Q(v)}
+   \ \le\ \log\Lambda_3 .
+\end{equation}
+This holds at $s=s_3$. It suffices to show
+$\dot{\mathcal I}\le0$ wherever $\mathcal I\ge\log\Lambda_3$.
+In that region $0<Q(v)\le3+2\sqrt2<6$ gives
+\begin{equation}\label{eq:w-L}
+ \log(\Lambda/\Lambda_3)\ge(1/4-t^2)/6\ge(1-2t)/24,\qquad
+ \Lambda^2\ge\Lambda_3^2+(1-2t)/4 ,
+\end{equation}
+since $\Lambda_3^2>3$.
+
+Set
+\[
+\begin{gathered}
+ h_0=(2-t)/3,\qquad b=w_0/h_0,\qquad D_0=1-bE,\\
+ A=\Lambda/D_0,\qquad L_i=A(1-b\xi_i),\qquad
+ W_i=\tfrac12(1+\textstyle\sum_j L_j)-L_i .
+\end{gathered}
+\]
+Then $Q(t)=3D_0/b$. Differentiating $E$ using
+$\dot r_i=-\dot T_{ii}-\dot s$ gives
+\[
+ -(1+s)\dot{\mathcal I}=\sum_i W_i\dot T_{ii}.
+\]
+This derivative is finite even at $t=0$, since the integral
+contributes $3\dot E/(2Q(t))$ to $\dot{\mathcal I}$.
+Substitution in \eqref{eq:w-blocks} gives
+\begin{equation}\label{eq:w-gainblocks}
+\begin{aligned}
+ A_+&=(L_k-L_j)(r_j-r_k)/2,& B_+&=(r_j+r_k)(L_j+L_k)/2,\\
+ A_-&=(1+L_i)(1+s-r_i)/2,& B_-&=(L_i-1)(1+s+r_i)/2,\\
+ G_i&=(1+s-r_iL_i)/2 .
+\end{aligned}
+\end{equation}
+Let $x\ge y\ge z$ be the sorted $\xi_i$. Their sum and sum of
+squares fix a circle. More explicitly, putting
+$\delta=x-(1+t)/3$ and $v=y-z$ gives
+\begin{equation}\label{eq:w-xy}
+ 0\le\delta\le t/3,\qquad
+ v^2=t^2-2t\delta-3\delta^2,\qquad v\le t-\delta .
+\end{equation}
+For the bounds on $x$, use
+$t^2=(x-y)^2+(x-y)(y-z)+(y-z)^2$ to obtain
+$t\le3x-1\le2t$. Thus $x\le2/3$, $y\le(1+t)/3$ and
+$y+z\le h_0\le x+z$. In particular
+$L_i\ge\Lambda_3(1-4w_0/3)>1$, so all diagonal entries in
+\eqref{eq:w-gainblocks} are nonnegative.
+
+\paragraph{One multiplier for the three plus blocks.}
+Use the functions
+\[
+ q_a=a(1-ba),\qquad F(v)=\sqrt{bv(2-bv)},\qquad
+ H(v)=F(v)-1+bv .
+\]
+Here $q_a$ is increasing on $0\le a\le2/3$, and $H$ is increasing
+on the range of pair sums with $H(h_0)=0$.
+Choose $M$ by
+\[
+ B_0:=\frac{2M}{AR}=q_y+q_z+(y-z)F(y+z).
+\]
+Since $\sum_i q_{\xi_i}=D_0$, the plus determinant for the pair
+$a\ge c$ of coordinates complementary to axis $i$ requires
+\[
+  \big|B_0-q_a-q_c\big|\le(a-c)F(a+c).
+\]
+The $y,z$ condition is saturated and puts $B_0$ in
+$[2q_z,2q_y]$ because $y+z\le h_0$. The $x,z$ interval contains
+$[2q_z,2q_x]$ because $x+z\ge h_0$. For $x,y$ only the lower
+endpoint can matter. Its condition is
+\[
+ (x-y)H(x+y)\ge-(y-z)H(y+z).
+\]
+Indeed, \eqref{eq:w-xy} gives
+\[
+ (x-y)(x+y-h_0)-2(y-z)(h_0-y-z)
+   =\tfrac32\delta(t+\delta-v)\ge0 .
+\]
+For every pair sum $r$ one has $2w_0/3\le br\le2w_0$ by the
+bounds on $x$ and $t$. Across this range the maximum of
+$H'(r)=b[1+(1-br)/F(r)]$ is less than twice the minimum
+by substitution of the endpoints. Integrating on either side
+of $h_0$ proves the condition.
+
+\paragraph{The three minus blocks.}
+The remaining requirements $G_i+M\le\sqrt{A_-B_-}$ become
+$B_0\le g(\xi_i)$, where
+\[
+ g(a)=\sqrt{[\Lambda^2(1-ba)^2-D_0^2](1-a^2/\Lambda^2)}-D_0+q_a .
+\]
+Both factors inside the root are positive. Differentiating
+and using $a/\Lambda<2/5$ gives
+\[
+ g'(a)\le1-2ba-b\Lambda\sqrt{1-a^2/\Lambda^2}
+       \le1-b\Lambda-\tfrac85 ba.
+\]
+Integrating from $y$ or $z$ to $x$ shows $g(x)\le g(y),g(z)$,
+since $x+z\ge h_0$ and
+$b\Lambda+\tfrac45 bh_0\ge w_0(3\Lambda_3/2+4/5)>1$.
+
+The tangent bound $F(h_0-\delta)\le1/\sqrt2-b\delta$
+and \eqref{eq:w-xy} reduce $B_0\le g(x)$ to the sufficient inequality
+\[
+ \sqrt{[\Lambda^2(1-bx)^2-D_0^2](1-x^2/\Lambda^2)}
+ \ \ge\ 2(D_0-q_x)+(t-\delta)(1/\sqrt2-b\delta).
+\]
+The left side increases with $\Lambda$. Use \eqref{eq:w-L} and put
+\[
+\begin{gathered}
+ U=1-2t,\qquad V=3\delta/t,\qquad
+ L=(7+3\sqrt5+U)/4,\\
+ c=2-t,\qquad J=c-3w_0 E,\qquad G=c-3w_0 x .
+\end{gathered}
+\]
+Here $U,V\in[0,1]$ and $V$ can be set to zero at $t=0$.
+Squaring at $\Lambda^2=L$ and multiplying by $Lc^2$ leaves
+\begin{equation}\label{eq:w-poly}
+ P=(LG^2-J^2)(L-x^2)
+  -L[2J-2xG+(t-\delta)(c/\sqrt2-3w_0\delta)]^2\ge0 .
+\end{equation}
+
+\paragraph{A finite sign certificate.}
+With $t=(1-U)/2$ and $\delta=tV/3$, $P$ has bidegree at most
+$(6,4)$. Expand it as $\sum_{i,j}\beta_{ij} B_{6i}(U)B_{4j}(V)$,
+where $B_{ni}(u)=\binom ni u^i(1-u)^{n-i}\ge0$. The following
+matrix gives lower bounds on $1000\beta_{ij}$ with indices
+starting at zero.
+\[
+ \begin{pmatrix}
+ 0&286&376&332&194\\
+ 123&482&673&733&693\\
+ 575&971&1241&1402&1471\\
+ 1516&1900&2205&2439&2606\\
+ 3102&3415&3697&3948&4168\\
+ 5476&5660&5844&6028&6211\\
+ 8769&8769&8769&8769&8769
+ \end{pmatrix}.
+\]
+At the origin $G=J=3/(2\sqrt2)$ and
+$P=G^2(4L^2-14L+1)/4=0$. All other signs are strict.
+For reproduction define
+\[
+ C^{(n)}_{ki}=\binom ni^{-1}[X^i]
+   \prod_{\substack{0\le l\le n\\l\ne k}}
+        \frac{(n-l)X-l}{k-l}.
+\]
+These are the Bernstein coefficients of the Lagrange basis at
+$k/n$, by substituting $u=X/(1+X)$ and clearing $(1+X)^n$.
+Thus $\beta_{ij}=\sum_{k=0}^6\sum_{l=0}^4
+ C^{(6)}_{ki} C^{(4)}_{lj} P(k/6,l/4)$ exactly. The script
+\texttt{heralded.py} uses rational coefficients and interval
+arithmetic rounded outwards at $10^{-48}$ for the radicals and
+subsequent operations. This is polynomial interpolation of known
+degree, so the signs hold on the entire square.
+
+This completes the proof that $\dot{\mathcal I}\le0$ wherever
+$\mathcal I\ge\log\Lambda_3$. A continuous trajectory starting at
+$s=s_3$ cannot enter the region of strict excess. The integral in
+\eqref{eq:w-gain} is largest at $t=0$, giving $s\le s_4$.
+
+\subsection{Singular states, instruments and mixtures}\label{sec:w-singular}
+
+Resolve every instrument along a finite history into product Kraus
+outcomes. Invertible filters preserve the normalized Bell form up to
+local rotations, by composition in the trace minimization.
+A nonzero rank-one outcome at either site produces a separable
+state, so the argument restarts. Approximate a singular separable
+start or restart by mixing in the maximally mixed state
+with weight $\epsilon$. The continuous generator is unital
+and the invertible filters preserve full rank. On a given history
+the normalized output is continuous in the starting state whenever
+the limiting probability is nonzero. Taking the approximation to
+zero gives the concurrence bound.
+
+For any singular entangled limit of such full-rank outputs,
+$f\ge\Ch$ stays bounded away from zero. The determinant in the
+normalized Bell form is $\det\rho/f^4$, so some smaller Bell
+weight tends to zero. Equation~\eqref{eq:w-first} then gives
+the sharper bound $s\le s_3$ in the limit. This argument also
+covers a limit of distinct histories, even with vanishing success
+probabilities, by choosing the regularization separately for each.
+
+Finally take the closure of the individual normalized history
+outputs. It is compact, hence so is its convex hull in finite
+dimension. A mixture, or limit of mixtures, is therefore a finite
+convex combination of points of that closure. If its rank is at
+most three, positivity forces each positive-weight component to
+have support inside the same subspace. Convexity of $\Ch$ and
+$\Neg$ now proves the upper bounds for every allowed output.
+Neither $\alpha$ nor $\mathcal I$ needs to be convex.
+
+\subsection{A protocol approaching both limits}\label{sec:w-match}
+
+\paragraph{A filtered interval.}
+Use equal vectors $\mathbf x=\mathbf y$, $\mathbf u=\mathbf v$
+with $\mathbf x\cdot\mathbf u=0$ and
+$g=|\mathbf x|^2-|\mathbf u|^2>0$. Choose
+$g_A=g_B=g_{AB}=4\omega=g$.
+The traceless matrix $(\mathbf x+i\mathbf u)\cdot\sigma/\sqrt g$
+squares to $I$, so it equals $FZF^{-1}$ for an invertible $F$.
+Apply a multiple of $F^{-1}$ at each site, interact for a short
+time $\Delta$, then apply a multiple of $F$ at each site. Scale
+each filter to a contraction and condition on all four successes.
+At $\Delta=0$ the net map before normalization is a positive
+multiple of the identity channel. Its normalized derivative is
+exactly the frozen derivative above.
+
+Finish each step by averaging over identical rotations at both
+sites about $Z$ through $0,\pi/2,\pi,3\pi/2$, and applying $X$
+at both sites with probability $1/2$. This finite average over
+shared random choices eliminates the local means, leaves $T_{33}$
+unchanged and replaces the transverse block by
+$(T_{11}+T_{22})I_2/2$. The remaining off-diagonals vanish.
+The output is Bell diagonal with equal transverse entries.
+Discard the random label. The next filter can be specified from
+the known averaged state on success.
+
+\paragraph{Stage one.}
+Start at $s=0$ in the family
+\[
+ T=\operatorname{diag}(a,a,-s),\qquad a=(1+s)/2 .
+\]
+This input is the equal mixture of the four parallel product
+spins along $\pm X,\pm Y$. The entire step preserves triplet
+support. Indeed the filters and twirl are identical on the two
+sites, and the Hamiltonian $Z_AZ_B$ and dephasing observable
+$Z_A+Z_B$ both commute with interchange. The triplet condition
+$2a-s=1$ therefore persists. Take a fixed $\ell>1$ and
+\[
+ \mathbf x=(r,0,\ell),\qquad \mathbf u=(1,0,-r/\ell),\qquad
+ r=\frac{3(1-s^2)}{4(a+s)} .
+\]
+Using $d_1=d_2=-a$, $d_3=s$ in the diagonal derivative gives
+\begin{align*}
+ \dot s&=-(1-s^2)r^2/\ell^2-(a+s)r^2-s(1+a)
+                  +\tfrac32(1-s^2)r\\
+ &=\frac{9(1-s^2)^2}{16(a+s)}-s(1+a)-(1-s^2)r^2/\ell^2 .
+\end{align*}
+The first two terms in the second line have positive sum until
+$9(1-s^2)^2=4s(3+s)(1+3s)$. The two sides decrease and increase
+respectively on $[0,1]$, with equality at $s_3$. Thus for every
+target strictly below $s_3$, a sufficiently large finite $\ell$
+makes the speed positive and bounded away from zero up to the
+target. The singlet weight remains zero and the dominant
+$\Psi^+$ weight is $(1+s)/2$.
+
+\paragraph{Stage two.}
+Bob applies $Z$. This gives the negative diagonal convention
+\eqref{eq:w-bellcoords} with
+\[
+ \xi_1=\xi_2=y=(1+t)/3,\qquad \xi_3=z=(1-2t)/3,\qquad t=1/2 .
+\]
+Use the same parametrization as $t$ decreases, taking
+\[
+ \mathbf x=(1,0,\ell),\qquad \mathbf u=(r,0,-r/\ell),\qquad
+ r=(\sqrt2-1)t/h_0 .
+\]
+For clarity, when $\mathbf x=\mathbf y$ and $\mathbf u=\mathbf v$
+the derivative of $s$ reduces to
+$-(1+s)\sum_i(1-d_i)(u_i^2+x_i u_i)$.
+Also $2R\dot t/3=(1-z)\dot s+\dot T_{33}$.
+Substitution, including the terms at finite $\ell$, gives
+\begin{align*}
+ \dot s &=(1-s^2)(tr-h_0r^2-2yr^2/\ell^2),\\
+ \dot t &=-Q(t)r(t-h_0r)/t+6yzr^2/\ell^2,\\
+ \dot{\mathcal I}&=-4y(1-by)r^2/(D_0\ell^2).
+\end{align*}
+These identities hold even when the starting $s$ is just below
+$s_3$. In the limit $\ell\to\infty$ the first two derivatives
+are positive and negative respectively for $t>0$, and the
+quantity in \eqref{eq:w-gain} is constant. Starting from the
+limiting $s_3$ and ending at $t\downarrow0$ therefore yields
+exactly $s_4$.
+
+\paragraph{Order of limits.}
+First choose a positive stopping value $t_{\min}$ near zero.
+The limiting second stage reaches it in finite time, with
+$-\dot t$ bounded away from zero on $[t_{\min},1/2]$. On this
+compact interval choose the first-stage endpoint sufficiently
+close to $s_3$ and the second $\ell$ sufficiently large. The
+displayed vector fields are smooth there, so continuous dependence
+of the solution gives the desired approximation. Finally, at
+each fixed finite $\ell$, replace each flow by finitely many of
+the filtered intervals above. On the compact part of either
+path one step is identity plus $\Delta$ times the displayed
+velocity with a uniform $O(\Delta^2)$ remainder. To see uniformity,
+omit the cancelling filter scales, expand the matrix exponential
+and normalize by a trace $1+O(\Delta)$. The similarities can
+be chosen smoothly along the path since the two eigenvalues
+remain distinct. A Lipschitz bound $K$ on the flow field gives
+a successive error at most $(1+K\Delta)$ times the previous
+error plus $O(\Delta^2)$, hence $O(\Delta)$ over the prescribed
+finite duration. Every step has strictly positive success
+probability. The resulting Bell-diagonal states have
+$\Ch=s$ and $\Neg=s/2$ at either endpoint.
+
+\paragraph{The cost of small steps.}
+As a numerical illustration, take $\ell=4$ and $N$ equal steps
+of length $1/N$ in each stage, using the current averaged state
+to choose $r$. Choose the columns of $F$ to be unit eigenvectors
+in the order $+1,-1$. Divide $F$ and $F^{-1}$ separately by
+their operator norms. Direct density-matrix evolution in
+\texttt{heralded\_diagnostics.py} gives the following rounded
+values, with $P$ the probability of passing both stages.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & $\Neg$ after stage one & $\Neg$ after stage two & $\log_{10}P$\\
+\midrule
+40  & .106356 & .115215 & $-19.76$\\
+160 & .130431 & .141636 & $-81.34$\\
+640 & .136322 & .148111 & $-327.93$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent This example measures the cost of the specified filters.
+It gives no lower bound on the cost of other protocols. In
+particular, the two stage durations here use the step-dependent
+rate $g$ before the rescaling below.
+
+\paragraph{Unconditional outputs under one constant generator.}
+All the interactions just used are positive multiples of the
+same generator. For any fixed $g_*>0$ replace each duration
+$\Delta$ by $g\Delta/g_*$ and keep
+$g_A=g_B=g_{AB}=4\omega=g_*$ throughout. Both terminal states
+commute with $Z_A+Z_B$ and $Z_AZ_B$, since the only possible
+coherence is between $01$ and $10$. Thus a success can remain
+under this generator unchanged.
+
+Schedule $n$ equal time slots for a fixed finite attempt with
+success probability $P>0$. After failure let the remaining time
+in the slot elapse and reset locally to the separable input
+using shared randomness. After the first success leave the pair
+undisturbed, remembering only the classical flag. At the final
+time reset any remaining failure to the original triplet mixture.
+The unconditional state is
+\[
+ [1-(1-P)^n]\rho_{\rm success}+(1-P)^n\rho_{\rm initial}.
+\]
+It approaches the desired output. If the attempt ends after
+stage one the entire mixture has rank at most three. This proves
+both sharpness statements of Theorem~\ref{th:w-driven}.
+No estimate uniform in protocol accuracy is given for $P$,
+time or number of resets. The finite pulses in
+Table~\ref{tab:w-drives} address a different resource budget.
+
+\paragraph{Sign and density overlap.}
+Complex conjugating the protocol in the branch basis reverses
+the Ising sign without changing either entanglement measure or
+any success probability. This realizes the boundary sign
+$g_{AB}=-4\omega=g_*$. For each fixed finite protocol, including
+the slots after success, the output depends continuously on
+$g_{AB}=-4\omega=k g_*$ at $k=1$ with $g_A=g_B=g_*$.
+Paper~I permits $k$ arbitrarily close to one with mirrored
+equal-mass profiles in equal balls as the relative gap tends
+to zero. Rescale times to the resulting self-rate. Thus the
+unrestricted supremum $s_4/2$ for negativity is also approachable
+in that DP limit with the stated ideal controls. A perturbation
+can increase rank, and the stationary-state argument itself uses
+$k=1$. This gives no equality at fixed positive gap, fixed
+duration or bounded control resources.
+
+\paragraph{Checking the constants.}
+Let $p=(2+\sqrt2)(\sqrt5-1)/4$ and $q=(2+\sqrt2)(\sqrt5+1)/4$.
+Since $Q(t)=2(p-t)(q+t)$, partial fractions give
+\[
+ \operatorname{artanh}s_4-\operatorname{artanh}s_3
+ =\frac{p\,\operatorname{artanh}(1/(4p-1))
+       -q\,\operatorname{artanh}(1/(4q+1))}{p+q}.
+\]
+The script \texttt{heralded.py} bounds each inverse hyperbolic
+tangent by its odd series through degree 59 and the remainder
+$x^{61}/[61(1-x^2)]$ for $0\le x\le1/3$. The independent matrix
+calculations in \texttt{heralded\_diagnostics.py} check the
+derivatives and protocols numerically.
+
+\subsection{A sharp test with three spin correlations}\label{sec:w-jointspin}
+
+Use the constants $s_3,s_4$ of Theorem~\ref{th:w-driven}.
+For $s_3\le x\le s_4$ define $t(x)\in[0,1/2]$ by
+\[
+ \operatorname{artanh}x-\operatorname{artanh}s_3
+     =\int_{t(x)}^{1/2} v\,dv/Q(v).
+\]
+With $\alpha_*$ from \eqref{eq:w-first} put
+\[
+ J(x)=
+ \begin{cases}
+  2(\alpha_*-1)x^2,&0\le x\le s_3,\\[2pt]
+  \tfrac23(1-x)^2(1-t(x)^2)-2x^2,&s_3\le x\le s_4.
+ \end{cases}
+\]
+
+\begin{proposition}[Joint spin and entanglement bound]\label{prop:w-jointspin}
+Every normalized output in Theorem~\ref{th:w-driven} obeys
+\[
+                  \|T\|_{\mathrm F}^2+J(\Ch)\le1 .
+\]
+In local Pauli frames choose the singlet as the fidelity target,
+write $c_i=-\langle\sigma_i\otimes\sigma_i\rangle$ and
+$F=(1+\sum_i c_i)/4$. Then
+\begin{equation}\label{eq:w-jointspin}
+ x=(2F-1)_+\le s_4,\qquad
+                   \sum_i c_i^2+J(x)\le1 .
+\end{equation}
+For every $x\in[s_3,s_4]$ both bounds are approached with
+$\Ch\to x$ and $2F-1\to x$. The coefficient $2(\alpha_*-1)$ is
+also the largest constant multiplying $x^2$ valid on the whole
+interval $[0,s_4]$.
+\end{proposition}
+
+\begin{proof}
+In the normalized Bell frame, \eqref{eq:w-first} gives
+$1-\sum_i d_i^2=2(e_2-s^2)\ge2(\alpha_*-1)s^2$.
+For $s\ge s_3$, \eqref{eq:w-gain} implies $t\le t(s)$ and
+$e_2=(1-s)^2(1-t^2)/3$. Thus the spin deficit is at least $J(s)$.
+
+Two facts allow us to return to the measured state.
+First, $J$ is increasing and convex, with $J(x)/x^2$
+nondecreasing for $x>0$. The pieces agree at $s_3$.
+On the upper interval $t'=-Q(t)/(t(1-x^2))$. Differentiating
+$J(x)/x^2$ gives a nonnegative derivative precisely when
+$Q(t)/(1-t^2)\ge(1+x)/x$. The left side decreases on
+$[0,1/2]$ to $2+2\sqrt2>1+1/s_3$, since
+$-1+(4-6w_0)t-t^2<0$. This also gives an upward slope change
+at the join. In the interior of the upper interval
+\[
+ \tfrac34 J''(x)=-(2+t^2)
+      +\frac{Q(t)}{(1+x)^2}\left(\frac{1}{w_0t}-2x\right)>0
+\]
+by $Q(t)>3$, $x<1/3$, $w_0<.3$ and $t\le1/2$.
+
+Second, for an individual full-rank entangled history write
+$a,b$ for the original local spin means and $f$ for the
+minimum trace in the Bell normalization. Filtering just Alice
+to a scalar marginal gives $f\le2\sqrt{\det\rho_A}=\sqrt{1-|a|^2}$,
+and similarly for Bob. Invariance of the spin-flip trace under
+determinant-one filters gives
+\[
+ 1+\|T\|_{\mathrm F}^2-|a|^2-|b|^2=f^2(1+\textstyle\sum_i d_i^2).
+\]
+Hence $1-\|T\|_{\mathrm F}^2\ge f^2 J(s)\ge J(fs)=J(\Ch)$.
+Separable states satisfy the same inequality directly. Continuity
+covers singular limits and convexity covers mixtures, since
+$\Ch$ is convex and $J$ is increasing and convex.
+Finally $2F-1\le 2\Neg\le\Ch$, and discarding off-diagonal
+correlations only weakens the test.
+
+Stop the second stage of Appendix~\ref{sec:w-match} at $t(x)$
+in the indicated limit. Its spin matrix is diagonal and its
+singlet weight tends to $(1+x)/2$. The limiting path has equality
+in \eqref{eq:w-gain}. Equality at $s_3$ fixes the best uniform
+quadratic coefficient. We do not assert pointwise sharpness
+below $s_3$.
+\end{proof}
+
+For example, a physical Bell mixture with weights $(.66,.17,.11,.06)$
+has signed correlations $(.66,.54,.44)$.
+They have $F=.66$ and $\sum c_i^2=.9208$.
+Both separate
+ceilings hold, as does the uniform quadratic test. In contrast,
+the joint test still excludes these data if each signed average
+changes by up to $.001$. In that box $x\ge.3185$ and
+$\sum c_i^2\ge.917523$. If $x>s_4$ the fidelity alone excludes it.
+
+Otherwise $\operatorname{artanh}x-\operatorname{artanh}s_3>.0218$
+by $.298<s_3<.2986$ and a lower bound on the derivative.
+On $[a,b]=[.275,.5]$ the function $1/Q$ is convex, hence below
+its endpoint chord. Consequently
+\[
+ \int_a^b \frac{v\,dv}{Q(v)}
+ \le\frac{b-a}{6}\left[\frac{2a+b}{Q(a)}+
+       \frac{a+2b}{Q(b)}\right]<.0216
+\]
+using $Q(a)>4.73$ and $Q(b)>3.62$. Thus $t(.3185)<.275$.
+By monotonicity of $J$, \eqref{eq:w-jointspin}
+requires $\sum c_i^2<.9167$. This is a deterministic tolerance
+on the three expectations. Statistical use needs simultaneous
+confidence bounds and a separate calibration allowance.

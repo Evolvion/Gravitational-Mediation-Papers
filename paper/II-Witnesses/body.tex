@@ -1,0 +1,276 @@
+\PaperTitle{Bell tests with two and many paths in gravitational dephasing models}
+\input{notation}
+
+\begin{abstract}
+Under correlated dephasing with $g_Ag_B\ge16\omega^2$ pointwise
+for an Ising coupling $\omega$, a qubit pair starting separable has
+sharp negativity supremum $0.16217055351641\ldots$ with adaptive
+local instruments and no common time limit. One pair obeys the Clauser--Horne--Shimony--Holt
+(CHSH) bound even after filtering. Collective measurements on
+independent outputs still obey it. Comparing joint filter results
+before choosing the settings lets two driven pairs violate it.
+For one unfiltered Newtonian exposure, two paths against three give
+$S>2.03062$ at noise multiplier $C=1$ and overlap $k=.999$.
+With two paths against any finite register, the critical overlap
+increases strictly with $C\ge1$. The cutoff in $u=C^2(k^{-2}-1)$
+depends on $C$ and satisfies $.14798844<u_*(C)\le.148$.
+\end{abstract}
+\maketitle
+
+\section*{When can the Bell score exceed two?}
+Two-path interferometers transfer spatial correlations to spins
+\cite{Bose,Guff}. The first three rows concern one pair and
+collective measurements on independent copies.
+The next two use joint filters before the settings. The last four
+use fixed paths and count all outputs without filtering.
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Protocol & Prediction & See\\
+\midrule
+One pair, any herald & $|S|\le 2$ & Thm.~\ref{th:active}\\
+One pair, no time limit & $\sup\Neg=.16217055\ldots$ & Thm.~\ref{th:w-driven}\\
+Collective readout & $|S|\le 2$ & Cor.~\ref{cor:w-share}\\
+Two pairs, 8 reset rounds & $S>2.005878$ overall & Sec.~\ref{sec:w-memory}\\
+Two pairs, no time limit & $S>2.18953$ on success & Sec.~\ref{sec:w-memory}\\
+$2\times3$, uniform bound & $S>2.03057$ & Thm.~\ref{th:thirdpath}\\
+$2\times2M$, paired paths & $S\to2\sqrt2$ & Thm.~\ref{th:chain}\\
+$2\times N$, Fourier grid & $S>2$ for $u\le.14798844$ & Thm.~\ref{th:fourier}\\
+$2\times N$, all raw settings & $|S|\le2$ for $u\ge.148$ & Thm.~\ref{th:exclusion}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The $2\times3$ bound holds throughout the range of
+Theorem~\ref{th:thirdpath}. The paired-path limit requires
+$k\to1$, $M\to\infty$ and growing path spans.
+Section~\ref{sec:resources} gives geometric and duration constraints.
+A violation tests the stated input, noise and memory assumptions together.
+
+\medskip
+\noindent\textit{Guide to the appendices.}
+Appendices~\ref{sec:w-activeproof}--\ref{app:w-profiles} prove the
+Bell bounds and connect the path coordinates to mass profiles.
+Appendices~\ref{app:w-passive}--\ref{sec:w-experimental} cover local
+control, additional resources and measurement errors.
+Appendices~\ref{ops:regions}--\ref{ops:design} test the phases of
+individual records with spin measurements.
+
+\section{Entanglement and Bell tests with controlled qubits}\label{sec:active}
+Two laboratories start separable, conditional on any available
+initial classical information. They use the matter state averaged
+over mediator records. A \emph{herald} records successful local
+processing before the independent measurement settings are chosen.
+A \emph{raw} test uses all outputs without such processing. Neither
+party communicates with the other between the choice of settings
+and the production of outcomes. For two binary settings per party,
+with outcomes $\pm1$, write
+\begin{equation}\label{eq:w-score}
+ S=\brx{A_0(B_0+B_1)+A_1(B_0-B_1)} .
+\end{equation}
+For deterministic local outcomes one bracket is zero and the other
+is $\pm2$. Mixing gives $|S|\le2$ for local responses. The quantum
+bound is $2\sqrt2$ since squaring the Bell operator for reflections
+gives $4I-[A_0,A_1]\otimes[B_0,B_1]$ and both commutators have norm
+at most two. Binary contractions also obey the bound by convexity.
+
+\subsection{Dynamics and rate condition}
+With $\hbar=1$ the reduced evolution, in the interaction picture of
+commuting local phases, is
+\input{generator}
+$X,Y,Z$ denote Pauli matrices, and $Z$ distinguishes the two branches.
+The rates are in angular frequency units. A coherence of mass $A$ alone
+decays with rate $g_A/2$. For the Newtonian Gram matrix $W$ of the two
+branch-density differences in frequency units, $4\omega=-W_{AB}$ and
+$\Gamma=W$ in the Di\'osi--Penrose (DP) benchmark. The central additional assumption is
+\begin{equation}
+ \boxed{\ratep.}
+ \label{eq:w-rate}
+\end{equation}
+It holds when $\Gamma\succeq W\succeq0$, since
+$g_Ag_B\ge W_{AA}W_{BB}\ge W_{AB}^2$. Layton and Panella
+\cite[Appendix D, Eqs.~(79)--(84)]{LP} obtain the product constraint in
+a measurement and feedback analysis, with $J=\Gamma/4$ and $g=\omega$.
+Their fixed self-interactions can impose further conditions.
+We use the larger rate class \eqref{eq:w-rate}. Complete positivity on its own permits
+$\Gamma=0$ at nonzero Ising frequency.
+
+\begin{theorem}[Controls on one pair]\label{th:active}
+Apply \eqref{eq:w-gen} with \eqref{eq:w-rate} pointwise to a
+separable initial qubit pair. Allow arbitrary local Hamiltonians and
+interleaved local qubit instruments with classical communication,
+possibly chosen adaptively from previous outcomes. Rates and drives
+are bounded and piecewise continuous on finite intervals. Only
+the two qubits persist as quantum systems between interactions.
+For every normalized unconditional or heralded pair the spin matrix
+$T_{ij}=\Trq(\rho\,\sigma_i\otimes\sigma_j)$, $i,j\in\{X,Y,Z\}$,
+satisfies
+\begin{equation}\label{eq:w-chsh}
+          \|T\|_{\mathrm F}^2\le1,\qquad |S|\le 2 .
+\end{equation}
+The Bell bound allows arbitrary binary output measurements and
+is attained, for example, on branch eigenstates with suitable settings.
+\end{theorem}
+
+\paragraph{Why adaptive filtering does not help.}
+A condition on the spin matrix in one chosen frame can be lost when
+a herald changes the normalization. Instead impose the norm bound
+after \emph{every} product filter. These states form a closed convex
+set already stable under the local instruments. At full rank one
+can test membership by a single filter that minimizes the trace
+at fixed local determinants and gives zero local spin means
+\cite{VDD}. At this frame let $f$ denote the minimized trace and
+$\Sigma$ the squared spin norm of the normalized state. Under the
+joint generator the quantity $\mathcal B=f^2(\Sigma-1)/2$ obeys
+$\dot{\mathcal B}\le b(t)\mathcal B$ with $b$ locally bounded.
+The key inequality uses one multiplier, the median of the three
+squared spin singular values, for all three spin axes. Its sign
+follows from both $\Gamma\succeq0$ and \eqref{eq:w-rate}.
+Appendix~\ref{sec:w-activeproof} proves the differential inequality,
+including singular states and branching. The spin CHSH optimum
+only uses the two largest singular values \cite{HHH}.
+
+Fresh ancillas discarded within local instruments are allowed.
+An idle local reference can also accompany a single fixed-basis use
+by compression to its two occupied branch sectors
+(Appendix~\ref{sec:w-scalar-pair}).
+
+\input{control-main}
+\subsection{What the comparison with earlier work tests}
+Entanglement within particular models of classical gravity is
+established in the literature \cite{TN,AC,AH}. Sperzel
+\cite{Sperzel} gives the normalized overlap threshold for a common
+kernel and considers sources without a fixed support size. Layton
+and Panella \cite{LP} derive the two-path rate condition, a feedback
+implementation and the transverse plate mechanism. Paper~I determines
+what support and moment constraints permit. Here we ask which
+\emph{finite-time matter measurements} can exclude a specified class
+of interactions.
+
+Haq's Working Paper 07 \cite{Haq} reports the two-branch peaks,
+single-pass tests including filters, constant drives and a two-scale
+Bell construction on $M^2$ paths in each laboratory. The comparison
+uses the full manuscript source and audit code at tag v1.10.0.
+Its unsuccessful searches within particular three-path families
+do not imply a general three-path obstruction. Theorem~\ref{th:active}
+addresses the drive question CQG-G2 within the rate and memory
+assumptions stated here. Appendix~\ref{sec:w-bound} proves balanced
+global optima for both uninterrupted concurrence problems (CQG-G1).
+Appendix~\ref{app:w-steering} treats arbitrary single-copy measurements
+on the balanced family (CQG-G3) and on the optimally normalized outputs.
+
+Das et al.\ \cite{Das} propose a spacelike test with initially
+entangled spins to probe field nonlocality. Our initial resource is
+separable matter. A Bell violation here concerns the final matter
+state. It cannot identify a gravitational origin without independent
+limits on other interactions.
+
+\input{thirdpath}
+\input{pairs}
+\input{fourier}
+\input{exclusion}
+\input{resources}
+\section{What the measurement establishes}\label{sec:w-discussion}
+A third coherent path changes which correlations can reach the
+final binary detectors. It is the minimal extra path resource
+for a raw single-use violation under \eqref{eq:pathlaw}. For a
+two-path laboratory facing a finite register, the uniform bounds differ by $.00001156$.
+At $C\ge5000$ the difference is only $.00000016$. A nonzero
+second moment can improve the score at $C=1$, whereas fast phase
+oscillations limit that improvement. The exact values and monotonicity of $u_*(C)$, the case of two
+large registers and the
+effect of postselection on the many-path bound remain open.
+
+\paragraph{Other tests of the model.}
+The negativity supremum does not specify the cost of reaching a
+given entanglement or success probability by a deadline.
+Appendix~\ref{app:w-memories} bounds probability-weighted entanglement at fixed
+integrated interaction even with quantum memories.
+Appendix~\ref{ops:regions} asks whether the phases of individual
+measurement records can be local. Appendix~\ref{ops:design} gives
+two statistical designs to test that hypothesis. One uses
+a classical message during readout, which a Bell test forbids.
+
+\paragraph{Evidence and reproducibility.}
+Run \texttt{python3 -B verify.py II --numerical} from the source
+root for the bounds in Appendix~\ref{app:w-register} and the control
+and circuit checks in Appendices~\ref{app:w-passive}
+and~\ref{app:w-memories}. In \texttt{checks}, the directories
+\texttt{assessment} and \texttt{review/witnesses} contain the
+earlier path and drive checks. The Lean files cover selected results for one pair, two paths
+against three and the lower endpoint in Appendix~\ref{app:w-grid}.
+For the upper endpoint $.148$, Lean proves the implication from
+a successful cover. The finite calculation in
+Appendix~\ref{app:w-rational} uses \texttt{threshold.py}. No experiment
+was performed.
+
+
+\paragraph{How to check the dependence on $C$.}
+The comparison requires three bounds at one common value of
+$u$. The first supplies a finite violation. The next two exclude
+all finite registers on complementary parameter ranges. The
+parameter $h$ measures the separation of two momentum distributions
+and $q=\sqrt{a/b}\ge1$ labels the population imbalance. Write
+$\mathcal R=[9.25,10.5]\times[1,17/16]$ in $(h,q)$.
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+At $u=.1479886$ & Scope & Certificate\\
+\midrule
+$S>2+5.8\times10^{-8}$ & $C=1$, $h=9.89$, $q=1$
+ & App.~\ref{app:w-second}\\
+$|S|\le2$ & $C\ge1$, outside $\mathcal R$
+ & App.~\ref{app:w-exclusion}--\ref{app:w-rational}\\
+$|S|\le2$ & $C\ge5000$, inside $\mathcal R$
+ & App.~\ref{app:w-fast}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent At $C=1$ the first calculation also passes at $u=.14798865$.
+Thus the two thresholds differ by more than $5\times10^{-8}$.
+The first line uses two distinct checks.
+\texttt{moment\_grid.py} counts positive roots of degree-five
+polynomials. \texttt{moment\_dual.py} tests a feasible observable
+in each bin. Both charge for finite Fourier resolution, including
+the \emph{unobserved} Gaussian tails. The second line uses
+\texttt{threshold.py}, which also covers $\mathcal R$ at the
+weaker endpoint $.148$. The third line uses
+\texttt{fast\_limit.py} and \texttt{angle\_bound.cpp}. Here a
+floating-point iteration suggests polynomials, whose error is then
+bounded with integer arithmetic on whole intervals. In particular,
+a grid of trial measurement angles would be insufficient.
+
+The small score excess in the first line serves to separate the
+two theoretical thresholds. It would be extremely demanding to
+resolve experimentally. The construction also uses much larger
+path spans than the explicit density example in
+Section~\ref{sec:profile}.
+
+\onecolumngrid
+\SeriesAppendix
+\input{active}
+\input{one-sided-proof}
+\input{profiles}
+
+\input{drives}
+\input{passive}
+\input{controlled}
+\input{steering}
+\input{jumpbell}
+\input{margins}
+
+\paragraph{Computational checks.}
+In \texttt{checks/II-Witnesses}, \texttt{heralded.py} checks finite
+inequalities and \texttt{heralded\_diagnostics.py} simulates the protocols.
+Further checks are in \texttt{checks/assessment} and \texttt{checks/review/witnesses}.
+
+\input{ops-regions}
+\input{ops-channel}
+\input{ops-limits}
+\input{ops-design}
+
+\paragraph{Computational checks.}
+The directory \texttt{checks/experiment} contains the forecast and
+decision calculations. The channel checks are in
+\texttt{checks/discrimination}. All trial counts here are prospective.
+
+\input{references}

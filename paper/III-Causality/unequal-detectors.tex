@@ -1,0 +1,151 @@
+\subsection{What if one laboratory has a better detector?}
+\label{sec:unequal-detection}
+
+A useful comparison is to give one laboratory full access to
+its mode. In the following regime that freedom buys exactly as
+much at leading order as adding a single branch at that laboratory.
+
+\begin{theorem}[One limited detector]\label{th:unequal-detection}
+Take a matched Gaussian pair with $d\downarrow0$ and
+$c d\le p\le C d\ln(1/d)$ for fixed $c,C>0$.
+Alice has at most $N\ge3$ displacement choices as in
+Theorem~\ref{th:fixedchoices}, with $N$ fixed. Bob can apply
+any channel from his mode to a qubit. The two local operations
+are independent, deterministic and without communication.
+Put $D=2d+d^2/p$. The optimal excess is
+\begin{equation}
+ \frac{N-2}{2(N-1)}\big((N-2)!\big)^{1/(N-2)}
+ D^{(N-1)/(N-2)}(1+o(1)).
+ \label{eq:unequalsignal}
+\end{equation}
+A ring of $N$ choices at Alice and $N+1$ at Bob suffices.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.}
+Use the two Fourier decoders of Proposition~\ref{prop:fixedN}
+with squared radii $x=((N-2)!\,D)^{1/(N-2)}$ and $y=(m/p)^2x$.
+Both have order $d^{1/(N-2)}$. At vacuum the excess is
+$-(b_N(x)+b_{N+1}(y))/2+b_N(x)b_{N+1}(y)$.
+With the two radii scaled in fixed ratio the first derivative
+in the common scale follows from \eqref{eq:linear-d}, with
+$a,b$ rescaled separately. The ratio is bounded here, so the
+same Taylor estimate as in Proposition~\ref{prop:fixedN} gives
+\[
+ F-\tfrac12=m\sqrt{xy}-p(x+y)/2-x^{N-1}/[2(N-1)!]
+              +O_{N,c}(mx^2+x^N).
+\]
+The first two terms sum to $Dx/2$ and the error is $o(dx)$.
+This gives \eqref{eq:unequalsignal}.
+
+\emph{The cost of unequal responses.}
+In Lemma~\ref{lem:near} the two random displacements have amplitudes
+$z,\bar z$ for a centered, possibly degenerate complex Gaussian $z$.
+Indeed the added covariance lives in the plus block of
+\eqref{eq:blocks} after momentum reversal.
+Write $v=\mathbb E|z|^2=p-q^2/(1-q^2)\sim p$.
+Let $L$ be the fidelity deficit below $1/2$ on the separable state
+$\sigma$, for the same two channels. For positive excess on $\rho$
+we have $0\le L\le q$ by trace distance before displacement.
+
+Rotate the qubits as for \eqref{eq:purebound}.
+Write Alice's channel isometry on $|j\rangle$ as
+$|0\rangle a_j+|1\rangle b_j$ with environment vectors $a_j,b_j$.
+For Bob use $c_j,f_j$. Thus $a_0\perp b_0$,
+$e_A=\|b_0\|^2\le1/2$, $e_B=\|f_0\|^2$.
+Put $t_A=\|b_1\|^2$, $t_B=\|f_1\|^2$. Define
+\[
+ R_{ij}=a_i\otimes\bar f_j-b_i\otimes\bar c_j,\qquad
+ R(z)=\ee^{-|z|^2}\sum_{i,j\ge0}\frac{z^{i+j}}{\sqrt{i!j!}}R_{ij}.
+\]
+Computing the singlet probability after transposing Bob's vacuum
+output gives $2L=\mathbb E\|R(z)\|^2$. In particular
+$\|\mathbb E R(z)-R_{00}\|=O(v)$, while
+$\|R_{00}\|^2=e_A+e_B-2e_Ae_B\ge(e_A+e_B)/3$.
+Thus $e_A+e_B=O(L+v^2)=O(d)$.
+By Lemma~\ref{lem:localchoices},
+$T=\max_{j\le3}\|b_j\|^2=O_N(d^{1/(N-1)})$.
+There is no corresponding restriction on Bob.
+
+Project $R(z)$ onto the orthonormal scalar functions $1,z/\sqrt v$
+in Gaussian mean square. Write $M_0,M_1$ for the resulting vector
+coefficients. The parity of the law gives
+\begin{align*}
+ M_0&=(1-v)R_{00}+\mathbb E(z^2)
+       (R_{20}/\sqrt2+R_{11}+R_{02}/\sqrt2)+O(v^2),\\
+ M_1&=\sqrt v(R_{10}+R_{01})+O(v^{3/2}).
+\end{align*}
+The expansions are uniform over all channels. On $|z|\le1$ the
+coherent-state series bounds every fixed Taylor remainder in norm,
+and Gaussian moments bound the tails. The reverse triangle inequality
+applied to $-b_1\otimes\bar c_0+a_0\otimes\bar f_1$ gives
+\[
+ \sqrt v\,|\sqrt{t_A}-\sqrt{t_B}|
+ \le\|M_1\|+O(\sqrt{vL}+v^{3/2}).
+\]
+In particular $v\sqrt{t_B}=O(v\sqrt T+\sqrt{vL}+v^2)$.
+Now project $M_0$ in Alice's environment orthogonally to $a_0$.
+The projected $R_{00}$ has norm $\sqrt{e_A(1-e_B)}$.
+In $R_{02}$ the term with $f_2$ disappears. The projected
+quadratic coefficient is therefore $O(\sqrt T+\sqrt{t_B}+\sqrt{e_B})$.
+Since $v\sqrt T+v^{3/2}=o(d)$, we get
+$\sqrt{e_A}\le\|M_0\|+o(\sqrt L)+o(d)$.
+Combining the two projections using Bessel's inequality gives
+\begin{equation}
+ e_A+v(\sqrt{t_A}-\sqrt{t_B})^2
+       \le (2+o(1))L+o(d^2).
+ \label{eq:mismatch}
+\end{equation}
+Here a product $o(d)\sqrt L$ is $o(L)+o(d^2)$.
+
+\emph{Contribution of the entangled input.}
+Let $Y_X(z)$ be the local qubit image of
+$D(z)|1\rangle\langle0|D(z)^\dagger$ at site $X$.
+In the mean of $Y_A(z)\otimes Y_B(\bar z)$ we can set $z=0$
+with norm error $O(v\sqrt T+v^{3/2})=o(d)$. To see this,
+expand both factors through degree two in $z,\bar z$.
+The linear terms average to zero. At Alice all coefficients
+through degree two are $O(\sqrt T)$, since their inputs are
+traceless matrices on numbers $0$ to $3$. Off-diagonal units
+obey the Frobenius estimate before \eqref{eq:purebound} and
+each diagonal unit maps within $O(\sqrt T)$ of $|0\rangle\langle0|$.
+The inputs have the stated Taylor bounds by
+$D(z)|1\rangle=(a^\dagger-\bar z)|z\rangle$.
+At zero displacement,
+\[
+ 2|\langle\Phi^+|Y_A(0)\otimes Y_B(0)|\Phi^+\rangle|
+ \le\sqrt{t_A t_B}+3\sqrt{e_Ae_B}.
+\]
+Indeed only the $10$ entry can exceed $\sqrt{e_X}$ in either
+factor. The $|22\rangle\langle00|$ term before displacement gives
+$o(1)$ after taking the mean and evaluating the witness, since
+Alice's off-diagonal image at zero is $O(\sqrt T)$ and the
+mean displacement changes it by $O(\sqrt v)$ in norm.
+The $|11\rangle\langle11|$ input is separable.
+Expanding the squeezed state as for \eqref{eq:purebound}, and
+using $q=d+O(d^2)$, $t_A=o(1)$ and
+$3q\sqrt{e_Ae_B}=O(dL+dv^2)=o(L)+o(d^2)$, therefore gives
+\[
+ F-\tfrac12\le d\sqrt{t_A t_B}-(1-o(1))L+o(d^2).
+\]
+Insert \eqref{eq:mismatch}. With $a=\sqrt{t_A}$ and
+$\kappa=1-o(1)$ the remaining maximization is
+\[
+ \sup_{b\ge0}\left[dab-\kappa v(a-b)^2/2\right]
+   =\left(d+\frac{d^2}{2\kappa v}\right)a^2.
+\]
+Since $v\sim p$, the upper bound becomes
+$(1+o(1))Dt_A/2-(1-o(1))e_A/2+o(d^2)$.
+Use the sharp bound on $t_A$ in Lemma~\ref{lem:localchoices}
+and optimize as in Theorem~\ref{th:fixedchoices}. This gives
+\eqref{eq:unequalsignal}.
+\end{proof}
+
+For the ideal diamond pair $p/d\to\infty$ by \eqref{eq:slope}
+and the estimate that follows it. Relative to $N$ choices at both
+sites, increasing just one detector to $N+1$ choices multiplies
+the leading excess by $2^{1/(N-2)}$. In particular three choices
+against four give $d^2$ in place of $d^2/2$. For a fixed total of
+at least six choices, equal counts or counts differing by one
+are optimal to leading order, since losing a choice on the smaller
+side worsens the power of $d$.

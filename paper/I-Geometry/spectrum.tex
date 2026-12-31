@@ -1,0 +1,290 @@
+\section{The largest logarithmic negativity at a fixed gap}
+\label{sec:capacity}
+
+Adding branches need not stop increasing the entanglement at the
+two-branch optimum. For one interval with a fixed basis and no
+transitions between branches, a sharp bound follows from the
+entire spectrum of the energy pairing. Let
+$\lambda_1\ge\lambda_2\ge\cdots$ be the singular values of the
+cross pairing of $\Sp_{A,p}$ with $\Sp_{B,p}$ in the energy norm.
+They are the eigenvalues of all blocks \eqref{eq:blocks} combined,
+counting each positive $|m|$ twice. Indeed the surface coefficients
+give an isometry on the minimum-energy representatives, and the
+orthogonal complement has zero exterior potential. In particular
+$\lambda_1=\kappa_p(s)$. For the noise multiplier $C\ge1$ of
+\eqref{eq:exclusion}, set
+\begin{equation}
+ \begin{gathered}
+ L_C(k)=\log_2\max\left(1,\frac{k}{C\sqrt{1-k^2}}\right),
+ \quad 0\le k<1,\\
+ E_N(\rho)=\log_2\|\rho^{T_B}\|_1 .
+ \end{gathered}
+ \label{eq:logneg}
+\end{equation}
+
+\begin{theorem}[Sharp bound over all branch counts]
+\label{thm:capacity}
+Consider one uninterrupted interval with fixed position branches,
+fixed density on each branch and no mixing of branches. Allow
+removable diagonal local phases. The interaction is Newtonian and
+the dephasing matrix in \eqref{eq:multiG} is $G=CW$.
+Within each laboratory all branch differences obey the support and
+moment conditions of Theorem~\ref{thm:balls}. For $s>2$,
+\begin{equation}
+ \boxed{\quad\sup E_N(\rho_{\rm out})=\sum_{j\ge1} L_C(\lambda_j).\quad}
+ \label{eq:capacity}
+\end{equation}
+The supremum permits arbitrary finite branch counts, durations,
+separable preparations with local references and smooth nonnegative
+branch densities of given positive mass in each laboratory. The sum
+has finitely many nonzero terms.
+
+For arbitrary inputs with trace-class partial transpose the same sum
+bounds $E_N(\rho_{\rm out})-E_N(\rho_{\rm in})$ from above.
+This upper bound also holds for $G=CW+E$ with $E\succeq0$ if
+all added local noise observables are diagonal in the same fixed
+branch basis.
+\end{theorem}
+
+Sperzel \cite[p.~15]{Sperzel} obtains the corresponding one-mode
+limit for a frozen Gaussian packet in the quadratic approximation.
+The issue here is whether arbitrary non-Gaussian inputs, many modes or
+a different number of branches can do better. A related Gaussian
+norm estimate appears in Holevo and Werner \cite[Eqs.~(4.42)--(4.46)]{mHW}.
+Their one-mode factor $\max(1,1/(2\gamma))$ has the form below with
+$\gamma=1/(2\alpha)$. We give a direct factorization on branch
+indices and a matching family of separable finite-grid inputs.
+
+\begin{proof}
+\emph{One mode.}
+Subtract a reference density in each laboratory, dropping the resulting
+local phases. Choose orthonormal energy bases of the two finite spans
+and take a real singular value decomposition of their cross pairing.
+For each paired direction let $k$ be its singular value and let $x,y$
+be branch coordinates in the two bases, multiplied by the square root
+of the hold time. The unconditional channel is an entrywise multiplier.
+After transposition on Bob's side at both input and output the factor
+for this direction is
+\begin{equation}
+ \begin{aligned}
+ &\exp\Big[-\frac C2\big((x-x')^2+(y-y')^2\\
+ &\qquad{}-2k(x-x')(y-y')\big)+ik(xy'-x'y)\Big].
+ \end{aligned}
+ \label{eq:modekernel}
+\end{equation}
+Unpaired coordinates give local noise. Set
+\[
+ \begin{gathered}
+ V=C\begin{pmatrix}1&-k\\-k&1\end{pmatrix},\\
+ z=V^{1/2}(x,y)^T,\qquad \alpha=k/\sqrt{\det V}.
+ \end{gathered}
+\]
+With $z\wedge z'=z_1 z'_2-z_2 z'_1$ the kernel is
+$B(z,z')=\exp(-|z-z'|^2/2+i\alpha z\wedge z')$.
+For $a,b>0$ define functions in $L^2(\bbR^2)$
+\[
+ \begin{gathered}
+ f_z(r)=\sqrt{\frac{a+b}{\pi}}\,
+ e^{-a|r-z|^2+i\alpha z\wedge r},\\
+ g_z(r)=\sqrt{\frac{a+b}{\pi}}\,
+ e^{-b|r-z|^2+i\alpha z\wedge r}.
+ \end{gathered}
+\]
+Completing the square about $(az+bz')/(a+b)$ gives
+\[
+ \begin{aligned}
+ &\int f_z(r)\overline{g_{z'}(r)}\,\dd^2r\\
+ &\quad=\exp\left[-\frac{ab+\alpha^2/4}{a+b}|z-z'|^2
+                 +i\alpha z\wedge z'\right].
+ \end{aligned}
+\]
+For $\alpha\le1$ take $a=b=(1+\sqrt{1-\alpha^2})/2$.
+For $\alpha>1$ take the two positive roots with
+$a+b=\alpha^2$ and $ab=\alpha^2/4$. The integral equals $B$ and
+\begin{equation}
+ \|f_z\|_2\|g_{z'}\|_2=\frac{a+b}{2\sqrt{ab}}=\max(1,\alpha).
+ \label{eq:factorcost}
+\end{equation}
+
+For branch index $i$ carrying coordinate $z_i$, send $\ket{i}$ to
+$\ket{i}\otimes f_{z_i}$ with the map $U_f$, and define $U_g$
+likewise. Entrywise multiplication of an operator $X$ by the kernel
+is exactly $\operatorname{tr}_{L^2}(U_f X U_g^\dagger)$.
+By trace-norm duality its norm is at most
+$\|U_f\|\|U_g\|\|X\|_1$, also with any reference system.
+The same proof uses multiplication by the vector-valued functions for
+a continuous spectral measure whenever the initial partial transpose
+is trace class. Nothing in this estimate assumes a Gaussian input.
+
+\emph{Upper bound.}
+Multiplying the costs over the modes gives an additive bound on the
+increase in $E_N$. The ordered singular values of a compression do
+not exceed those of the original pairing, by the min--max principle.
+The full cross operator is compact by \eqref{eq:blocks} and the
+exponential row estimate \eqref{eq:row}, even after inclusion of
+the angular multiplicities. Only values above $C/\sqrt{1+C^2}$
+contribute. For the allowed extra dephasing, average the local
+diagonal phase rotations with a common real Gaussian vector of
+covariance $tE$. The characteristic function gives the extra
+multiplier exactly. It commutes with the original multiplier.
+After partial transposition the rotations on Bob are conjugated,
+so the average remains contractive in trace norm.
+
+\emph{Attainment in the limit.}
+For a single contributing mode prepare the uniform product
+superposition over $x_r=hr$, $y_q=hq$, $0\le r,q<n$, with
+$kh^2=2\pi/n$. Test the partial transpose against the Hermitian
+unitary
+\[
+ U_{rq,ab}=n^{-1}\exp\left(2\pi i(rb-qa)/n\right).
+\]
+Unitarity follows from summing roots of unity. The trace pairing cancels
+the phase of \eqref{eq:modekernel}, so the trace norm is at least
+\begin{equation}
+ \frac1n\sum_{|r|,|q|<n}
+ (1-|r|/n)(1-|q|/n)
+ e^{-Ch^2(r^2+q^2-2krq)/2}.
+ \label{eq:gridwitness}
+\end{equation}
+Since $1/n=kh^2/(2\pi)$ and $nh\to\infty$, this Riemann sum tends
+to $k/\sqrt{\det V}$. The tails are dominated by a Gaussian with
+quadratic coefficient $C(1-k)/2$. For the finitely many contributing
+directions take tensor products of the grids and witnesses.
+
+To realize these grids by matter, first fix the finite grid sizes.
+Approximate the corresponding singular profiles by finite harmonic
+expansions on smooth interior layers as in the proof of
+Theorem~\ref{thm:balls}. All entries of the finite channel vary
+continuously with their energy pairings. Within each laboratory add the
+required finite linear combinations to a common radial density of the
+prescribed mass. Take a common scale $\epsilon>0$ small enough for all
+densities to remain nonnegative, using the same radial layer for the
+background and the perturbations. A duration $\epsilon^{-2}$ restores
+the target exponents. The reference density contributes only removable
+local phases. This proves sharpness by first choosing a sufficiently
+large finite grid and then sufficiently accurate smooth approximations.
+\end{proof}
+
+The order of optimization matters. No bound on duration, number of
+branches or spatial complexity is imposed in the lower construction.
+An upper bound on the unconditional trace norm does not bound the same
+quantity on an arbitrarily rare selected subensemble. Changes of basis
+between uses require a separate argument such as \eqref{eq:accumulatedN}.
+
+\paragraph{Continuous wave functions.}
+The same sharp upper bound applies to continuous branch labels.
+More precisely, take separable local spaces $L^2(X_a,\mu_a)$ and
+measurable maps $f_a:X_a\to\Sp_{a,p}$ giving finite-energy density
+changes almost everywhere. Include local references by tensoring
+identities. The kernel multiplying the input is the phase difference
+of $t\langle f_A(x),f_B(y)\rangle_G$ between ket and bra, times
+\[
+ \exp\left[-\frac{Ct}{2}
+ \big\|f_A(x)+f_B(y)-f_A(x')-f_B(y')\big\|_G^2\right].
+\]
+This defines a channel even for unbounded coordinate ranges. For
+example, attach to each ket a normalized coherent state of amplitude
+$\sqrt{Ct}(f_A(x)+f_B(y))$ in the complexified energy space's
+bosonic Fock space, apply the diagonal phase and trace out the
+coherent state. Real amplitudes give exactly the displayed overlap.
+
+Approximate each map almost everywhere in the energy norm by simple
+functions of finite range, possible by separability. The finite
+ranges give finite branch channels with arbitrary degeneracies,
+covered by the upper-bound proof. The isometries just described
+converge strongly by dominated convergence, so the outputs converge
+in trace norm, first on finite-rank inputs and then by density.
+Partial transpose is an isometry on Hilbert--Schmidt operators.
+Consequently the transposed outputs converge in Hilbert--Schmidt
+norm, and their trace norms are lower semicontinuous in this
+topology by testing against finite-rank contractions. This proves
+\eqref{eq:capacity} as an upper bound whenever the input has
+trace-class partial transpose, including all separable states.
+The argument avoids assuming continuity of partial transpose in
+the trace norm in infinite dimension.
+
+For continuous labels on an interval and freely chosen profiles,
+disjoint subintervals supporting orthogonal smooth wave packets can
+encode every finite grid above. Use a constant density profile on
+each occupied subinterval and interpolate by convex mixtures between
+them. This preserves mass, moment constraints and nonnegativity.
+Thus allowing continuous wave functions leaves the supremum
+unchanged. A specified body moving on a prescribed path may explore
+only a small subset of these density profiles.
+
+\subsection{An explicit finite-branch guarantee}
+
+A modification of the lower construction gives an error estimate
+without taking a limit. Use the same grid and unitary, now with local
+amplitudes $v_j=\sqrt{2/(n+1)}\,\sin(\pi(j+1)/(n+1))$ on
+$j=0,\ldots,n-1$, extended by zero to all integers. Denote the
+autocorrelations by $c_r=\sum_j v_jv_{j+r}$. Then
+\begin{equation}
+ \|\rho^{T_B}\|_1\ge
+ \alpha\left[1-\frac{nk(1-\cos(\pi/(n+1)))}{\pi C(1-k^2)}\right]_+ .
+ \label{eq:fingrid}
+\end{equation}
+Indeed, $0\le c_r\le1$ and $c_1=\cos(\pi/(n+1))$ by the
+sine addition formula. The triangle inequality for successive
+unit shifts gives $1-c_r\le r^2(1-c_1)$. The witness becomes
+\[
+ \frac1n\sum_{m\in\mathbb Z^2}c_{m_1}c_{m_2}\exp(-\pi m^T A m),
+ \qquad A=V/(nk).
+\]
+For $Z(A)=\sum_{m\in\mathbb Z^2}\exp(-\pi m^T A m)$, Poisson
+summation gives $Z(A)=Z(A^{-1})/\sqrt{\det A}\ge n\alpha$.
+Under its normalized weights,
+$\mathbb E|m|^2\le\operatorname{tr}(A^{-1})/(2\pi)
+=nk/(\pi C(1-k^2))$. This follows by differentiating
+$\ln Z(A+tI)$ at $t=0$, since $Z((A+tI)^{-1})$ is increasing.
+Using $c_rc_q\ge 1-(r^2+q^2)(1-c_1)$ proves \eqref{eq:fingrid}.
+For example $k=0.8$, $C=1$, $n=64$ guarantee ordinary negativity
+above $0.13$, using $1-\cos x\le x^2/2$ and $\pi<22/7$.
+This value of $k$ is possible at sufficiently small positive gaps by
+Theorem~\ref{thm:balls} and continuous variation of one profile
+towards an orthogonal direction. The example uses rearrangements
+of mass and imposes no rigid-translation constraint.
+
+\subsection{Which angular modes can contribute?}
+\label{sec:angular}
+
+Write $\eta=\operatorname{arcosh}(s/2)$ and $u=e^{-\eta}$.
+By \eqref{eq:allm} the second eigenvalue before any compression is
+$u^3$. For $s\ge 2\cosh(\ln 2/6)\simeq2.013361$ we have $u^3\le1/\sqrt2$.
+Interlacing leaves at most one contributing direction for every
+$C\ge1$. Thus \eqref{eq:capacity} reduces to
+$L_C(\kappa_p(s))$. At $s=2.035$, $C=1$ and fixed mass, the supremum
+of the ordinary negativity lies between $0.00458666$ and $0.00458669$
+by Table~\ref{tab:samples}. At the same separation fixed first moments
+make the bound zero. These statements apply to arbitrarily many
+branches. Section~2 of Paper~II uses the $|m|=1$ sector at a much smaller
+positive gap to construct a CHSH violation with just two paths in
+one laboratory and three in the other.
+
+At the other extreme the bound diverges as the gap closes. For fixed
+$p,C$ its leading term satisfies
+\begin{equation}
+ \lim_{s\downarrow2}(s-2)\sum_j L_C(\lambda_j)
+   =\frac12\int_0^{\frac12\ln(1+C^{-2})}
+                 x L_C(e^{-x})\,\dd x >0 .
+ \label{eq:smallgap}
+\end{equation}
+Indeed, by interlacing the compression changes the sum by at most
+$p^2 L_C(u)=O(|\ln\eta|)$. For the full spectrum multiply the sum by
+$\eta^2$ and use the midpoint grid $x=(2\ell+1)\eta$. The integrand
+extends continuously by zero at the origin and vanishes beyond the
+displayed endpoint. Finally $s-2\sim\eta^2$. In particular a
+dimension-independent constant for all positive gaps cannot follow
+from the DP generator alone.
+
+For $C=1$ the constant in \eqref{eq:smallgap} is
+$\zeta(3)/(128\ln 2)$. In fact, with $t=e^{2x}-1$, integration by
+parts gives $J/(32\ln2)$, where $J=\int_0^1 \ln^2(1+t)\,\dd t/t$.
+Put $A=\int_0^1\ln^2(1-t)\,\dd t/t=2\zeta(3)$ by expanding
+$1/(1-y)$ after $y=1-t$. The sum of the squares of $\ln(1-t^2)$
+and $\ln((1-t)/(1+t))$ integrates against $\dd t/t$ to $2(A+J)$.
+The first integral is $A/2$. In the second put $y=(1-t)/(1+t)$
+to obtain $2\int_0^1\ln^2y\,\dd y/(1-y^2)=7\zeta(3)/2$.
+Hence $J=\zeta(3)/4$, as asserted.
+
+\input{clock}

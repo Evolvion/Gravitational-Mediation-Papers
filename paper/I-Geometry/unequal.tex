@@ -1,0 +1,180 @@
+\section{Unequal balls and the half-space limit}\label{sec:unequal}
+
+Let $a\le b$ be the radii, $D>a+b$ the centre distance and
+$g=(D-a-b)/a$ the gap in units of the smaller radius. As the ratio
+$b/a$ grows from one to infinity, how much can the critical gap
+increase? The unrestricted problem permits changes in total mass.
+We solve the constrained problem by removing one direction from
+each ball's multipole space and then taking the large-radius limit.
+
+\begin{theorem}[Fixed mass in unequal balls]\label{thm:unequal}
+Suppose the mass in each laboratory agrees across branches, with
+no first-moment condition. At every ratio $r=b/a\ge1$ there is a
+unique critical gap $g_*(r)$ for the DP benchmark. At and above it
+the largest overlap is at most $1/\sqrt2$. Below it some smooth
+nonnegative profiles give entanglement. The function $g_*$ is
+nondecreasing, and
+\begin{equation}\label{eq:plane}
+ \begin{gathered}
+  .06023238095<g_*(\infty)<.06023238096,\\
+ \kappa_1\bigl(2+2g_*(\infty)\bigr)=\tfrac12 .
+ \end{gathered}
+\end{equation}
+Here $g_*(\infty)$ is the limiting gap for a ball facing a half-space.
+\end{theorem}
+
+\begin{table}[htbp]\centering
+\caption{Critical DP gaps at fixed mass. Each entry is a strict lower
+bound on $(D-a-b)/a$ at the crossing. Adding $10^{-11}$ gives a
+strict upper bound.}
+\label{tab:unequal}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cr@{}}
+\toprule
+Radius ratio $b/a$ & Lower bound on $g_*$\\
+\midrule
+$1$      & .03582432986\\
+$2$      & .04657842254\\
+$5$      & .05449082254\\
+$20$     & .05871375508\\
+$\infty$ & .06023238095\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Two different changes of coordinates}
+
+Put $z=a/D$ and $w=b/D$. The angular reduction in
+Section~\ref{sec:balls} still makes the axial block dominant.
+A unit-energy layer requires the charge factors $\sqrt a,\sqrt b$,
+and the solid harmonics scale as $a^i,b^j$. Thus the largest overlap
+with moment order $p$ is the operator norm of the matrix
+\begin{equation}\label{eq:rect}
+ K_{ij}=\binom{i+j}{i}z^{i+1/2} w^{j+1/2},\qquad i,j\ge p .
+\end{equation}
+Finite lists and interior radial layers give the same approximation
+by positive matter as before for $p\ge1$. Since $z+w<1$, the sum of
+entries with $i+j=n$ is at most $\sqrt{zw}(z+w)^n$.
+The operator is compact and continuous in norm. At fixed radii
+each entry decreases strictly with $D$. Testing a nonnegative
+maximizing singular pair for the larger $D$ proves strict decrease
+of the norm. It tends to zero at infinity. At fixed gap the larger
+ball contains a ball of radius $a$ tangent to its facing plane.
+The equal-ball contact limit and energy Cauchy--Schwarz therefore give
+limit one as $g\downarrow0$. This proves existence and uniqueness
+of the crossing. Enlarging the second ball tangent to the same plane
+nests the admissible sets, proving monotonicity in $r$.
+
+To evaluate the norm, first restore both monopoles by taking $p=0$.
+In Hardy coordinates the map from the larger ball to the smaller is
+\[
+ (K F)(t)=\frac{\sqrt{zw}}{1-zt}\,
+             F\left(\frac{w}{1-zt}\right).
+\]
+Define $\xi>0$ and $\mathcal R$ by
+\[
+ \begin{gathered}
+ \cosh\xi=\frac{D^2-a^2-b^2}{2ab},\\
+ \mathcal R=\sqrt{(D^2-a^2-b^2)^2-4a^2b^2},
+ \end{gathered}
+\]
+and set
+\[
+ \begin{gathered}
+ u=\frac{2aD}{D^2+a^2-b^2+\mathcal R},\\
+ v=\frac{2bD}{D^2+b^2-a^2+\mathcal R},\qquad d=\sqrt{uv}.
+ \end{gathered}
+\]
+These numbers belong to $(0,1)$, with $u=z/(1-wv)$,
+$v=w/(1-zu)$ and $d=e^{-\xi/2}$. Let $U_u,U_v$ be the two
+unitary involutions of \eqref{eq:mobius} with these parameters.
+Substituting the two identities for $u,v$ gives
+\begin{equation}\label{eq:rectdiag}
+ K U_v(t^n)=d^{2n+1} U_u(t^n),\qquad n\ge0 .
+\end{equation}
+In particular, \emph{if the mass is allowed to change}, the norm is
+$d$. The unrestricted exclusion condition reads
+\begin{equation}\label{eq:unrestricted}
+ d\le1/\sqrt2 \quad\Longleftrightarrow\quad
+ D^2\ge a^2+b^2+\tfrac52 ab .
+\end{equation}
+For equal radii this gives $s\ge3/\sqrt2$. A closed laboratory
+conserving its mass requires the compression below.
+
+\subsection{Removing both monopoles}
+
+Let $\kappa$ denote the norm in \eqref{eq:rect} with $p=1$.
+For a trial value $d^3<\lambda<d$ set
+\[
+ \begin{gathered}
+ H_n=\begin{pmatrix}\lambda&-d^{2n+1}\\-d^{2n+1}&\lambda\end{pmatrix},\\
+ T_n=\operatorname{diag}(u^n,v^n),\qquad
+ B=\sum_{n\ge1} T_n H_n^{-1}T_n .
+ \end{gathered}
+\]
+Then
+\begin{equation}\label{eq:rectsign}
+ \operatorname{sgn}(\kappa-\lambda)
+   =\operatorname{sgn}\det(H_0^{-1}+B).
+\end{equation}
+Indeed take real singular coordinates $X_n=(x_n,y_n)^T$ in
+\eqref{eq:rectdiag}. Vanishing of the original constant coefficients
+on the two sides gives $X_0=-\sum_{n\ge1}T_n X_n$.
+The symmetric operator with the compressed coupling and its transpose
+as off-diagonal blocks has largest eigenvalue $\kappa$. Its comparison
+with $\lambda$ asks whether $\sum_n X_n^T H_n X_n$ can be negative.
+
+Since $H_n\succeq(\lambda-d^3)I$ for $n\ge1$, the matrix $B$ is
+finite and positive definite. At fixed $X_0$ the minimum tail cost is
+$X_0^T B^{-1}X_0$. The choice $X_n=-H_n^{-1}T_n B^{-1}X_0$ is
+feasible and its cross term with every feasible variation vanishes.
+Thus it suffices to test $H_0+B^{-1}$, which is positive in the
+direction $(1,-1)^T$. Its determinant is
+\[
+ \det(H_0+B^{-1})=\frac{\det H_0}{\det B}\det(H_0^{-1}+B).
+\]
+The factor $\det H_0$ is negative. Equality gives a nonzero null
+vector, and compactness rules out an unattained positive norm.
+This proves \eqref{eq:rectsign}.
+
+\subsection{A ball facing a plane}
+
+Take $a=1$, $D=1+b+g$ with $g>0$ fixed. The nested balls exhaust
+the open half-space beyond the facing plane. Every compactly supported
+neutral measure in its closure can first be translated slightly inward,
+preserving neutrality and converging in energy by Fourier dominated
+convergence. Hence the limit of the norms is the half-space supremum
+over these measures and their energy closure.
+
+As $b\to\infty$ we have $v\to1$ and $u\to u_\infty$ with
+$u_\infty+u_\infty^{-1}=2(1+g)$, $0<u_\infty<1$.
+In $H_0^{-1}+B$ the second diagonal entry diverges to $+\infty$,
+since its positive tail dominates $\sum_{n\ge1}v^{2n}/\lambda$.
+The off-diagonal entry stays bounded, and the first diagonal entry
+tends to
+\begin{equation}\label{eq:planelimit}
+ \lambda\sum_{n\ge0}
+    \frac{u_\infty^{2n}}{\lambda^2-u_\infty^{2n+1}} .
+\end{equation}
+These limits use geometric majorants on compact subintervals of
+$u_\infty^{3/2}<\lambda<\sqrt{u_\infty}$. By separating the $n=0$
+term and using Lemma~\ref{lem:sign}, the sign of \eqref{eq:planelimit}
+is the sign of $\kappa_1(2+2g)-\lambda^2$. At $\lambda=1/\sqrt2$
+the two endpoints in \eqref{eq:plane} lie strictly inside this spectral
+window. The determinant eventually has opposite signs on any sufficiently
+close pair of points bracketing the unique equal-ball root at trial
+value $1/2$. This gives the limit of the crossings. Varying $\lambda$
+slightly at each such point also gives a strict comparison for the
+limiting norm, with equality at the root by the same sign test.
+
+The entries in Table~\ref{tab:unequal} use the directed integer
+interval test in \texttt{probe.py}. For finite $r$ the diagonal
+summands of $H_0^{-1}+B$ have numerators $\lambda u^{2n}$ and
+$\lambda v^{2n}$ and the mixed term has numerator $d^{4n+1}$,
+all over $\lambda^2-d^{4n+2}$. After the first term the denominators
+are positive and increasing. Bound the three tails by geometric sums
+of ratios $u^2,v^2,d^4$, respectively. At each finite pair of
+endpoints the test verifies $d^3<\lambda<d$ and brackets the positive
+and negative determinant signs. At infinity it uses \eqref{eq:series}
+at $s=2+2g$ and trial value $1/2$. The endpoint signs and strict
+monotonicity complete the proof of Theorem~\ref{thm:unequal}.

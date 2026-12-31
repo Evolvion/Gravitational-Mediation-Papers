@@ -1,0 +1,289 @@
+\section{How much of one pair can a detector recover?}
+\label{sec:transfer}
+
+The three-choice theorem gives a positive signal. To quantify its
+size, consider one canonical mode at each site. This section uses
+only the following two-mode state, independently of any field model.
+Call a centered Gaussian pair \emph{matched} if, after local phase
+choices, its moments satisfy
+\begin{equation}
+ \begin{gathered}
+ \av{a^\dagger a}=\av{b^\dagger b}=p,\quad
+ \av{ab}=m=p+d,\quad 0<d<1/2,\\
+ \av{aa}=\overline{\av{bb}}=l,\qquad
+ \av{a^\dagger b}=n=\bar l .
+ \end{gathered}
+ \label{eq:moments}
+\end{equation}
+Thus $|l|=|n|\le p$ by Cauchy--Schwarz. Here $d$ is the margin
+in \eqref{eq:linear-d} for the annihilation operators themselves.
+We state the small-margin hypotheses separately for each result.
+The finite bounds require no such limit.
+
+\subsection{A separable state close to the signal}
+
+\begin{lemma}[Common displacement noise]\label{lem:near}
+Set $q=d/(1-d)$. Write the two-mode squeezed vacuum as
+$|\psi_q\rangle=\sqrt{1-q^2}\sum_{k\ge0}q^k|kk\rangle$.
+There is a mixture $\mathcal D$ of product displacements such that
+\begin{equation}
+ \begin{gathered}
+ \rho=\mathcal D(|\psi_q\rangle\langle\psi_q|),\qquad
+ \sigma=\mathcal D(|00\rangle\langle00|),\\
+ \operatorname{Fid}(\rho,\sigma)\ge 1-q^2 ,
+ \end{gathered}
+ \label{eq:null-pair}
+\end{equation}
+where $\rho$ is the matched pair, $\sigma$ is separable and
+$\operatorname{Fid}$ denotes squared fidelity. With one controlled displacement per site, inaccessible output modes
+and deterministic local decoders, the optimal Bell fidelity for
+$\rho$ cannot exceed the optimum for $|\psi_q\rangle$ under the same
+branch and displacement constraints. This last assertion holds for
+\emph{any} mixture of product displacements, including non-Gaussian
+ones.
+\end{lemma}
+\begin{proof}
+Write $D_2(l)=\left(\begin{smallmatrix}\Re l&\Im l\\
+ \Im l&-\Re l\end{smallmatrix}\right)$.
+The diagonal blocks of $V^\Gamma$ are $(p+1/2)I+D_2(l)$ and
+the off-diagonal blocks are $mI+D_2(\bar n)$. The orthogonal
+change to normalized sums and differences gives
+\begin{equation}
+ V_+\oplus vI,\quad V_+=(1/2+2p+d)I+2D_2(l),\quad v=1/2-d .
+ \label{eq:blocks}
+\end{equation}
+Under the \emph{combined} momentum reversal and change of coordinates
+the physical symplectic form becomes
+$\left(\begin{smallmatrix}0&J\\J&0\end{smallmatrix}\right)$,
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+The Schur complement of $vI$ in the physical uncertainty relation
+therefore gives $V_+\succeq I/(4v)$. Replacing $V_+$ by $I/(4v)$
+and undoing the changes gives the covariance of $|\psi_q\rangle$,
+since $v=(1-q)/(2(1+q))$. The positive remainder is the covariance
+of a classical centered Gaussian displacement, possibly singular
+and correlated across sites. This proves the representation
+by multiplication of characteristic functions.
+
+Applying the same channel to the vacuum gives $\sigma$. Keeping
+the displacement label coherently in a purification preserves the
+overlap $\sqrt{1-q^2}$, proving \eqref{eq:null-pair}. This is
+the symmetric Gaussian displacement construction of \cite{Giedke}.
+The same fidelity value appears in \cite[Eq.~(4.12)]{Marian}.
+We need no optimization over separable states.
+
+For the detector bound use the Weyl relation
+\[
+ D(\alpha_j)D(z)=
+ \ee^{\alpha_j\bar z-\bar\alpha_j z}D(z)D(\alpha_j).
+\]
+A displacement of the input therefore acts only as a diagonal
+phase on the control labels and a unitary on the discarded mode.
+For each fixed pair of displacement values absorb the two phase
+gates into the local decoders. This neither adds branches nor
+changes their probabilities or amplitudes. Each term in the
+average has fidelity bounded by the optimum on $|\psi_q\rangle$.
+No displacement value needs to be available to the actual decoder.
+\end{proof}
+
+\paragraph{Direct access to each mode.}
+As a benchmark use the local number-selective reset to a qubit,
+\begin{equation}
+ E_0=|0\rangle_q\langle0|+|1\rangle_q\langle1|,\qquad
+ E_j=|0\rangle_q\langle j|\quad(j\ge2).
+ \label{eq:reset}
+\end{equation}
+It preserves the vacuum--one-photon coherence and sends higher
+levels to zero, with no flag. For the matched pair its excess obeys
+\begin{equation}
+ F_{\Phi^+}-\tfrac12\ \ge\
+ \frac{d}{(1-d)^2(1+2m-d)}-\frac{15}{2}m^3 .
+ \label{eq:gap}
+\end{equation}
+Appendix~\ref{app:reset} derives this bound by evaluating one
+matrix element and bounding the reset penalty. It gives at least
+$d-o(d)$ whenever $m^3=o(d)$ as $d\downarrow0$. A controlled displacement alone
+leaves the mode inaccessible, so the next question is how much
+of this signal its control register can retain.
+
+\subsection{A sharp bound at fixed squared displacement}
+
+At each site use one controlled $D(\alpha_j)$, with branch
+probabilities $w_j$ in an independent local probe. After discarding
+the mode, allow any deterministic local decoding of the probe and
+its local ancillas into one qubit. There is no communication or
+conditioning. Bound the centered squared displacement at each site by
+\begin{equation}
+ \sum_j w_j|\alpha_j-\mu|^2\le S,\qquad \mu=\sum_j w_j\alpha_j .
+ \label{eq:spread}
+\end{equation}
+The dimensionless $S$ measures the spread of displacements.
+Apparatus energy and decoder complexity are unconstrained.
+The number of branches is finite but may grow as $d$ decreases.
+
+\begin{theorem}[Recoverable fraction]\label{th:budget}
+For any fixed $S\ge0$ and matched pairs with $d\downarrow0$ and
+$m^3=o(d)$, the optimal excess satisfies
+\begin{equation}
+ \boxed{\displaystyle
+ \sup\big(F_{\Phi^+}-\tfrac12\big)=\frac{S}{1+S}\,d+o(d).}
+ \label{eq:eff-budget}
+\end{equation}
+\end{theorem}
+\begin{proof}
+First we bound the transfer from one photon to a qubit. We then
+construct a register whose decoder attains the bound to leading order.
+
+\paragraph{Limitation from the discarded mode.}
+Factor out the common displacement $D(\mu)$ and absorb branch
+phases into the decoder, so that $\mu=0$. Purify the local probe
+and implement its decoder isometrically. Write $V_k$ for the
+resulting joint unit vector on input $|k\rangle$, including the
+discarded mode and environments. With $P_i$ the output qubit
+projectors in any basis put $e=\|P_1 V_0\|^2$ and $t=\|P_1 V_1\|^2$.
+Branch orthogonality and $D^\dagger aD=a+\alpha$ give
+\[
+ \langle V_0,aV_1\rangle=1,\qquad
+ \|a^\dagger V_0\|^2=\|aV_1\|^2=1+\sum_j w_j|\alpha_j|^2.
+\]
+The decoder acts only on the probe side. Since $a$ commutes with
+$P_0,P_1$, Cauchy--Schwarz on the two components yields
+\[
+ \begin{aligned}
+ 1&\le \|a^\dagger V_0\|\|P_0V_1\|+\|P_1V_0\|\|aV_1\|\\
+ &\le\sqrt{1+S}\,(\sqrt{1-t}+\sqrt e).
+ \end{aligned}
+\]
+Hence $t\le S/(1+S)+o(1)$ whenever $e\to0$.
+
+By Lemma~\ref{lem:near} we may prove the upper bound on the pure
+state $|\psi_q\rangle$. Rotate the qubits by conjugate unitaries
+preserving $\Phi^+$ so that Alice's vacuum output is diagonal and
+$e_A\le1/2$. Write $e=e_A+e_B$ and let $t_{k,X}$ be the probability
+of output one at site $X$ on number state $|k\rangle$. Thus
+$t_{0,X}=e_X$. The vacuum excess is
+$-e/2+e_Ae_B\le-e/6$ since $e_B\le1$. The pure input is at
+trace distance $q$ from vacuum. For fidelity at least $1/2$
+we thus need $e=O(q)$, independently of the register sizes.
+
+We record a useful inequality for the later branch bounds.
+For the local channel $\Phi_X$ put $Y=\Phi_X(|k\rangle\langle j|)$,
+$k\ne j$. The trace vanishes, so both diagonals have magnitude at most
+$\sqrt{t_{k,X}t_{j,X}}$. Cauchy--Schwarz on the two qubit components
+bounds the squared off-diagonals by $t_{k,X}(1-t_{j,X})$ and
+$t_{j,X}(1-t_{k,X})$. Thus $\|Y\|_F^2\le t_{k,X}+t_{j,X}$.
+The Bell overlap of $Y_A\otimes Y_B$ is bounded in modulus by
+$\|Y_A\|_F\|Y_B\|_F/2$ by the transpose formula.
+Define $B_k=\sqrt{(t_{k,A}+e_A)(t_{k,B}+e_B)}$. Expanding
+$|\psi_q\rangle\langle\psi_q|$ through degree two now gives
+\begin{equation}
+ F_{\Phi^+}-\tfrac12\le
+ (1-q^2)\left[-e/2+e_Ae_B+qB_1+q^2B_2\right]+O(q^3).
+ \label{eq:purebound}
+\end{equation}
+Indeed the $|11\rangle\langle11|$ term is a product input and has
+nonpositive excess. All terms with $k+j\ge3$ have total absolute
+weight $O(q^3)$. For the spread bound, $B_1\le S/(1+S)+o(1)$
+by the discarded-mode inequality, and $B_2\le2$. Since
+$q=d+O(d^2)$ this proves the upper bound.
+
+\paragraph{Recovery from the register alone.}
+For $S>0$ first take a continuous register with probability law
+$\gamma(\dd^2\alpha)=\exp(-|\alpha|^2/S)\dd^2\alpha/(\pi S)$.
+The controlled isometry is $f\mapsto[\alpha\mapsto D(\alpha)f]$
+in $L^2(\gamma)$ with values in the mode space. Tracing the
+register adds classical displacement noise to the mode. The same
+mode channel is pure loss of transmissivity $u=1/(1+S)$ followed
+by quantum-limited amplification of gain $1/u$
+\cite[Cor.~5]{Noh}. Indeed both maps multiply the Weyl
+characteristic function by $\exp(-S|z|^2)$ at argument $z$.
+In this second dilation, built with two vacuum ancillas, the
+unused output of the first beam splitter receives pure loss of
+transmissivity $1-u$ from the input, up to a local phase.
+
+The register can reproduce that port. To see the dilation
+uniqueness argument directly, take partial matrix elements of
+either isometry against arbitrary output mode vectors. The
+resulting environment vectors, indexed by input and output
+vectors, have identical Gram matrices because the reduced mode
+channels agree. Their closed spans are therefore isometric, with
+corresponding vectors identified. Use this isometry on the
+register support and discard the second environment. On the
+orthogonal complement output any fixed state. This defines a
+local channel and requires no later access to the mode.
+
+For a finite register partition the plane into cells $C_j$ of
+positive weight $w_j=\gamma(C_j)$. Use branch amplitudes
+$\sqrt{w_j}$ and displacements $\alpha_j=\mathbb E[\alpha\mid C_j]$.
+Conditional Jensen gives \eqref{eq:spread}. Embed each branch
+as $\mathbf1_{C_j}/\sqrt{w_j}$ in $L^2(\gamma)$. Shrink the cell
+diameters on expanding disks and use one tail cell. Strong
+continuity of $D$ and dominated convergence give strong convergence
+of the embedded isometries, hence trace-norm convergence on each
+fixed pair input by finite-rank approximation. At each $d$ choose
+finite partitions with output error at most $d^2$.
+
+The recovered pair has, before this approximation, all the
+normally ordered moments in \eqref{eq:moments} scaled by $1-u$.
+Applying \eqref{eq:reset} locally to the recovered modes gives
+at least $(1-u)d-o(d)$ by \eqref{eq:gap}. The composite decoder
+is a channel from the finite register to a qubit. For $S=0$
+the constant output suffices.
+\end{proof}
+
+Thus $S=1$ recovers half the leading signal.
+Mode by mode the same construction can approximate any fixed
+finite-mode input in trace norm as $S$ and the register sizes grow.
+Indeed pure loss tends strongly to the identity on fixed number
+states as $1-u\to1$, and finite-rank approximation gives the
+claim for states. This asserts neither a uniform branch count
+at unbounded energy nor single-copy qubit distillation of every
+non-Gaussian NPT state.
+
+\subsection{How many independent pairs must a test consume?}
+\label{sec:trials}
+
+\begin{theorem}[Testing against separability]\label{th:trials}
+Consider $N$ independent copies of one matched pair. Require
+false-positive probability at most $\alpha$ for every input
+separable across the two laboratories and miss probability at
+most $\beta$ on $\rho^{\otimes N}$, with $\alpha,\beta>0$ and
+$\alpha+\beta<1$. Every test, including a collective quantum
+measurement, requires
+\begin{equation}
+ (1-q^2)^N\le
+ \big(\sqrt{\alpha(1-\beta)}+\sqrt{\beta(1-\alpha)}\big)^2.
+ \label{eq:trial-lower}
+\end{equation}
+If deterministic local processing on each copy guarantees
+$F_{\Phi^+}-1/2\ge G>0$, then local Pauli measurements and
+classical comparison suffice whenever
+\begin{equation}
+ N\ge \frac{9}{2G^2}\log\frac{1}{\min(\alpha,\beta)}.
+ \label{eq:trial-upper}
+\end{equation}
+For fixed errors and $m^3=o(d)$ the optimal count thus has order
+$\Theta(d^{-2})$ as $d\downarrow0$.
+\end{theorem}
+\begin{proof}
+Use the particular separable null $\sigma^{\otimes N}$ of
+Lemma~\ref{lem:near}. The two product purifications have overlap
+$(1-q^2)^{N/2}$. Splitting their inner product by the two test
+effects and applying Cauchy--Schwarz bounds its modulus by
+$\sqrt{a(1-b)}+\sqrt{b(1-a)}$, where $a,b$ are the actual
+errors. This expression increases in each error for $a+b<1$.
+Squaring proves \eqref{eq:trial-lower}.
+
+On each trial choose $XX,-YY,ZZ$ uniformly and independently,
+and record one for a positive signed product and zero otherwise.
+By \eqref{eq:settings} the success probability is $(1+2F_{\Phi^+})/3$.
+It is at least $2/3+2G/3$ on the alternative. Under the null
+it is at most $2/3$, even conditional on earlier local outcomes,
+since local measurements preserve separability of the remaining
+systems. Reject the null at empirical frequency at least
+$2/3+G/3$. The count under the null is stochastically dominated
+by a binomial count of parameter $2/3$ by sampling each conditional
+indicator with a fresh uniform variate. Hoeffding's inequality
+\cite{Hoeffding} therefore bounds each error by
+$\exp(-2NG^2/9)$. Finally $-\log(1-q^2)\sim d^2$ and the
+reset bound \eqref{eq:gap} gives $G\sim d$.
+\end{proof}

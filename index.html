@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three preprints · Gravitational Mediation</title>
+<link rel="stylesheet" href="guide/main.css">
+<script defer src="guide/main.js"></script>
+</head>
+<body class="front"><a href="#main" class="skip">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html">Gravitational Mediation</a>
+<nav aria-label="Series"><a href="index.html#papers">Papers</a>
+<a href="lean.html">Lean proofs</a>
+<a href="index.html#checks">Reproduce</a></nav></div></header>
+<main id="main">
+<section class="hero">
+<div><p class="eyebrow">Three preprints <span>·</span> 30 December 2026</p>
+<h1>Gravitational<br>mediation</h1>
+<p class="author"><a href="mailto:jan.vorel@evolvion.com">Jan Vorel</a></p></div>
+<div class="intro"><p class="lead">What can two laboratories learn about a shared interaction from the correlations it leaves behind?</p>
+<p>The answer depends on how the masses move, what each laboratory can store, and which measurements it can make. Each paper specifies its own experiment.</p>
+<a href="#papers">Browse the papers ↓</a></div>
+</section>
+<section id="papers"><div class="section-head"><h2>The papers</h2><p>Each PDF includes its references and any appendices.</p></div>
+<div class="works"><article class="work" id="book-I">
+<p class="eyebrow">Paper I <span>·</span> Geometry</p>
+<h3><a href="paper-i.html">Sharp entanglement bounds for gravitational mediation in two balls</a></h3>
+<p>At a gap of 3% of a radius, the model rules out two centred orientations at either site. Three per site can suffice when first moments may change.</p>
+<div class="actions"><a href="paper-i.html">Read with contents</a>
+<a href="Gravitational-Mediation-I.pdf">PDF · 22 pp.</a></div>
+<a class="result" href="lean.html#Mediation.Harmonic.three_percent">The 3% threshold comparison ↗</a></article><article class="work" id="book-II">
+<p class="eyebrow">Paper II <span>·</span> Bell tests</p>
+<h3><a href="paper-ii.html">Bell tests with two and many paths in gravitational dephasing models</a></h3>
+<p>The one-pair bound survives local filtering. Two stored pairs with a joint flag can exceed the CHSH limit even when every failed attempt counts.</p>
+<div class="actions"><a href="paper-ii.html">Read with contents</a>
+<a href="Gravitational-Mediation-II.pdf">PDF · 67 pp.</a></div>
+<a class="result" href="lean.html#Mediation.Overlap.physical_iff">The raw overlap threshold ↗</a></article><article class="work" id="book-III">
+<p class="eyebrow">Paper III <span>·</span> Field probes</p>
+<h3><a href="paper-iii.html">Extracting entanglement from a shared field with three coherent choices</a></h3>
+<p>Binary control at either site leaves the probes separable. Three coherent choices can give positive Bell-fidelity excess under a condition on the field moments.</p>
+<div class="actions"><a href="paper-iii.html">Read with contents</a>
+<a href="Gravitational-Mediation-III.pdf">PDF · 36 pp.</a></div>
+<a class="result" href="lean.html#Mediation.Field.field_obstruction">The binary-control obstruction ↗</a></article></div></section>
+<section class="models"><div class="section-head"><h2>Reading the results</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Experiment</th><th>Inputs and operations</th><th>Conditioning and test</th></tr></thead>
+<tbody><tr><th><a href="paper-i.html#p11">I · Rigid bodies</a></th><td>Separable matter in two equal balls. Each laboratory rotates one body about its centre with fixed branch labels during an exposure.</td><td>The noise record is inaccessible. The test asks when entanglement can arise across the gap.</td></tr>
+<tr><th><a href="paper-ii.html#p1">II · One pair</a></th><td>An initially separable qubit pair under dephasing. The laboratories use local drives, filters and messages, keeping one qubit each between interactions.</td><td>Any herald precedes the choice of settings. The tests measure negativity and the CHSH score.</td></tr>
+<tr><th><a href="paper-ii.html#p28">II · Control and memory</a></th><td>Appendices D–H examine driven pairs, collective readout and joint filters. A second pair can stay in local memory.</td><td>Compare <a href="lean.html#Mediation.Herald.native_suprema">the one-pair limits</a> with the <a href="paper-ii.html#p42">two-pair circuit</a> and count all attempts.</td></tr>
+<tr><th><a href="paper-ii.html#p55">II · Spin measurements</a></th><td>Appendices I–K use four spin averages to constrain phases in individual measurement records.</td><td>Test the <a href="lean.html#Mediation.Fit.positive_region">attainable region</a> under the stated assumptions. The two readout designs are prospective.</td></tr>
+<tr><th><a href="paper-iii.html#p1">III · Field probes</a></th><td>Independent probes and a shared field. Each site uses local registers and ancillas to control one displacement and decode the output.</td><td>No messages or postselection. Trusted measurements estimate Bell fidelity.</td></tr>
+<tr><th><a href="paper-iii.html#p24">III · Causal contact</a></th><td>Appendices F–J consider a retarded scalar response and the cost of resolving classical records.</td><td>Compare the <a href="paper-iii.html#p29">static and delayed overlaps</a>. A phase alone does not determine the noise.</td></tr></tbody></table></div>
+<p class="note">A measured correlation can exclude a specified model. Attributing it to gravity also requires independent control of competing interactions.</p></section>
+<section id="checks"><div class="section-head"><h2>Reproduce the results</h2><a href="README.md">Repository guide ↗</a></div>
+<div class="works two"><article class="work"><h3><a href="lean.html">Explore 2758 Lean results</a></h3>
+<p>Inspect the hypotheses and proof of each named theorem or lemma. The guide identifies which physical and analytic steps remain outside the formalization.</p>
+<div class="actions"><a href="lean/README.md">Proof scope</a><a href="lean/verification.txt">Audit record</a></div></article>
+<article class="work"><h3><a href="checks/README.md">Recheck the calculations</a></h3>
+<p>Run the finite certificates, numerical cross-checks and independent typesetting checks. Statistical forecasts are conditional on the assumptions in the papers.</p>
+<div class="actions"><a href="verify.py">Verification driver</a><a href="checks/verification.txt">Run log</a><a href="build.py">Build the PDFs</a></div></article></div></section>
+</main><footer><span>Jan Vorel · Preprints of 30 December 2026</span>
+<nav><a href="CITATION.bib">BibTeX</a><a href="CITATION.cff">CFF</a>
+<a href="SHA256SUMS">PDF checksums</a>
+<a href="LICENSE-CC-BY-4.0.md">CC BY 4.0</a><a href="LICENSE">MIT software</a></nav></footer></body></html>

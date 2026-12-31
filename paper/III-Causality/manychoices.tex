@@ -1,0 +1,237 @@
+\subsection{How many choices recover a linear signal?}
+\label{sec:manychoices}
+
+Theorem~\ref{th:fixedchoices} rules out a fixed register for a
+nonvanishing fraction of $d$. We now determine the leading number of
+choices needed at \emph{each} site. Unlike the common-flag protocol
+in \eqref{eq:commonflag}, this result uses only local decoding.
+
+\begin{theorem}[Number of choices for a fixed fraction]\label{th:manychoices}
+Use the displacement architecture of Theorem~\ref{th:fixedchoices}
+with growing branch counts $N_A,N_B$.
+Set $\lambda=\pi^{-1}\ln((1-d)/d)$, so $d=(1+\ee^{\pi\lambda})^{-1}$.
+For necessity allow any mixture in Lemma~\ref{lem:near}. If $F-1/2\ge c d$ for some fixed
+$c>0$ at all sufficiently large $\lambda$, then
+\begin{equation}
+ \liminf_{\lambda\to\infty}
+ \frac{\min(N_A,N_B)\ln\lambda}{\lambda}\ge\pi .
+ \label{eq:branchthreshold}
+\end{equation}
+Conversely, for matched Gaussian pairs with $m=O(\lambda d)$,
+$N_A=N_B=(\pi+o(1))\lambda/\ln\lambda$ suffice to
+attain $F-1/2=d+o(d)$. With the same leading count one can also
+attain \eqref{eq:eff-budget} for each fixed $S>0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.}
+By the phase reduction in Lemma~\ref{lem:near}, the same
+counts admit a detector on $|\psi_q\rangle$ with at least the
+average excess, up to $o(d)$. Equation~\eqref{eq:purebound}
+gives $e_X=O(q)$ and
+\[
+ c\le(q/d)\sqrt{(t_{1,A}+e_A)(t_{1,B}+e_B)}+o(1).
+\]
+Thus $\liminf t_{1,X}\ge c^2$ at each site even at unbounded
+spread. We prove that a single detector with $K$ choices,
+vacuum probability $e$ and $t_1$ bounded away from zero obeys
+\begin{equation}
+ \ln(1/e)\le \ln(K!)+O(K) .
+ \label{eq:choiceconverse}
+\end{equation}
+Since $e=O(q)$, the left side is at least
+$\pi\lambda-O(1)$. Use $\ln(K!)\le K\ln\lambda$
+when $K\le\lambda$. For $K>\lambda$ the count already suffices
+for the lower bound \eqref{eq:branchthreshold}.
+
+Use $L,p_i,\alpha_i$ of Lemma~\ref{lem:localchoices}.
+For a complex field amplitude $z$ set
+\[
+ \beta_i=\alpha_i-z,\qquad
+ c_i=\sqrt{p_i}\langle z|\alpha_i\rangle L|i\rangle,\qquad
+ M_j(z)=\sum_i\beta_i^j c_i,\qquad
+ U(z)^2=\sum_i p_i\ee^{-|\beta_i|^2}.
+\]
+With plane measure $\dd^2z/\pi$, the following are norms of
+scalar or vector-valued functions.
+\[
+ \|U\|_2=1,\qquad \|M_j\|_2^2=j!\,e,\qquad
+ \Big\|\sum_i\bar\beta_i c_i\Big\|_2^2=t_1 .
+\]
+Indeed $\langle j|D(-z)|\alpha_i\rangle=
+\beta_i^j\langle z|\alpha_i\rangle/\sqrt{j!}$, and the translates
+of any fixed number state resolve the identity. The latter follows
+by integrating the modulations of its position wave function using
+Plancherel, then integrating the translations. For the last identity
+use $\langle z|D(\alpha_i)|1\rangle=-\bar\beta_i\langle z|\alpha_i\rangle$.
+
+Fix $R>1$ and let $f(s)=\bar s\chi(s)$ with a smooth cutoff
+$0\le\chi\le1$ equal to one on $|s|\le R$ and zero beyond $2R$.
+By contraction of $L$, replacing $\bar\beta_i$ by $f(\beta_i)$ in
+the last sum costs at most $\sqrt{(1+R^2)\ee^{-R^2}}$ in $L^2$.
+The Cauchy--Green formula expresses the new sum as
+$-\int(\partial_{\bar s}f)H_z(s)\,\dd^2s/\pi$, where
+\[
+ H_z(s)=\sum_i\frac{c_i}{s-\beta_i},\qquad
+ B_z(s)=\prod_i\frac{1+|\beta_i|}{|s-\beta_i|} .
+\]
+On the disk $|s|\le2R$, with constants depending only on $R$,
+\[
+ \|H_z(s)\|\le C_R^K B_z(s)
+ \left(\sum_{j=0}^{K-1}\|M_j(z)\|^2\right)^{1/2},\qquad
+ \int_{|s|\le2R} B_z(s)^{1/K}\,\frac{\dd^2s}{\pi}\le C_R .
+\]
+For the first inequality expand the polynomial part at infinity of
+$H_z(s)\prod_i(s-\beta_i)$. Its coefficients are convolutions of
+$M_0,\ldots,M_{K-1}$ with polynomial coefficients whose absolute
+sum is bounded by $\prod_i(1+|\beta_i|)$. For the second apply
+Hölder to the $K$ factors. The integral of
+$(1+|\beta|)/|s-\beta|$ on the disk is uniformly bounded in $\beta$,
+by splitting at $|\beta|=4R$.
+
+The set $E_z$ where $B_z>A^K$ in this disk has area at most $C_R/A$.
+On $E_z$ integrate each pole \emph{before} taking a vector norm.
+The integral of $|s-\beta_i|^{-1}$ over a set of area $b$ is at
+most $2\sqrt{\pi b}$, by comparison with a disk about $\beta_i$.
+Contraction of $L$ bounds the contribution there by
+$C_R U(z)/\sqrt A$ regardless of $K$. Off $E_z$ use the first
+inequality above. Taking $L^2$ norms and using
+$\sum_{j<K}j!\le K!$ gives
+\[
+ \sqrt{t_1}\le\sqrt{(1+R^2)\ee^{-R^2}}+
+ C_R/\sqrt A+(C_R A)^K\sqrt{K!\,e}.
+\]
+Choose $R$ and then $A$ large but fixed so that the first two
+terms together are smaller than half the assumed lower bound on
+$\sqrt{t_1}$. This proves \eqref{eq:choiceconverse}.
+
+\emph{Sufficiency.}
+We give a finite construction. Most of the probability lies on
+concentric regular polygons that reproduce low moments of a Gaussian
+distribution. A second, very weak polygon lets the decoder cancel
+the vacuum response through a much higher number. This polygon
+dominates the count but contributes vanishing squared displacement.
+
+For large $\lambda$ put $S'=S-1/\lambda$ for fixed $S>0$, or use
+$S'=\ln\ln\lambda$ to recover the full leading signal. Set
+\[
+ r=\frac{S'}{1+S'},\quad \epsilon=\lambda^{-6},\quad
+ H=\left\lceil\frac{3\ln\lambda}{-\ln r}\right\rceil,\quad
+ n=\left\lceil\frac{H+2}{2}\right\rceil,\quad
+ K=\left\lceil\frac{\pi\lambda}{\ln\lambda-3\ln\ln\lambda}\right\rceil.
+\]
+Let $z_i,\omega_i$ be the $n$ nodes and weights of Gauss--Laguerre
+quadrature for $\ee^{-z}\dd z$ on the positive half-line
+\cite{Laguerre}. Set
+\[
+ x_i=r z_i,\quad X=\max_i x_i,\quad Y=2X,\qquad
+ J=\lceil 10(Y+H+10\ln\lambda)\rceil .
+\]
+On each circle of squared radius $x_i$ distribute probability
+$(1-\epsilon)(1-r)\omega_i\ee^{x_i}$ equally over $J$ angles.
+On the outer circle of squared radius $Y$ distribute $\epsilon$
+equally over $K$ angles. Put any remaining probability at zero.
+
+The first $n$ circles use probability at most $1-\epsilon$ and
+squared displacement at most $(1-\epsilon)S'$. Indeed quadrature
+underestimates the integrals of $\ee^{rz}$ and $rz\ee^{rz}$,
+since their Hermite interpolants matching values and first
+derivatives at the nodes have nonnegative remainders. The nodes
+are at most $4n$ by the row sums in absolute value of the Laguerre
+Jacobi matrix with diagonal $2j+1$ and subdiagonal $j$, indexing
+from zero. Thus $Y=O(\ln\lambda\,\ln\ln\lambda)$,
+$\epsilon Y=o(1/\lambda)$ and $nJ=o(K)$. Each register uses
+at most $K+nJ+1$ labels and obeys the required budget.
+
+For the first $n$ circles let $v_h,u_h$ be the control vectors at
+final photon number $h$ for inputs zero and one, respectively.
+In terms of their labels $\alpha_i$ and individual probabilities $p_i$,
+\[
+ v_h(i)=\sqrt{p_i}\ee^{-|\alpha_i|^2/2}\alpha_i^h/\sqrt{h!},
+ \qquad u_h=\sqrt h\,v_{h-1}-\bar\alpha v_h,\quad v_{-1}=0 .
+\]
+Exact quadrature through degree $H+1$ gives
+$\|v_h\|^2=Q_h=(1-\epsilon)(1-r)r^h$ for $0\le h\le H+1$.
+For $0\le h\le H$ put
+\[
+ b_h=u_h-\sqrt h(1-r)v_{h-1},\qquad
+ A_h=v_h/\sqrt{Q_h},\qquad B_h=b_h/\sqrt{r Q_h}.
+\]
+Indeed $b_h=(hr-|\alpha|^2)v_{h-1}/\sqrt h$ for $h>0$.
+Using the moments just computed gives
+$\langle v_{h-1},b_h\rangle=0$ and $\|b_h\|^2=rQ_h$,
+the latter also for $b_0=-\bar\alpha v_0$. All $A_h,B_h$
+are orthonormal by the angular residues $h$ and $h-1$ modulo $J$.
+
+The outer-circle vacuum vectors $v'_k$ for $0\le k<K$ are
+orthogonal with squared norms $\epsilon\ee^{-Y}Y^k/k!$.
+Adjoin to each $B_h$ the outer-circle correction
+\[
+ Z_h=-\sum_{k<K}v'_k\,\frac{\langle v_k,B_h\rangle}{\|v'_k\|^2}.
+\]
+Only $k\equiv h-1\bmod J$ can enter. The low term $k=h-1$
+vanishes, so all terms have $k\ge J-1$ and different $h$ use
+disjoint residues. Consequently
+\[
+ \|Z_h\|^2\le
+ \sum_{k\ge J-1}\frac{X^k/k!}{\epsilon\ee^{-Y}Y^k/k!}
+ =\epsilon^{-1}\ee^Y 2^{2-J}=o(\lambda^{-10}).
+\]
+The normalized vectors $\widehat B_h$ proportional to $B_h\oplus Z_h$
+remain orthogonal to one another and to all $A_j$ (extended by zero).
+They annihilate every vacuum component below $K$, since the idle
+label has zero overlap. Decode $A_h,\widehat B_h$ as $|0,h\rangle$
+and $|1,h\rangle$ and discard the second index. Map all remaining
+directions to zero with distinct orthogonal environment labels.
+
+By the Poisson tail the output-one probability on vacuum is at most
+$(\ee Y/K)^K=o(d)$. Indeed
+$\ln(K/(\ee Y))\ge\ln\lambda-2\ln\ln\lambda-
+O(\ln\ln\ln\lambda)$, so $K\ln(K/(\ee Y))-\pi\lambda\to\infty$.
+For the one-photon probability $t_1$ and the coherence
+$c_1=\langle0|\Phi^\dagger(|0\rangle\langle1|)|1\rangle$,
+the result is
+\[
+ t_1=rP+o(1/\lambda),\qquad c_1=\sqrt r P+o(1/\lambda),
+ \qquad P=\sum_{h=0}^H Q_h=(1-\epsilon)(1-r^{H+1}).
+\]
+To see this first omit $Z_h$. Through number $J-1$, only $u_h$
+overlaps $B_h$ and only $v_h$ overlaps $A_h$, each with the
+stated normalization. The omitted number tails are negligible by the bounds
+$\|v_k\|^2\le X^k/k!$ and
+$\|u_k\|^2\le 2k\|v_{k-1}\|^2+2X\|v_k\|^2$.
+Since $J\ge10Y+100\ln\lambda$, their sums for $k\ge J$ are
+$o(\lambda^{-4})$. Restoring the corrections changes the two
+decoder operators in norm by $O(\sum_{h\le H}\|Z_h\|)=o(1/\lambda)$.
+
+Finally use the first-order state displayed above \eqref{eq:ring}.
+Its trace-norm error is $O(m^2)$, uniformly for the subsequent
+channels. Indeed normal ordering and Gaussian pairing bound the
+fourth falling factorial moment of total photon number by $O(m^4)$.
+Discarding total numbers at least four therefore costs $O(m^2)$
+in trace norm, including the off-diagonal blocks by Cauchy--Schwarz.
+In the remaining finite block integrate the Gaussian characteristic
+function against each number matrix unit's polynomial times a
+Gaussian. Two covariance derivatives are integrable uniformly
+near vacuum, giving the stated Taylor error.
+
+Put $E=\Phi^\dagger(|1\rangle\langle1|)$ and
+$C=\Phi^\dagger(|0\rangle\langle1|)$ in the decoder bases.
+Then $F-1/2=\Re\av{C\otimes C}-\av{E\otimes I+I\otimes E}/2+
+\av{E\otimes E}$. Each entry obeys $|E_{ij}|\le\sqrt{t_i t_j}$
+and $|C_{ij}|\le\sqrt{t_j}$ by the isometry. With $e=t_0=o(d)$,
+the vacuum term costs $O(e)$. The terms in $l,n$ cost at most
+$O(m\sqrt e)$, since each has a vacuum entry at one site.
+Only the $|11\rangle\langle00|$ coherence and single-excitation
+penalties remain to leading order. Thus
+\[
+ F-\tfrac12=m\Re(c_1^2)-p\,t_1+o(d)
+ =rP^2d-prP(1-P)+o(d)=rd+o(d),
+\]
+since $1-P=O(\lambda^{-3})$ and $p=O(\lambda d)$.
+This establishes both limits.
+\end{proof}
+
+The count is a leading asymptotic statement. The construction uses
+small probabilities on the auxiliary polygon and precise coherent
+decoding, and its subleading register costs can be large.

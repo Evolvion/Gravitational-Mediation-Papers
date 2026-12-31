@@ -1,0 +1,100 @@
+\section{Hidden states for single-copy measurements}\label{app:w-steering}
+A local hidden-state model represents the unnormalized state on the
+trusted side for every outcome by an average over fixed hidden states
+with setting-dependent classical response probabilities. The ensemble
+itself must be independent of that setting. We construct one for
+binary measurements first. Then we give the full positive-operator-valued
+measure (POVM) result for the balanced passive family and for the
+normalizing filter at general passive rates.
+
+\subsection{A continuum of binary measurements at the peak}
+\label{sec:w-steering}
+
+Take $a_A=a_B=d=c$ at the raw maximum of Table~\ref{tab:w-opt} and input
+$\ketq{++}$. We consider steering from Alice to Bob.
+The construction combines a weighted spherical ensemble of the type
+used for zero-marginal states \cite{Nguyen} with shifted response
+thresholds \cite{Bowles}. It gives explicit response functions for a
+state with biased marginals.
+
+\begin{proposition}
+\label{th:w-lhs}
+The specified peak state has a local hidden-state model in both
+directions for arbitrarily many projective qubit settings, and therefore
+for all binary qubit POVMs.
+\end{proposition}
+
+\begin{proof}
+Apply $(I+pX)^{-1/2}$ at Bob to make his marginal maximally mixed.
+An invertible transformation on the trusted side can be undone by
+applying the inverse to the hidden states and reweighting by their
+traces, independently of Alice's setting. Put $h=(1-p^2)^{-1/2}$.
+For the transformed normalized state, Alice's local vector is
+$a e_X$ and the correlation matrix $T$ has $X$ as a singular axis,
+where
+\[
+ a=p(1-s)h^2,\qquad t_X=(s-p^2)h^2,\qquad
+ t_1=h(R+r)/2,\quad t_3=h(R-r)/2 .
+\]
+The last two quantities are the singular values on the orthogonal
+plane. The certified intervals are
+\[
+ 0.187<a<0.188,\quad 0.460<t_X<0.461,\quad
+ 0.679<t_1<0.680,\quad 0.173<t_3<0.174 .
+\]
+Let $\mu$ be the uniform probability measure on the sphere and put
+\[
+ w(n)=|T^Tn|,\qquad m_0=\int w(n)\,\ddq\mu(n),\qquad
+ k_0=\sqrt{1-2m_0}.
+\]
+We show below that $m_0<0.475$. Draw $n$ with density $w(n)/m_0$
+and give Bob the qubit with Bloch vector $T^Tn/w(n)$. Its mean is zero.
+For axis $u$ on Alice's side the two response rules
+$\operatorname{sgn}(u\cdot n\pm k_0)$ have equal signed vector averages
+\[
+ \frac{T^T}{m_0}\int n\operatorname{sgn}(u\cdot n\pm k_0)\,\ddq\mu(n)
+ =\frac{1-k_0^2}{2m_0}T^Tu=T^Tu.
+\]
+Their scalar means are opposite, with magnitude
+$B(u)=m_0^{-1}\int_{|u\cdot n|\le k_0} w(n)\,\ddq\mu(n)$.
+Mixing the positive-shift rule with probability
+$(1+a u_X/B(u))/2$ and the other rule otherwise reproduces Alice's
+bias while preserving the vector average. These two moments reproduce
+both unnormalized conditional states for each axis.
+
+To verify admissibility, partition $|n_3|$ along the smallest singular
+axis into eight equal intervals. Its conditional mean square on interval
+$i$ is $q_i=((i+1)^3-i^3)/(3\cdot8^2)$, $0\le i<8$. Jensen's
+inequality within each interval gives
+\[
+ m_0\le\frac18\sum_{i=0}^7
+ \sqrt{0.174^2 q_i+\tfrac12(0.680^2+0.461^2)(1-q_i)}
+ <0.475 .
+\]
+Thus $k_0>0.22$. At fixed $t=u\cdot n$ pair the opposite directions
+of the circle in $u^\perp$. Convexity of the norm bounds the ring
+average of $w$ from below by $\sqrt{1-t^2}$ times the mean length of
+the image of that unit circle under $T^T$. If the restricted singular
+values are $b_1,b_2$, this length is at least $(b_1+b_2)/2$, by the
+weighted quadratic-mean inequality on each circle direction.
+The largest restricted value is at least $t_1 |u_X|$, since the
+projection of the largest left singular axis on $u^\perp$ has length
+at least $|u_X|$. The smallest is at least $t_3$. Consequently
+\[
+ m_0 B(u)\ge
+ 0.22\sqrt{1-0.22^2}\,\frac{0.679+0.173}{2}\,|u_X|
+ \ \ge\ m_0\,a\,|u_X|.
+\]
+This completes the model. Exchange symmetry gives the reverse
+direction. A binary qubit effect is a classical postprocessing of its
+two eigenprojections, proving the last claim.
+\end{proof}
+
+This model allows all measurements on the trusted side. It gives Bell
+locality for the peak state with binary settings on one side. A
+multi-outcome POVM on the untrusted side would require simultaneous
+normalized responses for all its effects. The binary construction does
+not supply that normalization.
+
+\input{allpovm}
+\input{normalpovm}

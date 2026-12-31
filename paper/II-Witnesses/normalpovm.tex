@@ -1,0 +1,105 @@
+\subsection{The optimal filter at arbitrary rates}
+
+The preceding theorem concerns the biased states of a balanced
+interaction. There is also a uniform result for the filter that maximizes
+concurrence and negativity at fixed rates.
+
+\begin{theorem}[All normal forms]
+\label{th:w-normalpovm}
+For every admissible choice of rates in Theorem~\ref{th:w-neg} and
+$c>0$, start with $\ketq{++}$ and apply \eqref{eq:w-boost} on success.
+The resulting state admits a local hidden-state model in both directions
+for all POVMs. This includes the global heralded maximizer.
+\end{theorem}
+
+\begin{proof}
+A separable output already has the required model. For an entangled
+output use $H,M,\delta,\zs,\Sigma_a,D$ from \eqref{eq:w-hyp} and define
+\[
+ r_*=\delta/H,\quad q_*=\zs/H,\quad
+ L_* =\frac{e^{-\Sigma_a}\delta(\delta+2)}{2H}+(M-1)q_* .
+\]
+Here $0\le r_*\le1$ and $0\le q_*\le1/2$. Multiply $P,Q,R,R_-$ by
+the common positive factor $\sqrt{e^{\Sigma_a}/(2H)}$ and put hats on the
+results. Their squares are
+\begin{align*}
+ \widehat P^2 &= L_*+2q_*+1+r_*,&
+ \widehat Q^2 &= L_*+1-r_*,\\
+ \widehat R^2 &= L_*+2q_*,&
+ \widehat R_-^2 &= L_* .
+\end{align*}
+
+We first prove $L_*\le1$. Write $v=|D|$, $J(v)=\sinh(v)/v$ with
+$J(0)=1$. Expanding $\cosh\Sigma_a=\cosh\sqrt{v^2+4z^2}$ gives
+\[
+ H\ge 2\sinh^2 z+2z^2(J(v)-1)
+\]
+by retaining the pure $z$ terms and all mixed terms of degree two
+in $z$. Entanglement requires $H<\delta+2\zs\le2\sinh^2 z+2z^2$.
+Thus $J(v)<2$, implying $v<2.18$ and $M<4.5$.
+Over this range
+\begin{equation}
+ e^{-\Sigma_a}\cosh^2 z\le\max(e^{-v},1/4)\le J(v)-(\cosh v-1)/2.
+ \label{eq:w-hyp-bound}
+\end{equation}
+For fixed $v$ the logarithmic derivative in $z>0$ on the left has
+the sign of $v-2z/\sinh z$. Hence the supremum occurs at an endpoint.
+For the second inequality the right side is decreasing and concave,
+as its series after the constant has coefficients
+$-(2j-1)/[2(2j+1)!]$ on $v^{2j}$, $j\ge1$. At $2.18$ it exceeds
+$1/4>e^{-2.18}$, and at zero it equals one. Concavity after
+subtracting $e^{-v}$ proves the comparison.
+Using $|d|\le z$, $\zs\le z^2$, and the preceding lower bound for $H$,
+\[
+ H(1-L_*)\ge
+ 2\sinh^2 z\,(1-e^{-\Sigma_a}\cosh^2 z)
+ +2z^2(J(v)-1)-(M-1)z^2\ge0
+\]
+by \eqref{eq:w-hyp-bound} and $\sinh^2 z\ge z^2$.
+In the other direction, $e^{\Sigma_a}\le2(H+M)$ gives
+\[
+ L_*\ge \frac{r_*(r_* H+2)}{4(H+4.5)}
+ \ge \frac{r_*}{4}\min(r_*,4/9).
+\]
+Consequently $\widehat P\le2$, $\widehat Q\ge1/3$.
+
+The $X$ singular value $(P-Q)/(P+Q)$ is at most $5/7$.
+From \eqref{eq:w-pauli} the larger transverse singular value is
+\[
+ \frac{R+R_-}{P+Q}=
+ \frac{\sqrt{L_*+2q_*}+\sqrt{L_*}}
+ {\sqrt{L_*+2q_*+1+r_*}+\sqrt{L_*+1-r_*}}
+ \le\frac{1+\sqrt2}{3}<0.805 .
+\]
+Indeed the ratio is nondecreasing in $L_*$ and $q_*$ because
+the numerator is smaller and its derivatives at least as large.
+Increasing $r_*$ decreases the denominator. The upper endpoint
+is $(L_*,q_*,r_*)=(1,1/2,1)$.
+
+For an entangled Bell diagonal state with decreasing singular values
+$u_1,u_2,u_3$ the Bell weights give $u_1+u_2-u_3\le1$
+and $u_1+u_2+u_3=1+2\Ch$. Theorem~\ref{th:w-neg} gives $\Ch<0.185$.
+Hence every leading partial sum is bounded by the corresponding
+sum for $u^*=(0.805,0.380,0.185)$. The function
+$J_0(u)=\mathbb E\sqrt{\sum_j u_j^2 n_j^2}$ is a symmetric norm.
+In particular $J_0(u)\le J_0(u^*)$ by weak majorization. To see it
+directly, take a supporting dual unit vector at $u$, replace its
+components by their absolute values and sort decreasingly. This
+preserves the dual norm and cannot decrease its pairing with $u$.
+Summation by parts then gives the comparison.
+The same 100-term rational moment estimate as above yields
+$J_0(u^*)<0.498682$, with all numerical bounds checked by
+\texttt{povm.py}.
+
+This proves the zero-bias criterion of \cite{Zhang}. In the notation
+of our proof set $a=0$, $\nu=1$ and take $s=0$ in \eqref{eq:w-kld}. The
+triple bound is $2(2\mathcal L+m_0)\ge p_0+q_0\ge1$, and the
+antipodal pair gives the same inequality. Since $m_0=J_0(u)<1/2$,
+the dual test succeeds. The model also works in the reverse direction
+because transposing the spin matrix preserves its singular values.
+\end{proof}
+
+This theorem concerns the specified optimal normalizing filter.
+On the untrusted side a further heralded filter can change a steering
+question. The proof does not transfer a model for the normalized
+state to every state in its filtering orbit.

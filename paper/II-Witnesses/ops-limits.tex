@@ -1,0 +1,149 @@
+\section{How far can a phase test discriminate?}\label{ops:limits}
+\subsection{Unknown forces and changes of path}
+Suppose each signed history also acquires a parasitic commuting
+phase $e^{i\theta ZZ}$ with $|\theta|\le b$. Define
+\begin{equation}\label{ops:b0}
+ b_0=\sqrt{1+\sin(\min(4b,\pi/2))},\qquad \lambda=\sqrt2-b_0 .
+\end{equation}
+The rotation of $\Xi$ is $4\theta$, so
+$16|\Im\Xi|\le M^2\sin(\min(4b,\pi/2))$. In particular
+$|h|\le b_0$ with equality at $c=\min(2b,\pi/4)$ in
+Proposition~\ref{ops:linear}. This also bounds
+$(|p|+|q|+|r_A|+|r_B|)/2$. Indeed, take independent signs on
+the two terms of each modulus in~\eqref{ops:four} at $u=v=1$.
+Each cross term is then bounded by $16|\Im\Xi|$, and the
+real parts can attain the sums of absolute values. Average by
+the triangle inequality. Independent symmetric readout attenuation
+cannot raise this bound. A trace-distance error $\epsilon$ adds at
+most $2\sqrt2\,\epsilon$. The phase budget must hold on each history.
+An average zero phase is insufficient.
+
+\begin{proposition}[A measured allowance for path changes]\label{ops:twirl}
+Take one fixed two-qubit channel admitting a Kraus description in
+which the vector of diagonal entries of each operator obeys the
+preceding condition. Off-diagonal entries are unrestricted.
+Start in $\ketq{++}$, apply a uniformly random private mask
+$Z_A^i Z_B^j$ just before the interaction and undo it just after.
+If a uniformly random path string changes with probability $\ell$
+under the same channel, the unconditioned masked experiment gives
+\begin{equation}\label{ops:mask}
+                  |h_{\rm masked}|\le b_0+\lambda\ell .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Group the entries of each $K_e$ by their two-bit flip $f$,
+\[
+ K_{e,f}=\sum_z (K_e)_{z\oplus f,z}\ketq{z\oplus f}\braq z .
+\]
+Conjugation by the mask $u=(i,j)$ multiplies this block by
+$(-1)^{u\cdot f}$. Orthogonality eliminates cross terms between
+distinct flips \cite{Wallman}. The zero-flip vectors have total
+mass $\sum_{e,z}|(K_e)_{z,z}|^2/4=1-\ell$ and obey the $b_0$
+bound. The remaining mass obeys the quantum bound $\sqrt2$.
+Equality is possible by mixing the saturating diagonal unitary
+with a unitary that flips one bit and then applies $e^{i\pi ZZ/8}$.
+\end{proof}
+A real diagonal measurement followed by conditional local operations
+has the requisite diagonal entries. A sequence of unresolved basis
+changes can evade the premise even at $\ell=0$. If instead private
+masks can surround \emph{each} primitive consisting of a product
+operator and one real diagonal factor, the same expansion resolves
+the entire sequence of flips. Each path amplitude is then a product
+of locally phased real amplitudes and local permutations. In the
+absence of other phases $|h|\le1$ even for large flip rates.
+This last conclusion requires mask-independent primitives and no
+hidden coherent recombination between flip histories.
+
+\subsection{An exact single-use limit}\label{ops:distance}
+Let $\Phi_z$, $|z|\le1$, preserve the two diagonal $ZZ$ parity
+blocks and multiply the even-to-odd block by $z$ and the reverse
+by $\bar z$. Thus $\Phi_{e^{ic}}$ is conjugation by $e^{ic ZZ/2}$.
+Independent local dephasing also changes entries \emph{within}
+parity blocks and lies outside this simple target family.
+Write $\mathcal K_b$ for the competing channels in
+Proposition~\ref{ops:twirl}. Use the completely bounded trace
+norm \cite{Watrous}.
+
+\begin{theorem}[Distance to the signed class]\label{ops:optdist}
+\[
+ \min_{\Psi\in\mathcal K_b}\tfrac12\|\Phi_z-\Psi\|_\diamond
+     =\frac{(|\Re z|+|\Im z|-b_0)_+}{2\sqrt2}.
+\]
+An optimal binary test uses only local preparations, protected local
+references and a readout with classical communication. For diagonal
+competitors the references can be omitted.
+\end{theorem}
+\begin{proof}
+Take $z$ in the first quadrant and $W=(XI+IX-YZ-ZY)/2$,
+$\|W\|=\sqrt2$. For diagonal competitors use $\ketq{++}$. In general,
+entangle each path with a local reference qubit. The input in
+system--reference order is $\frac12\sum_j\ketq{j,j}$, over two-bit
+strings. Apply a local controlled flip to each reference after the
+channel. Give score zero unless both decoded reference bits
+are zero, indicating a match. On a match measure $W$ on
+the paths. The matching vector from each Kraus operator consists of
+its diagonal entries divided by two. The total matching mass is at
+most one. Hence the mean is at most $b_0$ for any competitor and
+is $\Re z+\Im z$ for the target. For other quadrants choose signs
+for $XI+IX$ and $YZ+ZY$ independently and use the absolute bound.
+The binary effect $(I+\widetilde W/\sqrt2)/2$, with $\widetilde W$
+zero outside the matching subspace, gives the lower bound.
+
+For an upper bound the class contains the unitaries with
+$z=\exp[i(n\pi/2+\theta)]$, $n$ integral, $|\theta|\le2b$. At
+$n\pi/2$ the invariant product is real. The convex hull of these
+arcs is the disk cut by $|\Re z|+|\Im z|\le b_0$, since its boundary
+consists of those arcs and their endpoint chords. For $b\ge\pi/8$
+this is the entire disk. In the first quadrant an exterior point
+projects to $z'=z-(1+i)(\Re z+\Im z-b_0)/2$. Both coordinates
+decrease and stay nonnegative because each is at most $1\le b_0$.
+Thus $\Phi_{z'}$ is a mixture in the class. The difference of the
+maps is $|z-z'|$ times a parity rotation composed with
+$(\mathrm{id}-\operatorname{Ad}_{ZZ})/2$, where $\operatorname{Ad}$
+is unitary conjugation. This last map has diamond norm at most one.
+Reflection gives the other quadrants.
+\end{proof}
+
+For the first quadrant choose either laboratory to measure $Z$ with
+equal probability. It sends its sign $a$ to the other, which measures
+$(X-aY)/\sqrt2$. The two directions average to $W/\sqrt2$. Accept on
+$+1$ and use a fair coin on a mismatch. This realizes the effect with
+no discarded outcomes. At equal priors the worst-case success probability
+is $(1+d)/2$, where $d$ denotes this minimum distance. For $c=.1467310$
+and $b=.005$, $d\simeq.04437$. This trusted readout permits
+communication and cannot serve as a spacelike Bell test.
+
+\subsection{Which alternatives survive?}
+Three examples locate the physical assumptions. Put
+$C_0=\cos(\pi/8)$, $S_0=\sin(\pi/8)$.
+
+\paragraph{Feedback and records.}
+The positive pair $(C_0 I\pm S_0 ZZ)/\sqrt2$ gives normalized states
+$C_0\ketq{++}\pm S_0\ketq{--}$. Alice's conditional unitary
+$\ketq{+}\braq{+}\pm i\ketq{-}\braq{-}$ yields $h=\sqrt2$
+without masks. Random masks remove the interference between its flip
+sectors. Also, the real pair $\{C_0 I,S_0 ZZ\}$ and
+$\{(C_0 I\pm iS_0 ZZ)/\sqrt2\}$ induce identical maps on discarding
+the outcome. Coherent measurement of a flag can prepare a branch
+with $h=\sqrt2$ at probability $1/2$. A description of the averaged
+channel does not determine the observed record.
+
+\paragraph{Closed paths.}
+The real gate $\operatorname{diag}(1,1,1,-1)$ surrounded
+by two Hadamards on the target gives a controlled flip $U$.
+The circuit $U(I\otimes e^{i\gamma Z})U=e^{i\gamma ZZ}$ has zero
+net leakage and violates the diagonal phase rule at generic $\gamma$
+for zero phase allowance. Even positive nonlocal parity measurements
+$(I\pm ZZ)/2$ on $\ketq{++}$ can produce a Bell pair after a local
+correction. Two such pairs, local memories and two-way messages allow
+teleportation to one site and back \cite{Teleport}, simulating any
+two-qubit channel, including its action on references.
+
+\paragraph{Attribution.}
+The latter example requires strong nonlocal resources. In spacelike
+laboratories with separable preparations and local instruments given
+a shared classical past, the unconditional output remains separable.
+No-signalling alone would allow replacement by a fixed Bell pair.
+An unmeasured quantum field can also supply entanglement, as illustrated
+by the electromagnetic alternative in Paper~III. Observations cannot
+distinguish mechanisms that agree on all allowed interventions.

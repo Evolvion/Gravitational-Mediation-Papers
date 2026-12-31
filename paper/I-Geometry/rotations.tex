@@ -1,0 +1,245 @@
+\section{How many orientations of one body suffice?}\label{sec:rotations}
+
+In each equal ball choose one smooth, nonnegative density of prescribed
+positive mass. Its branches are rotations about the ball centre. All
+branch differences must annihilate the harmonic moments below degree
+$p\ge1$. We optimize the pattern, the axes and the angles independently
+at the two sites. A hinge with a prescribed axis is a stronger constraint.
+
+Write $B_p(s)$ for the positive direct sum of \eqref{eq:blocks} in the
+reflected frames, so $\|B_p\|=\kappa_p$. For a unit axis $n$ let $P_n$
+delete the component invariant under rotations around $n$ in each
+degree. This component is a line, spanned by the unit zonal harmonic
+$Z_\ell(n)$. Let $k_{ab}$ be the supremum of the canonical correlation
+between the spans of local changes for $a,b$ available orientations.
+
+\begin{theorem}[Centred rotations]\label{thm:rotations}
+For $s>2$, suppressing $p$ and $s$ on the right,
+\begin{equation}\label{eq:rot}
+ \begin{aligned}
+ &\quad k_{22}=\max_n\|P_nB_pP_n\|\\[-2pt]
+ &\le k_{23}=\max_n\|B_pP_n\|\\[-2pt]
+ &< k_{33}=\|B_p\|.
+ \end{aligned}
+\end{equation}
+All three decrease continuously from one to zero. At $G=CW$,
+$C\ge1$, some such orientations generate entanglement from a product
+input exactly when $k_{ab}>\tau=C/\sqrt{1+C^2}$. The three
+DP crossings are strictly ordered as in Table~\ref{tab:orientations}.
+\end{theorem}
+
+\begin{proof}
+\emph{Two orientations.}
+Their relative rotation fixes an axis $n$, so the zonal coefficients
+cancel in every degree. Passing to the surface coefficients preserves
+this restriction and the cross energy and can only reduce the local
+norms by \eqref{eq:bessel}. Conversely, for a rotation $U$ around $n$
+by an irrational multiple of $2\pi$, $I-U$ is invertible off the fixed
+line in each degree. Thus any finite pattern in the range of $P_n$
+is the change of a single pattern. Put the latter on a thin interior
+layer with a positive radial background and reduce its amplitude to
+ensure positivity as in Section~\ref{sec:balls}. This realizes the
+desired direction in the limit. Different axes cannot improve the
+two-sided maximum, since
+$|\langle x,B_py\rangle|^2\le
+\langle x,B_px\rangle\langle y,B_py\rangle$.
+Equal axes and equal trial vectors suffice.
+
+\emph{Three orientations.}
+Take the identity and two such rotations $U,V$ around nonparallel
+axes. In each positive degree their fixed lines intersect trivially.
+Indeed a common fixed vector is invariant under the two circles by
+density, hence under all rotations since their generators and bracket
+span the rotation algebra. Now
+\[
+ 2\Re\langle h,(2I-U-V)h\rangle
+ =\|h-Uh\|^2+\|h-Vh\|^2.
+\]
+Thus for any finite target $f$ supported in degrees $\ell\ge p$ we
+can solve $(2I-U-V)h=f$ there. With the same layer construction the
+three orientations of one body have a combination with coefficients
+$(2,-1,-1)$ approaching this direction. The coefficients combine
+changes in the \emph{span}. Each physical branch has positive mass.
+This proves the three norm formulae by finite approximation.
+
+For diagonal branches no local references are needed to witness
+onset. Apply the proof of Theorem~\ref{thm:modes} to the product
+of uniform local superpositions. Traceless diagonal observables map
+each local superposition injectively into its orthogonal complement.
+Thus a negative direction of $M$ survives the congruence in the
+transposed derivative. Equation~\eqref{eq:complexcontract} gives
+entanglement at all sufficiently small positive times for any
+correlation above $\tau$. The exclusion also holds at equality and
+for $G\succeq CW$ by \eqref{eq:exclusion} applied to the actual spans.
+
+\emph{Strictness and crossings.}
+Finite degree truncations approximate the compact $B_p$ in norm,
+uniformly after any projections. This proves continuity in the axis
+and attainment of the maxima. The unique top eigenvector of $B_p$
+is axial and nonzero in every degree $\ell\ge p$, by
+\eqref{eq:factor} and the strict positivity of the axial eigenvector.
+Membership in the range of $P_n$ would require
+$P_\ell(\cos\theta)=0$ for every such $\ell$, where $P_\ell$ is the
+Legendre polynomial and $\theta$ the tilt from the line of centres.
+Two successive polynomials cannot vanish together by their recurrence.
+Hence $k_{23}<k_{33}$.
+
+For $s'>s$ put $q=s/s'$ and let $D$ multiply degree $\ell$ by
+$q^\ell$. Then $B_p(s')=qDB_p(s)D$ and $D$ commutes with every $P_n$.
+Thus $k_{ab}(s')\le q^{2p+1}k_{ab}(s)$ in all three cases. Continuity
+follows from norm continuity of $B_p$. At contact the allowed $m=1$
+sector for the line of centres has norm tending to one by
+\eqref{eq:allm} and finite-codimension interlacing.
+
+The strict ordering of the crossings follows from the disjoint
+intervals certified below and \eqref{eq:sone}--\eqref{eq:stwo}.
+\end{proof}
+
+All orientations about a single common hinge still cancel its zonal
+coefficients. The three-orientation result uses two axes. It gives
+no lower bound on signal size or tolerance to apparatus recoil.
+Translations and displaced rotation centres require a separate test.
+
+\subsection{Certifying the orientation thresholds}\label{sec:rot-check}
+
+The script \texttt{rotations.py} uses floating point to propose vectors
+and integers and rationals to test them. By axial symmetry and reversal
+of the axis we need only $0\le\theta\le\pi/2$. With $c=\cos\theta$, the zonal vector in real cosine coordinates has components, up to one sign per $m$,
+\[
+ Z_{\ell m}(c)=
+ \sqrt{(2-\delta_{m0})\frac{(\ell-m)!}{(\ell+m)!}}\,
+ (1-c^2)^{m/2}P_\ell^{(m)}(c).
+\]
+Here the superscript means ordinary differentiation.
+
+\paragraph{Lower endpoints.}
+Use the parameters below, with $s_-$ the lower endpoint and
+$u$ determining the upper test at $s=u+u^{-1}$. In each row
+this test separation lies strictly below the upper endpoint
+in Table~\ref{tab:orientations} plus two, with percentages
+converted to fractions.
+\begin{center}\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+Counts & $p$ & $s_-$ & $c$ & $u$ & Trial value & Arcs\\
+\midrule
+$2\times2$ & 1 & 2.025834 & 0 & .851664 & .70710798 & 286\\
+           & 2 & 2.020195 & $1/4$ & .867615 & .70711211 & 793\\
+$2\times3$ & 1 & 2.029957 & 0 & .841244 & .50000614 & 249\\
+           & 2 & 2.022340 & $27/100$ & .861276 & .50000552 & 685\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $2\times2$ the trial value is a Rayleigh quotient of $B_p$
+truncated through degree 65. For $2\times3$ it is the quotient
+of the \emph{square of the truncation}, which can only lower the
+squared output norm. The entries shown are rounded down before
+error charges. Projected power iteration suggests the vector.
+In units of $10^{-12}$ the script rounds it and truncates the
+zonal and block entries towards zero. It checks a squared norm
+in $(.99,1.01)$ and a forbidden component of norm below $10^{-9}$
+with the truncated zonals. The zonal error per unit input is at
+most $\sqrt{66}\,10^{-12}$ by orthogonality of degrees. Each block
+has error in operator norm at most $66\cdot10^{-12}$. Projecting
+away the exact forbidden component, normalizing and correcting
+one or two block applications costs less than $3\cdot10^{-9}$ in
+the quotient since $\|B_p\|\le1$. This leaves a strict excess
+over $1/\sqrt2$ or $1/2$, respectively.
+
+\paragraph{Upper endpoints for all axes.}
+Put $\lambda=.70710678<1/\sqrt2$.
+For $2\times2$ use $A=\lambda I-B_0$ on the full surface space.
+For $2\times3$ use
+\[
+ A=\begin{pmatrix}\lambda I&-B_0\\-B_0&\lambda I\end{pmatrix}.
+\]
+Positivity on the allowed subspace gives the desired bound by
+\eqref{eq:rot}, in the second case by the block contraction test.
+Since $u^3<\lambda<u$, each $A$ has just one negative direction.
+A forbidden vector $z$ with $\langle z,A^{-1}z\rangle<0$ suffices.
+Indeed $A^{-1}z$ is $A$-orthogonal to the allowed space and already
+accounts for the negative direction.
+
+In sum and difference coordinates the two blocks are
+$\lambda I-\sigma B_0$ with $\sigma=+1,-1$. Only the plus sign
+is used for $2\times2$. With $\Pi_j$ the spectral projectors
+in \eqref{eq:allm}, put $\gamma_+=(\lambda-u^{53})^{-1}$ and
+$\gamma_-=1/\lambda$. The whole tail is included in
+\[
+ \begin{gathered}
+ (\lambda I-\sigma B_0)^{-1}
+ \preceq R_\sigma=\gamma_\sigma I+\sum_{j=0}^{25}d_{j,\sigma}\Pi_j,\\
+ d_{j,\sigma}=(\lambda-\sigma u^{2j+1})^{-1}-\gamma_\sigma .
+ \end{gathered}
+\]
+For $m\le j$ the unit eigenvector in that sector has component at
+$\ell\ge m$ given by the coefficient of $t^{\ell-m}$ in
+\[
+ (1-u^2)^{m+1/2}
+ \sqrt{\frac{\binom{j+m}{2m}}{\binom{\ell+m}{2m}}}\,
+ \frac{(u-t)^{j-m}}{(1-ut)^{j+m+1}},
+\]
+by the involution of Section~\ref{sec:fullspectrum}. In each sign test
+\[
+ z_\sigma=w_\sigma+\sum_{\ell=p}^{48}a_\ell Z_\ell(n)
+\]
+with independent fixed cosine-sector components $w_\sigma$ below
+degree $p$. In the mixed case the high-degree components agree,
+so the difference has only low degrees and is forbidden at the
+unrestricted end. The sum is forbidden at the two-orientation end.
+We test the sum of the two inverse forms.
+
+Bisect $r=\tan(\theta/2)\in[0,1]$ into dyadic intervals. On each
+interval of length $H$ use the same integer coefficients for all
+components at both endpoints. Since $\max |d_{j,\sigma}|<20$ and the rotation generator
+has norm $\ell$ in degree $\ell$, the second derivative in $\theta$
+of $\langle z_\sigma,R_\sigma z_\sigma\rangle$ is bounded in
+absolute value by $40M_\sigma$,
+where
+\[
+ M_\sigma=\sum_\ell\ell^2a_\ell^2+\|z_\sigma\|\sqrt{\sum_\ell\ell^4a_\ell^2}.
+\]
+The term $\gamma_\sigma\|z_\sigma\|^2$ is constant. The angular width is at most
+$2H$, so linear interpolation costs at most $20M_\sigma H^2$ per sign.
+
+Integer square roots truncate each zonal and each eigenvector
+weighted by $\sqrt{|d_{j,\sigma}|}$ to $10^{-14}$ per entry.
+Each weighted vector has norm below $5$ and error at most
+$7\cdot10^{-14}$ on the retained degrees. The error in $z_\sigma$
+is at most $7\cdot10^{-14}\|z_\sigma\|$. Thus the 351 squared scalar
+products for each sign cost less than $10^{-6}\|z_\sigma\|^2$.
+The script rounds $\gamma_\sigma$ upwards and accepts an arc only
+if the larger endpoint sum plus both error allowances is strictly
+negative. The table reports the number of accepted arcs covering
+the full interval in one run.
+
+\subsection{Two rotating layers for scalar arrays}\label{sec:layers}
+
+An array in Paper II assigns one real coordinate $x$ per branch to
+a common local energy direction. A single body with three orientations
+need only reproduce a direction in its span. Reproducing all the
+assigned coordinates is a different requirement.
+
+For two nonparallel axes let $J_1,J_2$ be the skew rotation generators.
+In every positive degree their kernels intersect trivially, so their
+ranges sum to the full space. Write any finite target pattern
+$f=J_1h_1+J_2h_2$ in degrees $\ell\ge p$. Put $h_1,h_2$ on disjoint
+thin concentric layers with radial backgrounds and common small
+amplitude $\alpha>0$. Rotate the layers independently around their
+respective axes, both by $\epsilon x$. Relative to $x=0$ the change
+is $\alpha(\epsilon x f_{\rm lay}+O(\epsilon^2))$ in energy norm,
+uniformly on any fixed finite array. Here $f_{\rm lay}\to f$ as
+both layers approach the sphere by the radial kernel in
+Section~\ref{sec:balls}.
+
+Choose the pattern and layer accuracy first. Use the same $\alpha$
+in both laboratories, then scale the hold time by
+$(\alpha\epsilon)^{-2}$. The quadratic damping and joint phase in
+\eqref{eq:modekernel} converge to the target values up to the
+chosen layer error. The reference masses contribute removable local
+phases. Every overlap from zero to $\kappa_p(s)$ can be approached
+by rotating one unit vector in the energy space from an optimizing
+direction towards a direction with zero cross pairing. Thus strict
+scalar-array inequalities at those overlaps persist for positive
+matter. This construction allows long holds and two movable layers
+per site.

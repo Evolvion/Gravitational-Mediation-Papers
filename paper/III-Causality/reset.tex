@@ -1,0 +1,153 @@
+\section{Reset efficiency and spectral checks}\label{app:reset}
+
+\begin{proof}[Proof of \eqref{eq:gap} and Proposition~\ref{prop:reset}]
+We use the matched covariance \eqref{eq:blocks} with moments
+$P,M,L_0$ in place of $p,m,l$. For the general reset estimate
+these are simply the input moments. For the spacelike application
+after loss, and optionally an additional vacuum attenuator of
+transmissivity $r\in(0,1]$ in each lab, write
+\[
+ d=r(\eta\Dstar-\nu)>0,\qquad
+ P=r(\eta p+\nu),\quad M=r\eta m=P+d,\quad L_0=r\eta l .
+\]
+In both cases $M=P+d$ and $|L_0|\le P$. The balanced change
+of variables on the partially transposed covariance only serves
+to calculate matrix elements. No joint operation is performed.
+
+\paragraph{Local conversion.}
+Let $\sigma$ be the two-mode state before conversion. For
+$|\psi^-\rangle=(|01\rangle-|10\rangle)/\sqrt2$ the witness
+$(|\psi^-\rangle\langle\psi^-|)^{T_B}=\frac12 I-
+|\Phi^+\rangle\langle\Phi^+|$ acts on the two-qubit subspace.
+The coherent $E_0\otimes E_0$ contribution to its expectation is
+$\langle\psi^-|\sigma^{T_B}|\psi^-\rangle$. Under the balanced
+beam splitter the vector becomes one excitation of the minus
+mode and vacuum of the plus mode, up to sign. The characteristic
+function of $\sigma^{T_B}$ factors by \eqref{eq:blocks}. For a
+centered one-mode Gaussian with covariance $V_+$ the vacuum
+matrix element is $1/\sqrt{\det(V_++I/2)}$ by Gaussian integration.
+For $(1/2-d)I$ the trace-one Gaussian operator has number weights
+$(1-d)^{-1}[-d/(1-d)]^j$. This follows by summing the oscillator
+thermal series, valid also at this negative ratio since $d<1/2$.
+Thus the qubit output obeys the exact identity
+\begin{align}
+ F_{\Phi^+}-\tfrac12
+   &=\frac{d}{(1-d)^2\sqrt{(1+2P+d)^2-4|L_0|^2}}-\mathcal B ,
+   \label{eq:bell}\\
+ \mathcal B&=\tfrac12\big[\Pr(N_A\ge2,N_B=1)
+                         +\Pr(N_B\ge2,N_A=1)\big],
+ \nonumber
+\end{align}
+where the probabilities refer to the number operators of the two
+input modes to \eqref{eq:reset}. Indeed, resetting at least one
+mode adds only diagonal contributions to this witness, and only
+when the other mode has one excitation.
+
+For example, the first probability is bounded by
+$\langle N_A(N_A-1)N_B\rangle/2$. This moment is normally
+ordered. Its 15 Wick pairings each have magnitude at most $M^3$
+because every contraction is bounded by $M=P+d$. The same
+estimate holds with the two modes exchanged. Dropping
+$-4|L_0|^2$ in the square root now proves \eqref{eq:gap}.
+
+\paragraph{Attenuation for a positive margin.}
+Writing $d_0=\eta\Dstar-\nu$, $M_0=\eta m$, the choice
+\[
+  0<r\le\min\left\{1,\frac{1}{2M_0},
+                         \sqrt{\frac{d_0}{30M_0^3}}\right\}
+\]
+gives $F_{\Phi^+}-1/2\ge r d_0/4>0$.
+This strict witness extends from the covariance completion to
+compact smooth approximants. In particular the needed number
+probabilities are differences of finite Fock matrix elements of
+the full state and its marginals. They depend continuously on
+the covariance by integration against their Gaussian times
+polynomial characteristic functions.
+
+\paragraph{Efficiency at large separation.}
+At the crossing, the slope of $\mu(x)$ in \eqref{eq:crossing}
+can be obtained in two ways. The eigenvalue is simple in one
+real component because the kernel is strictly positive, and
+the series is differentiable in trace norm for $\xi>2$ by the
+ratio test. The Rayleigh quotient on the fixed optimizing mode
+touches $\mu$ from below at $\lambda$ and hence has the same
+derivative. The mode stays in the same completion locally in $x$,
+since $P+dC=(1-d)P+dQ$, where $Q=P+C$, and both weights
+stay bounded away from zero near $\lambda$. The moment expansion gives a lower bound on that
+derivative by retaining the common first three factors in the
+logarithmic derivative of every coefficient. This yields
+\begin{equation}
+ \frac{\pi\Dstar(1-\Dstar)}{m}
+  =\mu'(\lambda)\ \ge\
+  2\lambda\sum_{j=1}^3\frac{1}{\lambda^2+(2j-1)^2}.
+ \label{eq:slope}
+\end{equation}
+In fact $m$ and $p$ are both of order $\lambda\Dstar$ at large
+separation. For the other direction, the derivative of each
+coefficient of index $j$ in \eqref{eq:crossing} is at most
+$2j/\lambda$ times that coefficient at the crossing.
+The rank-one term multiplying it has trace $1/(2j)$.
+The sum of the coefficients is bounded uniformly as
+$\xi\to\infty$. The first two are bounded by \eqref{eq:delta}
+and, from the second onward, successive ratios are at most
+$(4+(\lambda^2+25)/14)/\xi^2<2/3$ for all sufficiently large
+$\xi$, by the ratio below. Thus the derivative operator has
+trace $O(1/\lambda)$ and is positive, which bounds
+$\mu'(\lambda)$ from above. Together with \eqref{eq:slope}
+this proves the claim and $p/\Dstar\to\infty$.
+
+In the lossless case take
+$r=1$ and apply \eqref{eq:gap}. The relative error is
+$O(m+\Dstar+m^3/\Dstar)=O(\lambda\Dstar)$.
+For the upper bound, a normalized rank-one partial-transpose
+witness cannot certify more than the negativity. Deterministic
+local processing does not increase negativity \cite{Vidal}.
+For one Gaussian mode per side only one transposed symplectic
+eigenvalue can lie below $1/2$ \cite{Simon,Gaussian}, and the
+best possible negativity is $\Dstar/(1-2\Dstar)$.
+\end{proof}
+
+\subsection{Rechecking the finite crossings}
+For clarity we include a separate verification of the five numerical
+brackets from Ref.~\cite{Diamonds}, starting at \eqref{eq:crossing}.
+Index its coefficients $a_n$ by $j=n+3$. The first $N$ terms
+have the same nonzero spectrum as the positive matrix
+$B_{ij}=a_j/(6+i+j)$, $0\le i,j<N$, by taking the Gram matrix
+of the monomials and applying a diagonal similarity.
+The coefficient ratio
+\[
+ r_n=\frac{a_{n+1}}{a_n}
+ =\frac{4+(x^2+25)/[(n+1)(n+6)]}{\xi^2}
+\]
+is decreasing. Once $r_{N-1}<1$ the omitted trace is at most
+$a_N/[(6+2N)(1-r_{N-1})]$. At the lower endpoint the script
+\texttt{crossing.py} bounds this tail by $10^{-15}$ and verifies
+$Bv<(1-10^{-15})v$ componentwise on a positive trial vector.
+At the upper endpoint it verifies $Bv>v$. The row inequalities,
+positivity and monotonicity enclose the crossing within $10^{-10}$
+using directed integer arithmetic. The trial vector is generated by
+iteration without any convergence assumption. This check is conditional
+on the kernel, independently of its derivation from field theory.
+
+The checks in \texttt{review\_checks.py} also evaluate the
+frequency columns before the contour integration used to obtain
+\eqref{eq:crossing}. A second calculation for $\xi=2.1,3$ starts
+with the time and Laplace transform on the image intervals. With
+$p$ now a clock frequency, set
+\[
+ d_\delta(p)=p(p^2+4)(p^2+16)
+   \frac{1-\delta+\delta\ee^{\pi p}}{\ee^{\pi p}-1},\qquad
+ \delta=(1+\ee^{\pi x})^{-1}.
+\]
+It computes the largest squared singular value of the transfer
+kernel on $\dd z\,\dd p$ for $z>0$, $p\in\R$,
+\[
+ \frac{z^{5/2}\ee^{-z(1-2/\xi)/2}}{2\pi\xi^3\sqrt{d_\delta(p)}}
+ \int_{\R}\!\operatorname{sech}^6 y\,
+ \ee^{\ii py+z(\tanh y-1)/\xi}\dd y .
+\]
+The two routes agree on the level and slope to within $10^{-12}$
+at the tested crossings. They give $m$ near $1.04341\times10^{-3}$
+and $9.70425\times10^{-9}$, respectively. These quadratures are
+diagnostics. The integer crossing test uses \eqref{eq:crossing}
+directly and supplies the error bounds in Table~\ref{tab:signal}.

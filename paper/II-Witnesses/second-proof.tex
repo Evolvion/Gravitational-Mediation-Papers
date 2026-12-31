@@ -1,0 +1,63 @@
+\subsection{Two lower certificates with a nonzero second moment}\label{app:w-second}
+\begin{proof}[Proof of Theorem~\ref{th:fourier} at $C=1$]
+Keep $h=9.89$, $a=b=1/2$, $Z,X$ and $M=2$, but now use
+$J=10^6$ and \eqref{eq:second-grid}. Check both $.1479886$
+and $.14798865$ for $u$, with $K$ fixed. Summing the
+seven roots gives $G_{jl}=\delta_{jl}+\rho\,\mathbf1_{|j-l|=2}$
+on these five sites. It is positive definite by diagonal dominance.
+The alternating sign matrix commutes with $G$ and interchanges
+$D_+,D_-$. Thus we integrate $\|G^{1/2}A G^{1/2}\|_1$ with
+$A=2D_+$, retaining the phases. Each edge contributes
+$f=f_h(t),-f$ to the diagonal and $g=Vf e^{-2iht}$ to the upper
+edge. A scalar entry error costs at most its modulus since
+$\|G^{1/2}|j\rangle\langle l|G^{1/2}\|_1=1$.
+
+\paragraph{Counting positive roots.}
+In $n=32768$ bins apply \eqref{eq:bin-rule} to both $f$ and $g$.
+The integrated trace-norm error is at most
+$2(2000+29^4)/(48n^4)$. Indeed
+$\|f^{(k)}\|_1\le(2h)^{k/2}\sqrt{k!}\le9^k$ for $0\le k\le4$,
+so Leibniz's rule gives $\|g^{(4)}\|_1\le29^4$.
+Reflection $\xi\mapsto1-\xi$ reverses the chain and conjugates
+the edge phases. Reversal of the sites, an overall minus sign
+and alternating site signs therefore preserve the norm.
+The file \texttt{moment\_grid.py} uses only the first half.
+
+For the rounded bin matrix $\widehat A$, compute the characteristic
+polynomial of $\widehat A G$ by Newton identities after clearing
+denominators. Its roots are real since this matrix is similar to
+$G^{1/2}\widehat A G^{1/2}$. Sign changes of the polynomial
+translated by $x$ count roots strictly above $x$ by Descartes'
+rule applied in both directions, ignoring zero coefficients.
+Bisection bounds every positive root from below. Twice their
+sum less the trace gives a lower bound on the trace norm.
+
+In units of $10^{-26}$, evaluate $e^{-x}$ and $e^{ix}$ for
+$0\le x<40$ at $x/64$ through degree 28. Each term costs less
+than six units by the recursion $e_j\le5e_{j-1}/8+2$ and the
+remainder costs less than one. Six squarings with errors bounded
+by $e\mapsto3e+2$ take 175 units to fewer than 200000.
+Machin's formula and integer roots bound $\sqrt{h/\pi}$ within
+two units. The resulting component error before truncation to
+$10^{-15}$ is below $10^{-17}$, since the four factors have
+modulus below three and each error is below $5\times10^{-21}$.
+Charge $24(10^{-17}+10^{-15})$ for four edges. Including the
+tail and \eqref{eq:tagloss} gives $S>2+5.8\times10^{-8}$ at
+$.1479886$ and $S>2+7\times10^{-9}$ at $.14798865$.
+
+\paragraph{A second calculation.}
+The file \texttt{moment\_dual.py} instead chooses a Hermitian
+matrix $B$ in every bin. For each value of $u$ the 65536 tests $G\pm B\succ0$
+by fraction-free elimination imply
+$\operatorname{tr}(BA)\le\|G^{1/2}AG^{1/2}\|_1$ and $|B_{jl}|\le1$.
+Numerical signs only propose $B$. Integrate this linear functional
+by Simpson's rule in each bin without reflection. On $[-2,2]$
+both fourth derivatives are bounded by
+$2(45^4+120\cdot45^2+1200)<9\times10^6$.
+Outward Gaussian recurrences and repeated multiplication by a
+single phase step in units $10^{-24}$ give component errors below
+$10^{-13}$ (the complex power costs at most $12(4n+1)$ units).
+Charging $24[9\times10^6/(2880 n^4)+10^{-13}]$ and the same
+tail and resolution bounds independently gives both stated bounds.
+Both calculations use finite binary measurements via \eqref{eq:respond}.
+\end{proof}

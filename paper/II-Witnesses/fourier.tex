@@ -1,0 +1,195 @@
+\section{How much overlap suffices?}\label{sec:fourier}
+For the fixed-branch law \eqref{eq:pathlaw}, the noise that remains
+after accounting for the shared fluctuations is measured by
+\[
+                       u=C^2(k^{-2}-1).
+\]
+A long grid at Bob makes part of the shared fluctuation accessible
+through his matter state. Bob uses that information within a binary
+measurement. He receives no field record and discards no trials.
+
+\paragraph{The required physical overlap increases with noise.}
+Allow arbitrary finite arrays with two paths at Alice and one
+raw use. Set $X=kx$ in \eqref{eq:pathlaw}. The phase becomes
+$Xy-X'y'$ and the damping exponent is
+\[
+ -\tfrac12 C(\Delta X+\Delta y)^2
+    -\tfrac12 (u/C)(\Delta X)^2 .
+\]
+At fixed coordinates $X,y$, increasing $u/C$ adds a random local
+phase at Alice. Increasing $C$ at fixed $u/C$ adds a shared
+Gaussian random phase, again a mixture of local rotations.
+Neither change can increase the optimal raw CHSH value since
+the rotations can be absorbed into the measurements. The
+rescaling of Alice's array is allowed in this optimization.
+For vector-valued paths, project Bob's differences onto the
+direction of Alice's projection into their span. The orthogonal
+remainder contributes only local random phases at Bob.
+
+Let $u_*(C)$ be the supremum of $u$ allowing a violation.
+Theorems~\ref{th:fourier} and~\ref{th:exclusion} below give
+$0<u_*(C)<\infty$. Continuity for a fixed violating experiment
+makes the violation interval open at its upper endpoint. Thus
+\begin{equation}\label{eq:w-overlap-order}
+ \begin{gathered}
+ \frac{u_*(C)}{C}\ \text{is nonincreasing},\\
+ k_*(C)=\left(1+\frac{u_*(C)}{C^2}\right)^{-1/2}
+ \ \text{is strictly increasing}.
+ \end{gathered}
+\end{equation}
+Some finite array violates exactly when $k>k_*(C)$.
+This orders the physical overlap threshold without deciding
+monotonicity of $u_*(C)$ itself. The argument allows the path
+spans to change with the rates.
+
+\begin{theorem}[Fourier grid]\label{th:fourier}
+For any finite $C\ge1$ and
+\begin{equation}\label{eq:kcondition}
+                      u\le .14798844 ,
+\end{equation}
+two paths at Alice and a finite grid at Bob give $S>2$ from a
+product state in one use. At most $5\lceil10^6 C\rceil$ paths
+at Bob suffice. At $C=1$ the range extends to $u\le .14798865$
+using $7\times 10^6$ paths. The $2$-by-$512$ grid at $C=1$ in
+Table~\ref{tab:w-scales} gives $S>2.00124$ at $k=.934$.
+\end{theorem}
+
+\subsection{Momentum shifts and the optimal response}
+For a pure product input let $a,b$ be Alice's path probabilities
+and let $|v_p\rangle=\sum_j w_j e^{ipy_j}|j\rangle$ denote Bob's
+normalized input with a momentum shift $p$. Set
+$K=kL$, $h=K^2/(2C)$ and $V=e^{-uh}$. Up to local phases, the state is
+the average over $p\sim N(0,C)$ of
+\begin{equation}\label{eq:momentblocks}
+ \begin{pmatrix}
+ a|v_p\rangle\langle v_p| &
+ \sqrt{ab}\,V e^{-iKp}|v_p\rangle\langle v_{p+K}|\\
+ \text{adjoint} & b|v_{p+K}\rangle\langle v_{p+K}|
+ \end{pmatrix}.
+\end{equation}
+This follows by applying the Gaussian characteristic function to
+\eqref{eq:pathlaw}. The vectors $v_p$ need not be mutually orthogonal.
+
+Fix Alice's two spin settings. With
+$H_\pm=\operatorname{tr}_A[((A_0\pm A_1)\otimes I)\rho]$, Bob's
+optimal score is
+\begin{equation}\label{eq:respond}
+            S_{\rm best}=\|H_+\|_1+\|H_-\|_1 .
+\end{equation}
+He measures the spectral signs, choosing either sign at a zero
+eigenvalue. This follows by maximizing the two linear terms in
+\eqref{eq:w-score} separately \cite{Qudit}. For example, on the
+$24$- and $48$-path grids below, keeping the sine amplitudes and
+using $Z,X$ at Alice gives numerical optima of $2.07143$ and
+$2.04046$ at $k=.97$ and $.95$. The analytic settings in
+Table~\ref{tab:w-scales} give simpler, certified scores.
+
+\paragraph{Why a long register helps.}
+Set $t=p/K$. A shift by $K$ joins consecutive points on the
+chain $t=\xi+j$, with $0\le\xi<1$ and integer $j$. For any fixed
+$\xi$ the conditional operators in \eqref{eq:respond} are sums of
+two-site matrices along this chain. The inner products between
+Bob's vectors depend only on the integer differences. An auxiliary
+Fourier register within Bob's paths can resolve $\xi$ to arbitrary
+accuracy without resolving $j$. Coherence between neighbors survives.
+Appendix~\ref{app:w-limit} proves that the integral of the two trace
+norms, optimized over these inner products, gives the exact
+supremum over finite Bob registers up to an explicit Gaussian
+tail. This reduces the dimension problem to a moment problem.
+
+For the uniform bound take equal probabilities at Alice and
+use $Z,X$. We need only four edges of the chain and five mutually
+orthogonal modes. After removing phases the two signs give the same
+trace norm. At $h=9.89$ the limiting score exceeds two by more than
+$1.6\times10^{-9}$ even at the endpoint in \eqref{eq:kcondition}.
+The finite size in the theorem limits the loss from Fourier
+resolution to $10^{-9}$. This conservative count has no claim to
+minimality.
+
+\paragraph{A small overlap between shifts.}
+At $C=1$, give the seven roots $\theta_s=2\pi s/7$ probabilities
+\begin{equation}\label{eq:second-grid}
+ p_s=(1+2\rho\cos(2\theta_s))/7,\qquad \rho=.0024,\qquad 0\le s<7 .
+\end{equation}
+The five modes now have overlap $\rho$ two steps apart. At
+$u=.1479886$ and the same $h$ the finite score exceeds
+$2+5.8\times10^{-8}$ (Appendix~\ref{app:w-second}).
+The same weights at fixed $K$ still violate at $u=.14798865$.
+At the first value, orthogonal modes give a numerical limiting
+score about $2-1.61\times10^{-7}$. This comparison holds the
+populations and spin settings fixed. It does not optimize the
+orthogonal family.
+
+\subsection{Smaller registers}
+The following examples were found by varying positions, weights
+and the shift $K$ in \eqref{eq:respond}. We rounded the inputs
+and checked each resulting inequality by integer arithmetic.
+All use $C=1$, with $Z$ and a transverse observable at Alice.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Bob paths & Sufficient $k$ & $10^6(S-2)>$\\
+\midrule
+ 3 & .99787 & 180\\
+ 4 & .99050 & 75\\
+ 6 & .98633 & 12\\
+ 8 & .97476 & 39\\
+12 & .96444 & 13\\
+16 & .95430 & 14\\
+24 & .94509 & 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each entry bounds the smallest sufficient overlap from
+above. The search gives no corresponding lower bound. The script
+\texttt{finite\_paths.py} contains all coordinates and amplitudes.
+Appendix~\ref{app:w-finite} explains its sign and rounding checks.
+
+\subsection{A period-four grid with fixed measurements}
+Choose $N=4R$ Bob coordinates, $m>0$ a real scale parameter, and set
+\[
+ \begin{gathered}
+ K=\sqrt{\pi m},\quad L=K/k,\quad h_y=\pi/(2K),\\
+ y_j=(j-(N-1)/2)h_y,\\
+ w_j=\sqrt{\tfrac{2}{N+1}}\sin\frac{(j+1)\pi}{N+1}.
+ \end{gathered}
+\]
+The following orthonormal Fourier basis has spacing $K/R$ in
+momentum and period $4K$ up to a global phase.
+\[
+ \begin{gathered}
+ |p_l\rangle=N^{-1/2}\sum_{j=0}^{N-1}e^{i p_l y_j}|j\rangle,\\
+ p_l=(l-(R-1)/2)K/R,\quad 0\le l<N .
+ \end{gathered}
+\]
+Pair $p_l$ and $p_{l+R}=p_l+K$ for $0\le l<R$, in that order.
+Use $\alpha=\pi/4,\ \phi_l=Kp_l-\alpha$ and a common angle $\theta$.
+Assign $-1$ on bins $2R,\ldots,3R-1$ and $+1$ on the last $R$ bins.
+
+For $1-N\le d<N$, let $r_d=\sum_{j}w_j w_{j+|d|}$, omitting
+out-of-range indices. Define
+\begin{align*}
+ \mathcal W(v)&=\sum_{l=0}^{R-1}\cos(p_l h_y v),\\
+ b_d&=N^{-1}r_d e^{-C\pi d^2/(8m)},\\
+ P_{\rm c}&=\sum_d b_d \mathcal W(d),\\
+ P_{\rm o}&=\sum_d (-1)^d b_d \mathcal W(d),\\
+ P_{\rm s}&=(1-P_{\rm c}-P_{\rm o})/2,\\
+ G_f&=\frac1N\sum_d r_d \mathcal W(d-2m)\\
+ &\quad{}\times\exp\left[-\frac{C\pi}{2}
+    \left(\frac{(d-2m)^2}{4m}+m(k^{-2}-1)\right)\right].
+\end{align*}
+The exact score of the stated settings is
+\begin{equation}\label{eq:finiteFourier}
+  S=2\left[(P_{\rm c}-P_{\rm s})\cos\theta+G_f\sin\theta+P_{\rm s}-P_{\rm o}\right].
+\end{equation}
+
+Appendix~\ref{app:w-finite} derives this formula including the
+reverse transfer. Figure~\ref{fig:w-grids} shows how the fixed
+settings respond to changes in overlap.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{grids.pdf}
+\caption{Three finite Fourier measurements at $C=1$. Each curve
+holds $m$ and the angle fixed as in Table~\ref{tab:w-scales} and sets $L=K/k$.
+The dots have separate interval certificates. The curves are
+analytical design predictions, with no optimization at each point.}\label{fig:w-grids}
+\end{figure}

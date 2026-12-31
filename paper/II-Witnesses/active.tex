@@ -1,0 +1,179 @@
+\section{The invariant set for a driven qubit pair}\label{sec:w-activeproof}
+
+\begin{lemma}[Stability of the spin bound under filtering]\label{lem:w-frame}
+Let a normalized two-qubit state have vanishing one-body spin means
+and correlation matrix $T$ with $\|T\|_{\mathrm F}\le1$.
+Every nonzero product-filter outcome, after normalization, has the
+same norm bound. Any state with the norm bound satisfies CHSH for
+all binary settings.
+\end{lemma}
+\begin{proof}
+Use local rotations to put the two
+positive filter effects in the form $I+fZ,I+hZ$ up to scale, with
+$|f|,|h|\le1$. Write its spin matrix in these frames as
+\[
+ T_*=\begin{pmatrix}D_*&\vec u\\\vec v^T&b_*\end{pmatrix},
+ \qquad U_*=1-f^2,\quad V_*=1-h^2.
+\]
+Output rotations do not affect the norm. The filtered spin matrix is
+\[
+ T'=\frac{1}{1+fhb_*}
+ \begin{pmatrix}
+ \sqrt{U_*V_*}\,D_*&\sqrt{U_*}\vec u\\
+ \sqrt{V_*}\vec v^T& b_*+fh
+ \end{pmatrix}.
+\]
+The three blocks other than the last scalar have total squared norm
+in the numerator bounded by $\max(U_*,V_*)(1-b_*^2)$. This fits within
+\[
+ (1+fh b_*)^2-(b_*+fh)^2=(1-b_*^2)(1-f^2h^2),
+\]
+proving the first inequality. A zero denominator corresponds to a
+branch of zero probability. This calculation includes rank-one effects.
+
+
+For qubit spin observables the maximum CHSH value is
+$2\sqrt{t_1^2+t_2^2}$ for the two largest singular values of $T$
+\cite{HHH}. Indeed, the sum and difference of Bob's two unit vectors
+are orthogonal with lengths $2\cos\theta,2\sin\theta$. Optimize
+Alice's directions, then $\theta$ and the orthogonal pair. This is
+at most $2\|T\|_{\mathrm F}$. More general binary observables compress
+on each supported qubit to Hermitian contractions. The extreme points
+are spin observables and $\pm I$. A constant setting commutes with the
+other local setting, giving CHSH at most two. This also covers arbitrary
+local output dimensions by compression to each branch support.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:active}]
+For a possibly unnormalized positive operator $D$, write
+$R_{\mu\nu}(D)=\Trq(D\,\sigma_\mu\otimes\sigma_\nu)$ with $\sigma_0=I$,
+and use subscript $s$ for the spatial $3\times3$ block. Consider the cone
+\[
+ {\cal K}=\left\{D\succeq0:\ \|R_s(D')\|_{\mathrm F}\le R_{00}(D')
+ \text{ for every }D'=(F\otimes G)D(F\otimes G)^\dagger\right\}.
+\]
+It is closed and convex. Product states have spin blocks that are outer
+products of Bloch vectors of norm at most one, so it contains every
+separable state. It is invariant
+under product filters by composition. This includes zero-probability
+outcomes. We must prove invariance under the joint generator.
+
+\paragraph{The moving normalization.}
+First let $D$ be positive definite. Minimize $R_{00}(D')$ over $F,G$
+of determinant one, and call the minimum $f(D)$. This is the filtering
+normal form of \cite{VDD}. We give the facts needed for differentiation.
+Since $D\ge\delta I$ for some $\delta>0$, the objective is at least
+$\delta\Trq(F^\dagger F)\Trq(G^\dagger G)$. Each trace is at least
+two, so minimizers exist and their norms are locally bounded. Varying
+each minimizing filter on the left by $\exp(\tau\,\sigma_i/2)$ gives
+vanishing one-body means. After local rotations the normalized array is
+\[
+ R(D')/f(D)=\operatorname{diag}(1,T),\qquad
+ T=\operatorname{diag}(t_1,t_2,t_3),\quad \Sigma=\sum_i t_i^2 .
+\]
+Signed entries permit proper rotations. Full rank implies
+$\|T\|_{\rm op}<1$, since no product spin can have expectation $\pm1$.
+Any further determinant-one filter has effects of the form
+$\cosh r\,I+\sinh r\,{\bf n}\cdot\sigma$ and
+$\cosh s\,I+\sinh s\,{\bf m}\cdot\sigma$, with $r,s\ge0$. Its
+trace ratio is at least
+$\cosh r\cosh s-\|T\|_{\rm op}\sinh r\sinh s$, strictly above one
+unless both boosts vanish. Hence minimizing effects are unique.
+Lemma~\ref{lem:w-frame} shows
+$D\in{\cal K}$ exactly when $\Sigma\le1$.
+
+The derivative of $f$ along a smooth path is given by the derivative
+with the filters frozen. Indeed, evaluating the difference in objectives
+at the old and new minimizers gives upper and lower bounds on the
+increment. Local compactness and uniqueness imply convergence of the
+minimizing effects. To avoid choosing smooth axes,
+use $\widetilde D=(Y\otimes Y)D^T(Y\otimes Y)$. For determinant-one
+filters $YF^TY=F^{-1}$, so $\Trq(D\widetilde D)$ is unchanged by
+filtering. In the zero-mean frame
+\[
+ \mathcal B(D):=2\Trq(D\widetilde D)-f(D)^2=\tfrac12 f(D)^2(\Sigma-1).
+\]
+In an arbitrary frame $4\Trq(D\widetilde D)$ equals the squared trace
+plus the squared spin norm minus the squared norms of the two one-body
+vectors. Both vectors vanish at the instant of normalization. With
+$\dot R=R((F\otimes G)\dot D(F\otimes G)^\dagger)/f(D)$ at that instant,
+\begin{equation}
+ \dot{\mathcal B}=f(D)^2\big(T:\dot R_s-\dot R_{00}\big),
+ \label{eq:active-s}
+\end{equation}
+where the colon is the Frobenius inner product. Local Hamiltonians
+contribute zero by invariance under local unitaries.
+
+\paragraph{The generator in this frame.}
+Define real three-vectors by
+\[
+ \sqrt{g_A}\,FZF^{-1}=(x+i u)\cdot\sigma,\qquad
+ \sqrt{g_B}\,GZG^{-1}=(y+i v)\cdot\sigma.
+\]
+Squaring gives $x\cdot u=y\cdot v=0$. Put
+$h=g_{AB}/\sqrt{g_Ag_B}$ and $w=4\omega/\sqrt{g_Ag_B}$.
+Both lie in $[-1,1]$. At zero denominator both numerators vanish
+and we take $h=w=0$. With $[x]_\times z=x\times z$, write
+\[
+ K(x,u)=\begin{pmatrix}0&u^T\\u&[x]_\times\end{pmatrix},
+ \qquad L(x,u)=K(-u,x).
+\]
+For $H=(x+i u)\cdot\sigma$ these are the real Pauli representations of
+$E\mapsto-i(HE-EH^\dagger)/2$ and $E\mapsto(HE+EH^\dagger)/2$.
+Use subscripts $A,B$ for arguments $(x,u),(y,v)$ respectively. In
+the frozen frame, with $R=\operatorname{diag}(1,T)$, the joint part is
+\begin{equation}
+ \dot R=\tfrac12\big[K_A^2R+R(K_B^2)^T\big]+hK_AR K_B^T
+   +\tfrac w2\big[K_AR L_B^T+L_AR K_B^T\big].
+ \label{eq:active-k}
+\end{equation}
+For each cyclic triple $(i,j,k)$ set $d_i=t_j^2+t_k^2$ and
+$c_i=t_jt_k$. Multiplication gives
+\begin{align}
+ T:\dot R_s-\dot R_{00}
+  ={}&\tfrac12(\Sigma-1)(|u|^2+|v|^2)-\tfrac12 Q, \label{eq:active-Q}\\
+ Q={}&\sum_i d_i(x_i^2+u_i^2+y_i^2+v_i^2)
+  -2\sum_i c_i\big[2h x_i y_i-w(x_i v_i+u_i y_i)\big].\nonumber
+\end{align}
+For example, the $h$ term loses $u^TTv$ against the trace derivative,
+leaving $T:([x]_\times T[y]_\times^T)=2\sum_i c_i x_i y_i$.
+The same cancellation applies to each of the two Hamiltonian terms.
+
+\paragraph{A common multiplier for the three axes.}
+We show $Q\ge0$. Affinity reduces the proof to $h,w=\pm1$.
+At a corner replace $y_i,v_i,u_i$ by
+$h\,\operatorname{sgn}(c_i)y_i,-w\,\operatorname{sgn}(c_i)v_i,
+-wh\,u_i$, taking $\operatorname{sgn}(0)=1$. This preserves the two
+orthogonalities and puts the cross terms in the form
+$-2\sum_i a_i(2x_i y_i+x_i v_i+u_i y_i)$ with $a_i=|c_i|$.
+
+Let $\lambda$ be the median of $t_1^2,t_2^2,t_3^2$.
+Add the vanishing quantity $2\lambda(x\cdot u+y\cdot v)$ to $Q$.
+In the variables $(x_i\pm y_i,u_i\pm v_i)/\sqrt2$ its blocks are
+\begin{equation}
+ \begin{pmatrix}d_i\mp 2a_i&\lambda\mp a_i\\
+                 \lambda\mp a_i&d_i\end{pmatrix}.
+ \label{eq:active-block}
+\end{equation}
+For $p=\max(|t_j|,|t_k|)$ and $q=\min(|t_j|,|t_k|)$ the same
+$\lambda$ lies in $[q^2,p^2]$ for \emph{every} pair. Hence
+$|\lambda-pq|\le p(p-q)$ and $\lambda+pq\le p(p+q)$.
+As $d_i=p^2+q^2$ and $d_i\mp2a_i=(p\mp q)^2$, both blocks are
+positive semidefinite, proving the claim.
+
+Combining \eqref{eq:active-s} and \eqref{eq:active-Q} now gives
+\begin{equation}
+ \dot{\mathcal B}\le(|u|^2+|v|^2)\mathcal B.
+ \label{eq:active-integrate}
+\end{equation}
+On a continuous interval the unital evolution preserves a lower
+bound $D\ge\delta I$, so the minimizing filters and their inverses
+are bounded. The coefficient on the right is bounded. An integrating
+factor gives $\mathcal B\le0$ throughout whenever $\Sigma\le1$ initially. For
+singular inputs use $D+\varepsilon I\in{\cal K}$ and closedness.
+Branchwise composition, mixing and limits of finite protocols complete
+the proof. The cone argument applies to the qubit pair on each history.
+If the final instruments produce larger outputs, refine to single
+product Kraus operators. Each local image has dimension at most two,
+so the final observables compress to contractions as in the lemma. The final Bell statement follows from Lemma~\ref{lem:w-frame}.
+\end{proof}

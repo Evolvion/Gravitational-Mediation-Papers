@@ -1,0 +1,283 @@
+\section{A prospective two-spin test with calibrated backgrounds}\label{ops:design}
+The target here is the signed phase restriction of
+Proposition~\ref{ops:twirl}. A coherent Newtonian phase predicts
+an excess at the chosen geometry. All numbers are conditional
+forecasts. The feasibility of the preparations and the required
+background suppression remains open.
+
+\subsection{Signal and competing forces}
+Consider two identical neutral spheres of mass $m=10^{-14}$ kg and
+density $3500$ kg/m$^3$ (radius $r_0=.88027\,\mu$m) at centre
+distance $D=40\,\mu$m along $x$. In both laboratories the paths lie
+at transverse coordinates $\pm\Delta w(t)/2$, $\Delta=20\,\mu$m.
+During a first ramp of length $\tau_r=.1$ s let
+$w=(1-\cos(\pi t/\tau_r))/2$, hold at one and reverse the ramp
+within a total $T=1$ s. Ignoring extra smearing and compensators,
+$D/(r_0+\Delta/2)=3.676$, inside the common-kernel exclusion region
+of Paper~I. Assume no path information remains in the actuators.
+Define
+\[
+ I_n=\int_0^T[D^{-n}-(D^2+\Delta^2 w^2)^{-n/2}]\,dt .
+\]
+After removal of local phases, the coherent prediction is $e^{icZZ/2}$
+with $c=G_Nm^2 I_1/\hbar=.1467310$ rad at the nominal constants
+\cite{Constants}. For single-flip visibility $V$ and independent
+symmetric errors of $.5\%$ per spin, the predicted statistic is
+\begin{equation}\label{ops:lab}
+ h_{\rm lab}=V(R_s\cos c+R_s^2\sin c),\qquad R_s=.99 .
+\end{equation}
+All four terms use one path coherence. The mixed terms use two spin
+readouts.
+
+These scales are targets in matter-wave proposals \cite{White,Scan,Screen}.
+For comparison, $170{,}000$ Da in the sodium nanoparticle experiment
+\cite{Sodium} is about $2.82\,10^{-22}$ kg, a factor $3.5\,10^7$
+below the assumed mass. The peak transverse force on one arm is
+$m\pi^2\Delta/(4\tau_r^2)=4.93\,10^{-17}$ N. A one-Bohr-magneton
+actuator would require a peak gradient of $5.32\,10^6$ T/m, before
+any allowance for closure, nonlinear fields or recoil.
+
+For permittivity $\epsilon=5.68+1.1\,10^{-4}i$ \cite[App.~B]{Schut}
+put $f=(\epsilon-1)/(\epsilon+2)$. The free-space retarded dipole
+estimate \cite{Casimir,Screen} gives a competing Casimir--Polder phase
+\[
+ |c_7|=\frac{23c_{\rm light}}{4\pi}(r_0^3\Re f)^2 I_7
+       \simeq277.63\ \mathrm{rad}.
+\]
+It needs a reduction exceeding $27{,}760$ to fit a relative phase
+allowance of $.010$ rad. The shielded apparatus requires a separate
+model. One elementary charge per object would give a Coulomb-to-gravity
+ratio $e^2/(4\pi\epsilon_0G_Nm^2)=3.46\,10^{10}$. A distance scan
+cannot separate two inverse-distance terms. Patch and image forces,
+magnetic cross-talk, vibrations and mechanical and gas correlations
+all require independent calibration.
+
+\subsection{A conditional coherence budget}
+Use $V=\exp(-\sum_j\chi_j)$ for independent processes. Here
+$J_2=\int_0^T w^2 dt=T-5\tau_r/4=.875$ s.
+The estimates use \cite{Rijavec,Schut,White} with the following
+assumptions per laboratory.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Source & Assumption & $\chi_j$\\
+\midrule
+Gas & He at $2\,10^{-16}$ Pa and 1 K & .00512946\\
+Absorption and emission & internal and external 1 K & $1.44\,10^{-7}$\\
+Elastic scattering & Rayleigh approximation & $1.20\,10^{-10}$\\
+Acceleration & $10^{-16}$ m s$^{-2}/\sqrt{\mathrm{Hz}}$ & .00786784\\
+Other phase noise & $.100$ rad rms & .00500000\\
+Spin decay & $.010$ s$^{-1}$ & .01000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Count each gas encounter as complete localization, with cross section
+$2\pi r_0^2$ including diffraction. At pressure $P$ and bath
+temperature $T_b$ this gives
+$2\pi r_0^2TP\sqrt{8k_B T_b/(\pi m_{\rm He})}/(k_B T_b)$.
+For white Gaussian acceleration relative to the laboratory with
+one-sided spectral density $S_a$, the exponent is
+$(m\Delta/\hbar)^2 S_a J_2/4$. The rms phase contribution is
+converted to an exponent by halving its variance.
+
+For the thermal estimates set $\kappa_T=k_B T/(\hbar c_{\rm light})$.
+Integrate cross sections $4\pi k r_0^3\Im f$ and
+$8\pi k^4r_0^6|f|^2/3$ against photon density
+$k^2 dk/[\pi^2(e^{k/\kappa_T}-1)]$ times $c_{\rm light}$.
+For isotropic absorption and emission use
+$1-\operatorname{sinc}(k\Delta w)\le(k\Delta w)^2/6$.
+Elastic dipole scattering has mean squared momentum change
+$2\hbar^2 k^2$ by angular symmetry. With internal temperature $T_i$
+these give, within the assumed approximation,
+\begin{align*}
+ \chi_{\rm abs+em}&\le \frac{80\zeta(6)}{\pi}c_{\rm light}
+  \Im f\,r_0^3\Delta^2 J_2(\kappa_{T_b}^6+\kappa_{T_i}^6),\\
+ \chi_{\rm sc}&\le\frac{8\cdot8!\,\zeta(9)}{9\pi}
+ c_{\rm light}|f|^2 r_0^6\Delta^2 J_2\kappa_{T_b}^9 .
+\end{align*}
+The table uses the upper estimates. Real spectral dependence, surfaces,
+traps and near fields need separate treatment. The resulting forecast
+is $V=.972391$ and $h_{\rm lab}=1.091662$. A $100$ s spin lifetime
+is particularly optimistic. An NV ensemble measurement reported about
+$.5$ s at 77 K \cite{BarGill}. Giving this setup a 2 s lifetime
+would lower $h_{\rm lab}$ to $.669$.
+
+\subsection{Two alternative readouts and one decision rule}\label{ops:decision}
+Before collecting data fix a design, a sample size and a rejection
+threshold. Establish readiness before any private choice. Conditioned
+on all previous history, the channel must be the same for both input
+procedures on each attempt. With probability $\pi_s$ use the masked
+$\ketq{++}$ input of Proposition~\ref{ops:twirl}. Otherwise prepare
+one uniform random path string and pass if the final string is the
+same. Write $y_c$ for the control failure probability.
+Every missing read is a failure. No postselection is allowed.
+
+Choose the science readout after the interaction according to the
+predeclared design. Let $m_s$ be $\gamma$ times the reported mean
+sign on science trials, with failures scored $-1$. Given the past,
+\begin{equation}\label{ops:pass}
+  P_{\rm pass}=\pi_s\left(\tfrac12+\frac{m_s}{2\gamma}\right)
+                      +(1-\pi_s)(1-y_c).
+\end{equation}
+\begin{description}
+\item[Fixed axes.] Take $\pi_s=800/881$, $\gamma=2$ and draw
+$XI,IX,-YZ,-ZY$ uniformly. Pass on $+1$ for the signed observable.
+\item[One bit during readout.]
+Take $\pi_s=125/143$, $\gamma=\sqrt2$. Randomize the direction of
+the message as in Appendix~\ref{ops:distance}. The first laboratory
+reports $a=\pm1$ on $Z$. The second measures $(X-aY)/\sqrt2$ and
+must report $+1$, with both reads present. A first-spin error reverses
+only the $Y$ term and a second-spin error reverses the output sign.
+Before losses the mean is
+$[R_s(p+q)-R_s^2(r_A+r_B)]/(2\sqrt2)$.
+\end{description}
+In both cases $m_s$ has prediction~\eqref{ops:lab} before additional
+waiting, bias and losses. Neither protocol uses protected reference
+qubits. The one-bit procedure assumes a trusted message and conditional
+spin axis. It does not test Bell locality.
+
+\paragraph{False positives.}
+Fix $b=.005$ rad on every relevant history, a maximum upward bias
+of $.005$ in $m_s$ after symmetric attenuation, and $\ell\le y_c+.005$.
+For the conditional readout the bias includes message and axis errors.
+Since $b_0\le1.010$ and $\sqrt2<1.415$, equation~\eqref{ops:mask}
+gives
+\[
+ m_s\le1.015+.405(y_c+.005).
+\]
+In each design $\pi_s(.405)/(2\gamma)\le1-\pi_s$, so substitution
+in~\eqref{ops:pass} eliminates the unknown $y_c$ by setting it to
+zero for the upper bound. This gives $.776851$ and $.877249$ as
+upper bounds respectively. The controls alone cannot establish
+the phase, common-channel or bias assumptions. Any risk of failed
+calibration must enter the total error budget separately.
+
+\paragraph{Power.}
+Allow $1\%$ mass, $2.5\%$ span, $1.25\%$ distance and $.5\%$ duration
+tolerances shared across loops. The phase is smallest at low mass,
+span and duration and large distance. Reverse these for the maximum.
+Widen by $2b$ for a common residual angle. For the reference geometry
+$.12249\le c\le.17226$. Minimize the concave response at the actual
+interval endpoints and maximize the decoherence separately. This
+gives $V\ge.97169$ and $h_{\rm lab}\ge1.07113$ using unrounded bounds.
+For the one-bit variant charge at most $10$ ms extra spin waiting
+after recombination, retaining at least $.9999$ of the second spin's
+coherence with all other losses in budget. Require downward bias
+at most $.005$, missing science probability at most $.001$ and
+$y_c\le.015$. Charging the full loss range gives
+\[
+ m_s\ge
+ \begin{cases}
+  1.07113-.005-4(.001)>1.0621 &\text{fixed axes},\\
+  1.07113(.9999)-.005-2\sqrt2(.001)>1.06319 &\text{one bit}.
+ \end{cases}
+\]
+
+\begin{proposition}[Conditional rejection and power]\label{ops:test}
+Use the following rounded upper null probabilities $p_0$ and lower
+alternative probabilities $p_1$ from~\eqref{ops:pass}. Reject on at
+least $k$ passes in exactly $n$ attempts. The last two columns bound
+false positives and misses from above.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Readout & $p_0$ & $p_1$ & $n$ & $k$ & False positive & Miss\\
+\midrule
+Fixed axes & .7770 & .7857 & 35,900 & 28,079 & .009622 & .049888\\
+One bit & .8773 & .8896 & 10,900 & 9,643 & .009380 & .049678\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+Let $B_p(n,k)$ be the chance of at least $k$ successes in $n$
+independent Bernoulli trials of parameter $p$. At every node of
+a history tree the continuation value is a mixture of the success
+and failure subtrees. For a conditional upper bound $p$, induction
+bounds it by $p B_p(n-1,k-1)+(1-p)B_p(n-1,k)=B_p(n,k)$, since the
+first continuation bound is larger. Reverse the inequalities for
+the lower comparison. This allows dependence across attempts as
+long as the conditional bounds hold.
+
+For the upper tail start at $q^n$, $q=p_0$. Repeatedly multiply
+the preceding mass by $(n-j+1)(1-q)/(jq)$ at step $j$ through
+$j=n-k$. For the miss probability take $q=1-p_1$ through $j=k-1$.
+Sum the initial and subsequent terms. All operations use nonnegative
+quantities and upward rounding at 48 decimal digits, with integer
+powers by repeated squaring.
+\end{proof}
+At ten seconds per cycle including readout, these alternatives require
+$99.72$ and $30.28$ hours excluding calibration and downtime.
+
+\subsection{How much signal survives force cancellation?}\label{ops:echo}
+Suppose an unknown term is precisely a static inverse seventh power.
+Perform two closed loops with identical scaled trajectories, reducing
+both $D$ and $\Delta$ in the second by $\lambda=3/4$. Reverse one
+laboratory's path labels in the second loop. Use fractions
+$1/(1+\lambda^7)$ and $\lambda^7/(1+\lambda^7)$ of total active
+time. The unwanted phase vanishes. The retained Newtonian phase
+relative to spending the whole time at $40\,\mu$m is
+\[
+             \frac{1-\lambda^6}{1+\lambda^7}
+                         =\frac{1924}{2653}=.7252167\ldots .
+\]
+This is optimal among signed loop combinations in the range
+$30$ to $40\,\mu$m. Put $x_i=30\,\mu\mathrm m/D_i$. For signed
+fractions $w_i$ with $\sum|w_i|\le1$ and $\sum w_i x_i^7=0$ set
+$A=(1+\lambda)/(1+\lambda^7)$. Then $x-Ax^7$ decreases on
+$[\lambda,1]$ since $7A\lambda^6>1$, with endpoints $\pm1443/2653$.
+Thus $|\sum w_i x_i|\le1443/2653$. Divide by $\lambda$ and use the
+explicit pair for equality. For several powers $n>1$ the coefficients
+of $\prod_n(1-\lambda^n z)/(1+\lambda^n)$ give signed fractions at
+successive scales $\lambda^j$. Evaluating at $z=\lambda^{-p}$ gives
+the response to power $p$.
+
+The far loop alone gives $244.94$ rad of unwanted phase. Varying one
+parameter of the near loop at a time, the $.010$ rad allowance
+requires a timing error below about $4.81\,\mu$s, relative scale
+drift below $5.83\,10^{-6}$, distance error below $.149$ nm or
+span error below $.509$ nm. This is separate from the common
+tolerances above. The near loop's $.01178$ s ramp raises the gradient
+to $2.88\,10^8$ T/m. Charging an extra $.1$ s between loops to gas
+and spin noise gives $c=.10641$, $h_{\rm lab}=1.05727$ and fixed-axis
+$p_1=.7784$. The same calculation gives $p_1=.7825$ with slower
+$.4$ s ramps at $35\,\mu$m, where the gradient falls to
+$3.33\,10^5$ T/m but the bare competing phase is about $511$ rad.
+At the same $.777$ null ceiling, $1{,}085{,}682$ passes in
+$1{,}395{,}800$ attempts for two loops or $70{,}455$ in $90{,}300$
+for slower ramps give false-positive and miss probabilities below
+$.01$ and $.05$ respectively. Each is a separate predeclared design
+subject to the same residual phase budget.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.94\linewidth]{visibility.pdf}
+\caption{Forecast for fixed axes after tolerances, bias and losses.
+The dot marks the reference design. Every point assumes a separately
+calibrated residual background within budget at that path separation.}
+\label{ops:visibility}
+\end{figure}
+
+\paragraph{Reproducibility and sensitivity.}
+On writing $u=\Delta/D$ and $\rho_r=\tau_r/T$, the ramp is a squared
+sine. Its $2j$-th moment is $\binom{4j}{2j}/2^{4j}$. Hence
+\[
+ \frac{D^n I_n}{T}
+ =\sum_{j\ge1}(-1)^{j+1}\frac{(n/2)_j}{j!}u^{2j}
+ \left[1-2\rho_r+2\rho_r\frac{\binom{4j}{2j}}{2^{4j}}\right]
+\]
+with a rising factorial. For $n=1,7$ and $u<.6$ the unsigned ratio
+is bounded from $j=1$ by $u^2\max(1,(n+2)/4)<1$. Terms through
+62 and 63 enclose the integral. The accompanying
+\texttt{experiment/intervals.py} also bounds the radius by integer
+cube comparisons, encloses the $\zeta(9)$ tail beyond 80 by
+$1/(8\cdot80^8)$ and checks the visibility and power inputs with
+directed arithmetic.
+
+With all other choices fixed, the reference pass forecast crosses
+$.777$ at about $1.61\,10^{-15}$ Pa, acceleration amplitude
+$2.30\,10^{-16}$ m s$^{-2}/\sqrt{\mathrm{Hz}}$, spin lifetime
+$21.6$ s, per-spin readout error $2.10\%$, internal temperature
+$8.83$ K or full split $15.4\,\mu$m. These one-variable crossings
+give no simultaneous margin. Even a significant excess would
+exclude only the calibrated history class. Attribution to gravity
+requires independent limits on other interactions.

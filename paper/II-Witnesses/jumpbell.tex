@@ -1,0 +1,183 @@
+\section{A filtered Bell violation with Poissonian jumps}
+\label{sec:jumpbell}
+
+The generator assumption in Theorem~\ref{th:active} matters.
+Consider the gravitational Poissonian spontaneous localization
+(GPSL) law \cite{GPSL} of Paper~I. For two commuting branch registers
+work in units $\hbar=1$ and write $f_{st}=a_s+b_t$ for the sum of their smeared mass densities,
+$m=\int f_{st}$ independent of $s,t$, and
+$\nu=\gamma_{\rm jump}/m_0$. With $i=st$ the diagonal jumps are
+\[
+ k_i(x)=\sqrt{f_i(x)}\,e^{\idq\Phi[f_i](x)},\qquad
+ \Phi[f](x)=\frac{G_N}{\nu}\int\frac{f(y)}{|x-y|}\,d^3y .
+\]
+Here $s,t=\pm1$ label $Z$ eigenvalues. Starting with both qubits
+in the $+1$ eigenstate of $X$, the exact matter state after time
+$T$, averaged over all jump histories, is
+\begin{equation}
+ 4\rho_{ij}=\exp\left[\nu T\left(\int k_i(x)\overline{k_j(x)}\,d^3x-m\right)\right].
+ \label{eq:jumpbell-state}
+\end{equation}
+This follows by integrating the scalar equation for each entry.
+No direct Newtonian commutator is added.
+
+\begin{proposition}[Two parallel arrays]\label{prop:jumpbell}
+Each laboratory has two parallel square plates of side $L$, common
+thickness $w>0$ and in-plane edge gap $L$. The two arrays have the
+same planar projection and their midplanes are separated by $d$.
+In each laboratory the $+$ branch places masses $(M,50M)$ uniformly
+in the two plates and the $-$ branch places $(0,51M)$ there.
+Smooth the densities by an isotropic Gaussian of coordinate
+standard deviation $\sigma>0$.
+If
+\[
+ \nu M T=1/6,\qquad L\ge10\sigma,\qquad
+ 0\le d\le\sigma/12,\qquad G_N M/(\nu L)\le10^{-4},
+\]
+a single use of \eqref{eq:jumpbell-state} followed by two local filters
+succeeds with probability between $0.00467$ and $0.00511$ and achieves
+CHSH greater than $2.04$. The protocol uses no jump information.
+For $0<w<d$ the bare supports have gap $d-w$.
+\end{proposition}
+
+\begin{proof}
+Use the same success Kraus operator on each side,
+\[
+ F=\frac1{16}\begin{pmatrix}12&-9\\0&4\end{pmatrix},\qquad
+ U=(3X-Z)/\sqrt{10}.
+\]
+The squared Frobenius norm of $F$ is $241/256$. Announce both
+successes before choosing settings. Alice measures $U,Y$, and
+Bob measures $(3U+2Y)/\sqrt{13},(3U-2Y)/\sqrt{13}$.
+
+Number the branches $1$ through $4$ in the order $++,+-,-+,--$.
+Reflection exchanges the laboratories, so $\rho_{12}=\rho_{13}$
+and $\rho_{24}=\rho_{34}$. Both the probability effect and the Bell
+operator are real. Define
+\[
+ (x,y,z,r)=4\Re(\rho_{12},\rho_{14},\rho_{24},\rho_{23}),\qquad
+ v=(1,x,y,z,r-1)^t.
+\]
+Direct multiplication gives
+\begin{equation}
+ \begin{gathered}
+ \begin{pmatrix}D\\J\\K\end{pmatrix}
+ =
+ \begin{pmatrix}
+ 81409&-62208&23328&-41904&23328\\
+ 307633&-145152&127008&-283248&127008\\
+ 4608&0&-4608&0&4608
+ \end{pmatrix}v,\\[3pt]
+ P=\frac D{4\cdot16^4},\quad
+ \beta=\frac{3J+20K}{5\sqrt{13}\,D}.
+ \end{gathered}
+ \label{eq:jumpbell-data}
+\end{equation}
+Here $P$ is the joint success probability and $\beta$ the CHSH
+expectation. In fact $\langle UU\rangle=J/(10D)$ and
+$\langle YY\rangle=K/D$ in the accepted ensemble.
+
+First set $d$, smearing and phases to zero to calculate limiting
+coefficients. In units $L,M$, the cell masses are
+\[
+  (c_{i1},c_{i2})=(2,100),(1,101),(1,101),(0,102).
+\]
+Thus $4\rho^{(0)}_{ij}=\exp[(\sum_\ell\sqrt{c_{i\ell}c_{j\ell}}-102)/6]$
+and $r^{(0)}=1$.
+Integer square-root bounds and alternating series for the exponential
+in \texttt{jumpbell.py} give
+\begin{align*}
+ 0.00488902072&<P_0<0.00488902073,\\
+ 2.10121858552&<\beta_0<2.10121858554 .
+\end{align*}
+
+For finite parameters, the scaled smeared density is
+\[
+ g_i(u,z)=\sum_{\ell=1}^2 c_{i\ell} h_\ell(u)
+ [p_{i\ell} n_A(z)+(1-p_{i\ell})n_B(z)] .
+\]
+Here $h_\ell$ are Gaussian-smoothed unit square indicators, $n_A,n_B$
+are the normalized smoothed thickness profiles and $p_{i\ell}$
+is Alice's mass fraction in cell $\ell$ (arbitrary if empty).
+The excess of $\int\sqrt{g_i g_j}$ over $\sum_\ell\sqrt{c_{i\ell}c_{j\ell}}$
+is at most
+\[
+ 2\sqrt{204}\int\sqrt{h_1 h_2}
+ \ \le\ 2\sqrt{204}\,e^{-L^2/(8\sigma^2)} .
+\]
+The first bound expands the two cross-cell terms by subadditivity
+and bounds each normal overlap by one. For the second, put the facing
+edges at $\mp1/2$. Apply Cauchy--Schwarz with opposite exponential
+weights $e^{\pm\lambda u_1}$ along the gap. The Gaussian moment
+gives $\exp[-\lambda/2+\lambda^2\sigma^2/(2L^2)]$ before minimization.
+
+For the reverse bound, Cauchy--Schwarz retains at least the sum of
+the within-cell overlaps. Match the common fractions of the two
+normal mixtures site by site and pair the remaining fraction
+$|p_{i\ell}-p_{j\ell}|$ across sites. Cauchy--Schwarz applied to
+these parts gives an overlap deficit at most
+\[
+ (1-e^{-d^2/(8\sigma^2)})
+ \sum_\ell\sqrt{c_{i\ell}c_{j\ell}}\,|p_{i\ell}-p_{j\ell}|
+ \ \le\ 2(1-e^{-d^2/(8\sigma^2)}).
+\]
+Indeed $\int\sqrt{n_A n_B}\ge e^{-d^2/(8\sigma^2)}$ by averaging
+the two translated Gaussians over a common thickness coordinate.
+The sum is at most two by the four mass pairs, with equality for
+$i=2,j=3$.
+
+The relative phase is bounded by $b=4\sqrt{\pi}\,G_NM/(\nu L)$.
+Each laboratory moves one mass unit between two cells, so the
+absolute potential difference is at most the larger of their
+unit-mass potentials. Projecting onto the plane bounds each by
+$\int h_\ell(v)/|u-v|\,d^2v\le2\sqrt\pi$. Indeed $0\le h_\ell\le1$
+and $\int h_\ell=1$, so filling the disk of area one centered on $u$
+maximizes this integral. The real part of each
+exponent in \eqref{eq:jumpbell-state} is nonpositive.
+Using $1-\cos t\le t^2/2$ first in the overlap and then for the
+exponential, the change in each of $x,y,z,r$ is bounded by
+\[
+ \epsilon=\frac16\max\left\{2\sqrt{204}\,e^{-L^2/(8\sigma^2)},
+                            \frac{d^2}{4\sigma^2}\right\}
+           +\left(\frac{102}{12}+\frac{17^2}2\right)b^2
+       <0.00037 .
+\]
+Here $\int\sqrt{g_i g_j}\le102$ and the imaginary part of the
+exponent is at most $17b$ in magnitude. This estimate gives
+convergence at fixed positive coupling and fixed smearing as
+$L\to\infty$ and $d/\sigma\to0$.
+
+The sums of the absolute coefficients of $x,y,z,r$ in $P$ and
+$P(\beta-2)$ are below $0.58$ and $0.72$, respectively.
+Consequently $|P-P_0|<0.58\epsilon$ and
+$P(\beta-2)>0.000494-0.72\epsilon$. These prove both bounds. One can retain the cancellations between
+coefficients by evaluating \eqref{eq:jumpbell-data} at all 16 vertices
+of the box $|\Delta x|,|\Delta y|,|\Delta z|,|\Delta r|\le .00037$.
+The denominator stays positive and each ratio is a convex combination
+of its vertex values with weights proportional to the vertex
+denominators. The directed calculation in the companion witness
+checks (\texttt{bounds.py}) gives the stronger $\beta>2.04499$.
+\end{proof}
+
+Each register moves mass $M$ against a fixed background of $50M$.
+The two arrays have strongly overlapping effective profiles even
+when their bare plates are disjoint. Disjoint effective supports
+still give a local protocol as in Paper~I.
+The violation is heralded and arises already from the joint
+square-root measurement in the zero-phase limit. It does not isolate
+a Newtonian force or establish experimental feasibility.
+
+\paragraph{Why the differential proof fails.}
+A separate pointwise check uses the full-rank Bell-diagonal boundary
+state with weights $(12,1,4,1)/18$ in order
+$\Phi^+,\Phi^-,\Psi^+,\Psi^-$. In the frozen frame use
+$H=\left(\begin{smallmatrix}5&5\\3-4i&5\end{smallmatrix}\right)$
+on both sites, with an irrelevant scalar to fix the determinant.
+For a zero-phase jump $\operatorname{diag}(7,5,5,1)$ the transformed jump is
+$K'=[9I+3(A\otimes I+I\otimes A)-A\otimes A]/2$,
+$A=HZH^{-1}=-X-2Y-2iZ$. Direct multiplication gives
+$\operatorname{tr}[(2\rho-I)K'\rho K'^\dagger]=128/81>0$.
+The loss term is local since the squared amplitudes add by site,
+so its tangent contribution vanishes in this frame. This outward
+direction alone would not demonstrate a violation from a product
+state. Proposition~\ref{prop:jumpbell} gives that separate step.

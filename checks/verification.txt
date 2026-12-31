@@ -1,0 +1,622 @@
+Gravitational Mediation I–III
+Local calculations and fresh REVTeX builds
+
+python3 -B verify.py --numerical --pdf
+
+The numerical output below is from the original calculation run. The PDF
+verification was repeated separately after reformatting the manuscripts.
+All three fresh builds matched the revised PDFs byte for byte.
+
+The run used macOS arm64 and Tectonic 0.17.0. Floating-point diagnostic
+values may vary with the platform. This log records script output. The
+separate Lean proof replay is recorded in lean/verification.txt.
+
+Python 3.14.7
+NumPy 2.5.5 SciPy 1.18.1
+
+[checks/I-Geometry/verify.py]
+2.035824329861 < s_1 < 2.035824329862  [secular signs +, -]
+  Pascal tests at N=212. Scaled integer margins 3789, 7178 in units 1e-15.
+2.025418034295 < s_2 < 2.025418034296  [secular signs +, -]
+  Pascal tests at N=251. Scaled integer margins 7903, 8316 in units 1e-15.
+Certified 56 rounded overlap values.
+Finite disks fit in disjoint balls, overlap > 0.789.
+Figure source verified.
+
+[checks/review/geometry/certificates.py]
+Direct Pascal residual certificates for the DP crossings
+  p=1 lower margin ~ 3.78972e-12, upper margin ~ 7.18388e-12 (approx. margins)
+  p=2 lower margin ~ 7.90387e-12, upper margin ~ 8.48524e-12 (approx. margins)
+  All 10 table entries round correctly.
+  Enlarged noncommuting model: trace norm > 1.56 versus commuting cap < 1.39.
+High overlap thresholds in (D-2R)/R
+  k=0.999 p=1 (6.162141631e-7, 6.162141633e-7)   R/d ~ 1622812.423922
+  k=0.999 p=2 (5.741200694e-7, 5.741200697e-7)   R/d ~ 1741795.928720
+  k=0.99975 p=1 (4.11441721e-8, 4.11441722e-8)   R/d ~ 24304778.697188
+  k=0.99975 p=2 (3.90297680e-8, 3.90297682e-8)   R/d ~ 25621469.102140
+  k=.999 |m|=1 gap in (1.112223251e-7, 1.112223253e-7)
+Certified duration factors multiplying hbar/(G*m_A*m_B)
+  n=1: > 21212 at C=1, > 20900 C^3 uniformly for C>=1
+  n=3: > 160900000000 at C=1, > 158000000000 C^7 uniformly for C>=1
+  Gaussian d0>=32 sigma, n=1: dimensionless time > 10000
+  Gaussian d0>=32 sigma, n=3: dimensionless time > 40000000000
+
+[checks/review/geometry/checks.py]
+  Imaginary Bob operator, h=0.35, least compressed slope 0.05
+  Imaginary Bob operator, h=0.40, least compressed slope 7.67251e-17
+  Imaginary Bob operator, h=0.65, least compressed slope -0.25
+  Finite LOCC generator error 0.00512 at step 0.001
+  Finite LOCC generator error 0.000513 at step 0.0001
+  Finite LOCC generator error 5.13e-05 at step 1e-05
+  Direct Coulomb quadrature max error 7.22e-16
+  First three eigenvalues in sectors m=0 through m=4 agree.
+  k=0.6, C=1, n=4: witness 0.604322, trace norm 1.000000, cost 1.000000
+  k=0.8, C=1, n=4: witness 0.878314, trace norm 1.131771, cost 1.333333
+  k=0.96, C=1.25, n=5: witness 1.148807, trace norm 1.432979, cost 2.742857
+  n=64 lower bound 1.26284539, direct witness 1.27067550
+  eta=0.01: scaled p=2 enclosure (floating) [0.0124472004, 0.0135730908]
+  eta=0.001: scaled p=2 enclosure (floating) [0.0135309324, 0.0135488611]
+  eta=0.0001: scaled p=2 enclosure (floating) [0.0135482099, 0.0135484556]
+  Contact coefficient 0.0135484495
+
+[checks/I-Geometry/rotations.py]
+Centered orientations 22, p=1
+  lower s=2.025834, cos(theta)=0, trial quotient 0.70710798461
+  upper s=2.0258359739, 286 arcs through depth 12, largest normalized bound -4.84e-06
+  certified 2.025834 < s_22 < 2.025836
+Centered orientations 22, p=2
+  lower s=2.020195, cos(theta)=1/4, trial quotient 0.70711211892
+  upper s=2.0201999599, 793 arcs through depth 12, largest normalized bound -2.47e-07
+  certified 2.020195 < s_22 < 2.020200
+Centered orientations 23, p=1
+  lower s=2.029957, cos(theta)=0, trial quotient 0.50000614071
+  upper s=2.0299597590, 249 arcs through depth 12, largest normalized bound -2.47e-06
+  certified 2.029957 < s_23 < 2.029960
+Centered orientations 23, p=2
+  lower s=2.022340, cos(theta)=27/100, trial quotient 0.50000552947
+  upper s=2.0223439968, 685 arcs through depth 11, largest normalized bound -6.96e-08
+  certified 2.022340 < s_23 < 2.022344
+
+[checks/I-Geometry/rate.py]
+Slab rate coefficient at equal masses, C=1: 0.067639972093
+  C=1, masses 1, 1: derivative 0.0111021103
+  C=1.25, masses 1.5, 0.7: derivative 0.0037756586
+  Fourier tests on 64, 128, 256 centres per edge: 0.03987687, 0.05020318, 0.05593749
+
+[checks/spectrum.py]
+Fixed-gap example certified, n=64 sine grid gives N > 0.1314016 at k=.8.
+20 angular blocks, first four eigenvalues, largest truncation error 7.22e-16
+Near contact: scaled full sum 0.0135484495, zeta(3)/(128 ln 2) = 0.0135484495
+72 finite Fourier witnesses, including 48 direct partial-transpose matrices.
+  n=16, k=.8, sine grid N >= 0.06845882, supremum 1/6
+  n=64, k=.8, sine grid N >= 0.13533775, supremum 1/6
+  n=256, k=.8, sine grid N >= 0.15809097, supremum 1/6
+
+[checks/modes.py]
+192 real-frame unitary dilations, max error incl. boundary square roots 1.64e-08
+312 integrated Gaussian Kraus multipliers, max error 4.44e-16
+64 Choi derivatives (32 PSD, 32 NPT directions), max error 3.11e-15
+
+[checks/jumps.py]
+Limiting two-cell simulation, P=0.0048890207, CHSH=2.10121858553, with failures mapped to +1: 2.0004948598
+GPSL small-displacement limit J=0.09403159726, d_0=0.14781284241, slope/h^2=-0.02737442215
+  bare D/R=2.03, h=0.001, slope/h^2=-0.027374145
+  bare D/R= 3.5, h=0.001, slope/h^2=-0.027373611
+  bare D/R=   6, h=0.001, slope/h^2=-0.027372045
+60 finite-time tail bounds, largest negativity/bound 0.140656
+
+[checks/assessment/multiplet.py]
+572 direct matrix comparisons, max centered-uniform residual 3.11e-15
+M | peak at k=.999 | peak at k=.99 | numerical crossing | L there
+2 | 2.25281603 | 1.95350978 | 0.992189252 | 7.0529936
+3 | 2.36480616 | 2.01467495 | 0.989353812 | 6.0388074
+4 | 2.42195954 | 2.04908561 | 0.987886647 | 5.6598503
+10 | 2.52627394 | 2.11574857 | 0.985156291 | 5.1099560
+1000000000 | 2.59664772 | 2.16290947 | 0.983267927 | 4.8107000
+L=1.86, M=3, uncentered alpha=0 shift -0.023673671
+M=3, k=.99, L=6.1172353, uniform 45deg 2.01467495, sine 45deg 2.00887536, common-angle eigenmode 2.04011355
+M=4, k=.99, L=5.8929351, uniform 45deg 2.04908561, sine 45deg 2.04744116, common-angle eigenmode 2.07897704
+M=10, k=.99, L=5.5681642, uniform 45deg 2.11574857, sine 45deg 2.13023202, common-angle eigenmode 2.14884603
+M=20, k=.99, L=5.4766624, uniform 45deg 2.13908858, sine 45deg 2.15292291, common-angle eigenmode 2.16638552
+Crossings are estimates for this one construction.
+
+[checks/II-Witnesses/certify.py]
+Two by three raw CHSH > 2.03057 for j>=40C and Cj(1-k)<=1/25.
+verified arithmetic-mean optimization and tail constants
+raw c in [0.7474624279878782229879, 0.7474624279878782229880] N in [0.08128964807015220, 0.08128964807015221]
+heralded c in [0.5292143672068599804010, 0.5292143672068599804011] N in [0.09239880417361704, 0.09239880417361705]
+CHSH at raw peak [1.651785932934, 1.651785932935]
+two-copy negativity [0.175795309907, 0.175795309908]
+success at filtered peak [0.372575165611, 0.372575165612]
+three-copy success [0.269824020650, 0.269824020651]
+three-copy CHSH [2.058932697796, 2.058932697797]
+upper bound on m [0.4731963011, 0.4731963012] band coefficient lower bound [0.0914238479, 0.0914238480]
+
+[checks/II-Witnesses/heralded.py]
+Three-spin example +/- .001: squared norm >= 917523/1000000 allowed < 2933350283/3200000000 quadratic coefficient [0.760174727109, 0.760174727110]
+Rank <= 3: concurrence [0.29854824415270167, 0.29854824415270168], negativity [0.14927412207635083, 0.14927412207635084]
+Rank <= 4: concurrence [0.32434110703282168, 0.32434110703282169], negativity [0.16217055351641084, 0.16217055351641085]
+Triplet limits P, S, all attempts [0.54456552704333, 0.54456552704334] [2.18953068205156, 2.18953068205157] [2.10321187576229, 2.10321187576230]
+Appendix H: CHSH attempts 628703, 4943225, 17060687. Signed spin estimates: 12793860 per axis.
+Bernstein lower bounds (thousandths)
+0 286 376 332 194
+123 482 673 733 693
+575 971 1241 1402 1471
+1516 1900 2205 2439 2606
+3102 3415 3697 3948 4168
+5476 5660 5844 6028 6211
+8769 8769 8769 8769 8769
+Two pairs t [0.19740166558437, 0.19740166558438]
+Two pairs U [0.12055584250583, 0.12055584250584]
+Two pairs w [0.00016382970772, 0.00016382970773]
+Two pairs P [0.02045336736667, 0.02045336736668]
+Two pairs CHSH [2.00435906854605, 2.00435906854606]
+Two pairs all attempts [2.00008915763034, 2.00008915763035]
+Eight filters k=999/1000 reset=True: P, S, all attempts [0.525711892637, 0.525711892638] [2.011182205965, 2.011182205966] [2.005878618662, 2.005878618663]
+Eight filters k=999/1000 reset=False: P, S, all attempts [0.051948054648, 0.051948054649] [2.053538650812, 2.053538650813] [2.002781228758, 2.002781228759]
+Eight filters k=996/1000 reset=False: P, S, all attempts [0.051616687923, 0.051616687924] [2.007044080035, 2.007044080036] [2.000363592080, 2.000363592081]
+
+[checks/II-Witnesses/threshold.py]
+Uniform raw CHSH exclusion at u = 37/250
+Short, long and imbalanced ranges passed. J/v > 1.004 and 1.053 respectively in the last two.
+  h in [5/3,2]    n=64        rectangles=  20    [3, 3, 3, 2, 2, 2, 1, 2, 2]
+  h in [2,3]    n=64        rectangles=  35    [4, 4, 4, 4, 4, 3, 4, 4, 4]
+  h in [3,4]    n=64        rectangles=  31    [4, 4, 4, 4, 4, 2, 2, 3, 4]
+  h in [4,5]    n=96        rectangles=  36    [6, 6, 6, 4, 4, 2, 2, 2, 4]
+  h in [5,21/4]    n=96        rectangles=  17    [5, 3, 2, 2, 1, 1, 1, 1, 1]
+  h in [21/4,6]    n=96        rectangles=  20    [2, 2, 2, 2, 4, 2, 2, 2, 2]
+  h in [6,13/2]    n=96        rectangles=  13    [2, 2, 2, 2, 1, 1, 1, 1, 1]
+  h in [13/2,7]    n=96        rectangles=  13    [2, 2, 2, 2, 1, 1, 1, 1, 1]
+  h in [7,8]    n=128       rectangles=  32    [6, 5, 5, 4, 4, 2, 2, 2, 2]
+  h in [8,9]    n=160       rectangles=  52    [16, 11, 8, 5, 4, 2, 2, 2, 2]
+  h in [9,37/4]    n=adaptive  rectangles=  23    [10, 4, 2, 2, 1, 1, 1, 1, 1]
+  h in [37/4,19/2]    n=adaptive  rectangles=  35    [18, 6, 4, 2, 1, 1, 1, 1, 1]
+  h in [19/2,39/4]    n=adaptive  rectangles=  73    [54, 8, 4, 2, 1, 1, 1, 1, 1]
+  h in [39/4,79/8]    n=adaptive  rectangles=  80    [68, 4, 2, 1, 1, 1, 1, 1, 1]
+  h in [79/8,10]    n=adaptive  rectangles=  77    [65, 4, 2, 1, 1, 1, 1, 1, 1]
+  h in [10,21/2]    n=adaptive  rectangles= 108    [76, 14, 8, 4, 2, 1, 1, 1, 1]
+  h in [21/2,11]    n=adaptive  rectangles=  46    [22, 8, 6, 4, 2, 1, 1, 1, 1]
+  h in [11,12]    n=160       rectangles=  52    [15, 11, 8, 6, 4, 2, 2, 2, 2]
+  h in [12,14]    n=128       rectangles=  71    [14, 13, 12, 8, 8, 4, 4, 4, 4]
+  h in [14,16]    n=128       rectangles=  59    [8, 8, 8, 8, 8, 4, 4, 4, 7]
+  h in [16,19]    n=128       rectangles=  83    [13, 11, 11, 8, 8, 8, 8, 8, 8]
+  h in [19,23]    n=128       rectangles= 144    [16, 16, 16, 16, 16, 16, 16, 16, 16]
+  h in [23,25]    n=128       rectangles=  80    [8, 8, 8, 8, 8, 8, 8, 9, 15]
+Central rectangles at u = 37/250 : 281
+Exterior rectangles at u = 739943/5000000 : 919
+Rectangles per resolution: [(64, 86), (96, 99), (128, 469), (160, 104), (192, 91), (320, 101), (512, 101), (768, 55), (1536, 94)]
+Accepted cover: 1200 rectangles, 4800 corners
+Fourier work including refinements: 3750 intervals, 9907 endpoint bounds
+Certified all h > 0, C >= 1 and path probabilities.
+
+[checks/II-Witnesses/fast_limit.py]
+Rectangles per spline resolution: [(512, 102), (1024, 204), (2048, 200), (4096, 196), (8192, 154)]
+Cells: 856 corners: 3424
+Distinct vertex inputs: 1279
+Failed 0 out of 856
+All angular bounds verified at u = 739943/5000000 for C >= 5000
+
+[checks/II-Witnesses/grid_limit.py]
+Long grid at u = 3699711/25000000 and h = 989/100
+  lower bound on 10^12 (S-2): 1633
+Split obstruction at u = 14937/100000 and h = 8
+  lower bound on 10^9 (integral - 1): 3289
+u=3699711/25000000: 0.933321440322 < k < 0.933321440323; 0.0019520803677 < crossing gap/R < 0.0019520803678
+u=739943/5000000: 0.933321375281 < k < 0.933321375282; 0.0019520839975 < crossing gap/R < 0.0019520839976
+u=2959773/20000000: 0.933321354956 < k < 0.933321354957; 0.0019520851318 < crossing gap/R < 0.0019520851319
+u=37/250: 0.933316741183 < k < 0.933316741184; 0.0019523426254 < crossing gap/R < 0.0019523426255
+
+[checks/II-Witnesses/moment_grid.py]
+C=1, u = 739943/5000000 h = 989/100 second moment = 3/1250
+32768 bins by integer eigenvalue counts, 7000000 paths suffice
+Lower bound on 10^12 times the finite score excess: 58685
+C=1, u = 2959773/20000000 h = 989/100 second moment = 3/1250
+32768 bins by integer eigenvalue counts, 7000000 paths suffice
+Lower bound on 10^12 times the finite score excess: 7611
+
+[checks/II-Witnesses/finite_paths.py]
+N= 3, k=0.99787, S > 2.000180781
+N= 4, k=0.99050, S > 2.000075982
+N= 6, k=0.98633, S > 2.000012523
+N= 8, k=0.97476, S > 2.000040000
+N=12, k=0.96444, S > 2.000013927
+N=16, k=0.95430, S > 2.000014445
+N=24, k=0.94509, S > 2.000029801
+
+[checks/II-Witnesses/povm.py]
+raw c in [0.7474624279878782229879, 0.7474624279878782229880] N in [0.08128964807015220, 0.08128964807015221]
+Peak neighborhood verified on 1011 cells at depth 5
+Normal-form majorant spherical mean <= 498681506049/1000000000000
+
+[checks/II-Witnesses/balanced.py]
+All 87 envelope nodes certified. Triple cells 22877 at maximum depth 7
+
+[checks/II-Witnesses/jumpbell.py]
+GPSL pointwise boundary score = 128/81.
+Ideal P in (.00488902072,.00488902073), CHSH in (2.10121858552,2.10121858554).
+At L >= 10 sigma, d <= sigma/12 and G_N M/(nu L) <= 1e-4, P in (.00467,.00511), CHSH > 2.04.
+
+[checks/II-Witnesses/draw.py]
+Verified curve geometry
+
+[checks/review/witnesses/bounds.py]
+raw [0.7474624279878782229879, 0.7474624279878782229880] [0.0812896480701522051168, 0.0812896480701522051169]
+filtered [0.5292143672068599804010, 0.5292143672068599804011] [0.0923988041736170473936, 0.0923988041736170473937]
+uniform CHSH lower expression [2.0306226490429557699753, 2.0306226490429557699754]
+ideal [2.0306230730701796897599, 2.0306230730701796897600] rigid lower expression [2.0304821722420099930999, 2.0304821722420099931000] degraded [2.0109225373642846577382, 2.0109225373642846577383]
+smaller overlap [0.9981000000000000000000, 0.9981000000000000000000] [2.0026306616199525357171, 2.0026306616199525357172]
+smaller overlap [0.9980000000000000000000, 0.9980000000000000000000] [2.0000481679510950857322, 2.0000481679510950857323]
+jump perturbation [0.0003662580400117299903, 0.0003662580400117299904] nominal [0.0048890207209620285192, 0.0048890207209620285193] [2.1012185855280503096057, 2.1012185855280503096058]
+
+[checks/review/witnesses/tails.py]
+binary Jensen bound [0.4731963011633550042899, 0.4731963011633550042900] belt slack [0.0024629433720624325120, 0.0024629433720624325121]
+short-phase last pair guard [0.0035857868020304568527, 0.0035857868020304568528]
+long-phase upper ratio [0.9986386699223561950547, 0.9986386699223561950548]
+
+[checks/review/witnesses/steering.py]
+Normal-form mean upper bound 0.49868139
+Neighborhood cells and depth (774, 5)
+Balanced nodes, cells and depth 94 20015 10
+
+[checks/assessment/certify_paths.py]
+Fourier 2 x 24 k=970/1000 [2.02380598953, 2.02380598954]
+Fourier 2 x 32 k=970/1000 [2.08117782523, 2.08117782524]
+Fourier 2 x 48 k=950/1000 [2.02815283155, 2.02815283156]
+Fourier 2 x 64 k=950/1000 [2.04881154791, 2.04881154792]
+Fourier 2 x 96 k=940/1000 [2.01250028720, 2.01250028721]
+Fourier 2 x 192 k=935/1000 [2.00193719294, 2.00193719295]
+Fourier 2 x 512 k=934/1000 [2.00124265733, 2.00124265734]
+uniform 2 x 4 k=993/1000 L=7 [2.01884509443, 2.01884509444]
+uniform 2 x 4 k=995/1000 L=6 [2.03884917926, 2.03884917927]
+uniform 2 x 6 k=990/1000 L=6 [2.01439814867, 2.01439814868]
+uniform 2 x 8 k=990/1000 L=6 [2.04882816225, 2.04882816226]
+uniform 2 x 20 k=986/1000 L=5 [2.01704342880, 2.01704342881]
+weighted 2 x 6, k=99/100, L=6 [2.03809602464, 2.03809602465]
+continuum m=6C, C^2(k^-2-1)<=.147, lower expression [2.00082679061, 2.00082679062]
+
+[checks/assessment/probe.py]
+b/a =  1, 0.03582432986 < gap/a < 0.03582432987
+b/a =  2, 0.04657842254 < gap/a < 0.04657842255
+b/a =  5, 0.05449082254 < gap/a < 0.05449082255
+b/a = 20, 0.05871375508 < gap/a < 0.05871375509
+half-space limit 0.06023238095 < gap/a < 0.06023238096
+C=1, u=1/5, k=0.912870929175, 0.0032539197014 < gap/R < 0.0032539197015
+C=1, u=147/1000, k=0.933723503783, 0.0019297041585 < gap/R < 0.0019297041586
+k, gap/R bracket, minimum enclosing radius in mm for a 1 um gap, duration scale in s
+0.999 0.0000006162141 0.0000006162142 1622.812 mm 335.17292 s
+0.995 0.0000138921851 0.0000138921852 71.98292 mm 20.554718 s
+0.993 0.0000265270578 0.0000265270579 37.69736 mm 19.532419 s
+0.990 0.0000525624064 0.0000525624065 19.025 mm 19.664055 s
+0.986 0.0001000221958 0.0001000221959 9.997781 mm 42.520509 s
+0.970 0.0004272855615 0.0004272855616 2.340355 mm 3.2037229 s
+0.970 0.0004272855615 0.0004272855616 2.340355 mm 4.3180613 s
+0.950 0.0011284887122 0.0011284887123 0.8861409 mm 3.9554126 s
+0.950 0.0011284887122 0.0011284887123 0.8861409 mm 5.3019361 s
+0.940 0.0015965180100 0.0015965180101 0.6263631 mm 6.6860215 s
+0.935 0.0018594862778 0.0018594862779 0.5377829 mm 12.43046 s
+0.934 0.0019143882966 0.0019143882967 0.5223601 mm 32.764158 s
+
+[checks/assessment/certify_drives.py]
+[(1516, 50, 0)] N [0.10548370869, 0.10548370870] C [0.21547088531, 0.21547088532] direct N lower [0.10536144855, 0.10536144856]
+[(1555, 50, 0)] N [0.10544233380, 0.10544233381] C [0.21554440536, 0.21554440537] direct N lower [0.10508911489, 0.10508911490]
+[(950, 35, 31), (950, 25, -3), (950, 55, -51)] N [0.11114209025, 0.11114209026] C [0.22852006388, 0.22852006389] direct N lower [0.11109402234, 0.11109402235]
+
+[checks/assessment/profile.py]
+normalized self, cross, k [30.27547798799, 30.32311033506] [28.99239393316, 29.08111906324] [0.95611543844, 0.96055028677]
+peak density upper expression in kg/m^3 [2111.57441866560, 2111.57441866561]
+scale, Alice span, Bob span, Bob fraction [20.97015451368, 20.98664418087] [3.69049673990, 3.70761474949] [20.82633274813, 20.82633274814] [0.99236126408, 0.99314159725]
+integrated energies and k [30.30697004006, 30.30697004007] [29.03671018517, 29.03671018518] [0.95808687396, 0.95808687397]
+integrated scale, fractional spans [20.98105808314, 20.98105808315] [0.17634885965, 0.17634885966] [0.99262547511, 0.99262547512]
+max errors in normalized spans 9.250564374884471e-05 0.0005207543665136333 trace distance <= .00245
+RMS transport lower expression, micrometres [272.88523307174, 272.88523307175]
+ideal lower expression [2.07167887678, 2.07167887679] with independent 0.5% flips [2.03045246714, 2.03045246715]
+and trace distance 0.005 charged at full range [2.00216819589, 2.00216819590]
+
+[checks/experiment/design.py]
+scenario,mass_kg,far_distance_m,far_split_m,active_s,phase_rad,visibility,observed_h,p_signal_floor,p1_rounded,KL_planning_count
+reference,1e-14,4e-05,2e-05,1,0.1467310326,0.972390851,1.091661743,0.7857112255,0.7857,67874
+echo,1e-14,4e-05,2e-05,1,0.1064118005,0.971314454,1.057273508,0.7784561667,0.7784,2651566
+slower,1e-14,3.5e-05,2e-05,1,0.1232528709,0.9756752824,1.076154573,0.7825602945,0.7825,170703
+half_span,1e-14,4e-05,1e-05,1,0.04137994217,0.9781458841,1.007194314,0.7681333385,0.7681,
+half_mass,5e-15,4e-05,2e-05,1,0.03668275815,0.9800042324,1.004777464,0.7677275088,0.7677,
+half_time,1e-14,4e-05,2e-05,0.5,0.07336551629,0.9836366359,1.041846199,0.7754853578,0.7754,
+more_noise,1e-14,4e-05,2e-05,1,0.1467310326,0.9130723148,1.025067352,0.7697722193,0.7697,
+spin_two_seconds,1e-14,4e-05,2e-05,1,0.1467310326,0.5957123008,0.6687807975,0.6911517782,0.6911,
+pressure,1e-14,4e-05,2e-05,1,0.1467310326,0.9285207398,1.04241064,0.7746154913,0.7746,
+warm,1e-14,4e-05,2e-05,1,0.1467310326,0.9727344619,1.092047501,0.7857644953,0.7857,67874
+hotter,1e-14,4e-05,2e-05,1,0.1467310326,0.9048822121,1.015872673,0.7677504145,0.7677,
+two_powers,1e-14,4e-05,2e-05,1,0.03333661968,0.9703463316,0.9918075901,0.7647788122,0.7647,
+two_heavy,2e-14,4e-05,2e-05,1,0.1333464787,0.9469033303,1.05249935,0.776738336,0.7767,
+reference {'alpha_upper': '0.00962179830465020338912334801796506845059069869232', 'expected_controls': 3300.6810442678775, 'hours_at_ten_seconds': 99.72222222222223, 'k': 28079, 'kl_n': 67874, 'miss_upper': '0.0498875330222368200925680123113909329949544678560', 'n': 35900}
+slower {'alpha_upper': '0.00982667261720923717904977425276507074953981666263', 'expected_controls': 8302.270147559591, 'hours_at_ten_seconds': 250.83333333333334, 'k': 70455, 'kl_n': 170703, 'miss_upper': '0.0490300738829867784417406026498128766953747332122', 'n': 90300}
+echo {'alpha_upper': '0.00993257127805217345467600337026628096964759668102', 'expected_controls': 128331.21452894439, 'hours_at_ten_seconds': 3877.222222222222, 'k': 1085682, 'kl_n': 2651566, 'miss_upper': '0.0495883894548366514629341090255100480408609847773', 'n': 1395800}
+two_heavy None
+All entries are forecasts. No experimental data.
+
+[checks/experiment/control.py]
+seventh-power optimum if unrestricted 0.670332047603
+exact retention at 3/4 = 1924/2653
+reference type I 0.0096217983, type II 0.0498875330
+slower type I 0.0098266726, type II 0.0490300739
+echo type I 0.0099325713, type II 0.0495883895
+charge pair / gravity = 3.456658e+10, CP suppression required 27763.45
+gas density 1.448594e+07/m^3
+pressure zero-margin crossing 1.606019314e-15
+acceleration zero-margin crossing 2.303246223e-16
+spin zero-margin crossing 0.04630058561
+jitter zero-margin crossing 0.2880350275
+read_error zero-margin crossing 0.02104648399
+internal zero-margin crossing 8.834513366
+mass zero-margin crossing 7.905886254e-15
+span zero-margin crossing 1.540281649e-05
+dist zero-margin crossing 4.652196779e-05
+single-error timing 4.80790012e-06 s, common scale fractional 5.83221831e-06
+single-error dist 1.49300233e-10 m
+single-error span 5.08890559e-10 m
+equivalent radius ratio D/R 3.676380349251515
+peak echo gradient for one Bohr magneton 2.87764e+08 T/m
+
+[checks/experiment/intervals.py]
+reference nominal gravity, free-space phase, visibility, h [0.14673103258, 0.14673103259] [277.63448366176, 277.63448366177] [0.97239085104, 0.97239085105] [1.09166174339, 1.09166174340]
+reference worst c endpoints, visibility lower expression [0.12249053712, 0.12249053713] [0.17225006668, 0.17225006669] [0.97169429703, 0.97169429704]
+reference conservative h and pass expressions [1.07113294848, 1.07113294849] [0.78571122553, 0.78571122554]
+slower nominal gravity, free-space phase, visibility, h [0.12325287088, 0.12325287089] [510.53959592515, 510.53959592516] [0.97567528235, 0.97567528236] [1.07615457260, 1.07615457261]
+slower worst c endpoints, visibility lower expression [0.10137694377, 0.10137694378] [0.14618269204, 0.14618269205] [0.97522988725, 0.97522988726]
+slower conservative h and pass expressions [1.05725309728, 1.05725309729] [0.78256029450, 0.78256029451]
+echo nominal gravity, free-space phase, visibility, h [0.10641180048, 0.10641180049] [277.63448366176, 277.63448366177] [0.97131445402, 0.97131445403] [1.05727350757, 1.05727350758]
+echo worst c endpoints, visibility lower expression [0.08608435485, 0.08608435486] [0.12766646374, 0.12766646375] [0.97064569421, 0.97064569422]
+echo conservative h and pass expressions [1.03917441416, 1.03917441417] [0.77845616666, 0.77845616667]
+All fixed-axis and conditional-readout input floors hold within the design model.
+
+[checks/experiment/conditional.py]
+125:18 conditional readout, h floor 1.063194459, p0 upper 0.877248934, p1 lower 0.889627896
+attempts 10900 pass threshold 9643 alpha <= 0.00937984638506095385189176848554601935882537863937 miss <= 0.0496777657618512032818502132583449243788727986354
+hours at 10 s including conditional readout 30.27777777777778 expected controls 1372.027972027972
+at p=0.8896, spin-only waiting threshold 0.0188758 s
+at p=0.8773, spin-only waiting threshold 3.80604 s
+
+[checks/II-Witnesses/heralded_diagnostics.py]
+Two barrier derivatives, 576 corner cases: max error 1.6e-14, least block eigenvalue -1.1e-16
+Finite protocol, 40 steps/stage, ell=4: N1=0.10635551 N2=0.11521487 log10(P)=-19.76
+Finite protocol, 160 steps/stage, ell=4: N1=0.13043132 N2=0.14163586 log10(P)=-81.34
+Finite protocol, 640 steps/stage, ell=4: N1=0.13632170 N2=0.14811120 log10(P)=-327.93
+Spin envelope: 33 limiting states, residual 3.33e-16, 330 product filters.
+Direct circuit one interval: P=0.020453367367, CHSH=2.004359068546, overall=2.000089157630
+Direct circuit eight filters k=0.999 reset=True: P=0.525711892637, CHSH=2.011182205966, overall=2.005878618662
+Direct circuit eight filters k=0.999 reset=False: P=0.051948054649, CHSH=2.053538650813, overall=2.002781228758
+Direct circuit eight filters k=0.996 reset=False: P=0.051616687924, CHSH=2.007044080036, overall=2.000363592081
+
+[checks/II-Witnesses/moment_dual.py]
+Dual test at u = 739943/5000000, 65536 positive definite pencils, composite Simpson rule
+Lower bound on 10^12 times the finite score excess: 58410
+Dual test at u = 2959773/20000000, 65536 positive definite pencils, composite Simpson rule
+Lower bound on 10^12 times the finite score excess: 7336
+
+[checks/II-Witnesses/threshold_diagnostics.py]
+N= 3 k=0.99787 direct score 2.00018078178
+N= 4 k=0.99050 direct score 2.00007598297
+N= 6 k=0.98633 direct score 2.00001252386
+N= 8 k=0.97476 direct score 2.00004000067
+N=12 k=0.96444 direct score 2.00001392801
+N=16 k=0.95430 direct score 2.00001444525
+N=24 k=0.94509 direct score 2.00002980108
+N=24 k=0.97000 sine grid, optimal response 2.07142578692
+N=48 k=0.95000 sine grid, optimal response 2.04046229078
+Long register with nine orthogonal shifts, C=1.0: 2.0000000024887
+Long register with nine orthogonal shifts, C=1.4: 2.0000000024887
+Long register with nine orthogonal shifts, C=3.0: 2.0000000024887
+11 roots, u=0.1479886, rho=0 direct limiting excess = -1.6094651301e-07
+7 roots, u=0.1479886, rho=0.0024 direct limiting excess = +6.1194081802e-08
+7 roots, u=0.14798865, rho=0.0024 direct limiting excess = +1.0120255745e-08
+400 triple tests passed, including zero central weight. Maximum identity error 1.98e-15.
+600 translated triple tests passed. Largest cubic residual 8.60e-16.
+444 direct sums checked against the three polynomial pieces.
+
+[checks/II-Witnesses/stress.py]
+60 direct two by three tests, C=1, j=40, k=.999 gives 2.030623073070
+three-copy gate simulation success 0.269824020650, CHSH 2.058932697797
+534 fixed and seeded channel, LOCC and filter comparisons passed
+
+[checks/control.py]
+1800 frozen-filter derivatives, max error 1.78e-14, min block eigenvalue -1.11e-16
+1000 compensations (240 positive costs), max sharpness error 1.71e-15
+Action pi/8, unconditional fidelity ceiling 0.740486335, coherent target 0.853553391
+
+[checks/review/witnesses/review.py]
+2 x 3 nominal CHSH 2.03062307307018
+2 x 3 (0.9981, 43, 0.125, 0.125, (868, 765)) CHSH 2.00263066161995
+2 x 3 (0.998, 43, 0.1125, 0.125, (868, 765)) CHSH 2.00004816795110
+weighted witness, two counterexamples and Gaussian completions passed
+peak raw 0.08128964807015
+peak heralded 0.09239880417362
+herald probability 0.3725751656114369
+filtered, fixed geometric mean [np.float64(0.08316040366506419), np.float64(0.08402508357216652)]
+1200 stress cases, maxima raw/normal/Frobenius 0.07629711827557735 0.09239625849926389 0.9999670605994787
+1500 frozen derivatives, minimum Q 0.04861259355087971
+180 transposed norm compensators and sharp derivatives passed
+jump probability and CHSH (np.float64(0.004889020720962257), np.float64(2.1012185855279792))
+jump box 0.004676221038345097 0.005101820403579436 2.0449926747938942
+three-copy probability and CHSH 0.2698240206501075 2.0589326977969766
+
+[checks/review/witnesses/disk_integral.py]
+Q<500, order 8: k=0.9992996537, T=12462.506623, close phase=3.1328758058, beta=2.0438302596
+Q<1200, order 12: k=0.9992996536, T=12462.506618, close phase=3.1328758047, beta=2.0438302596
+
+[checks/assessment/momentum.py]
+2 x 24  k=0.970  m=3  t=2/7  score 2.023805989538
+2 x 32  k=0.970  m=4  t=1/4  score 2.081177825232
+2 x 48  k=0.950  m=4  t=2/9  score 2.028152831560
+2 x 64  k=0.950  m=4  t=7/30  score 2.048811547919
+2 x 96  k=0.940  m=5  t=1/6  score 2.012500287207
+2 x 192  k=0.935  m=6  t=1/8  score 2.001937192942
+2 x 512  k=0.934  m=6  t=1/8  score 2.001242657334
+100 additional full-matrix comparisons, including noninteger m and flat inputs, passed
+
+[checks/assessment/drive.py]
+order N, concurrence, CHSH for traceless qubit axes, Frobenius norm
+s = 0.74746242798787 one-sided X coefficient 0.0 0.08128964807 0.16257929614 1.6517859329 0.84174296528
+s = 1.555 one-sided X coefficient 0.5 0.1054423338 0.21554440536 1.601232848 0.84823220923
+negative eigendirection [ 1.      +0.j       -0.074297+0.028187j  0.074297-0.028187j
+ -1.      -0.j      ]
+one field numerical candidate 1.516260080 0.10548371052 0.21547199059 1.6071213615 0.8498229251
+one field numerical candidate 1.550673730 0.10545114254 0.21554559506 1.6019033805 0.84841684652
+three intervals 0.11114209026 0.22852006389 1.493403206 0.83594411761
+
+[checks/assessment/exclusion.py]
+18 positive symmetric extensions, both marginals, max residual 4.97e-16
+144 Gram tests, 432 pairs of Alice axes, 864 independently optimized Bob observables
+largest sum of two Gram eigenvalues in these tests 0.99791575651
+
+[checks/assessment/profile_check.py]
+18 angular moments agree with the Poisson coefficients
+self 30.306970040062954 cross 29.036710185177835 k 0.9580868739697187
+common scale ratio 0.99995 raw CHSH 2.071715971346967
+common scale ratio 1.0 raw CHSH 2.071717619096634
+common scale ratio 1.00005 raw CHSH 2.071719057871359
+
+[checks/discrimination/check.py]
+1,500 generic pure vectors, signed and positive mixtures, and phase budgets checked
+Reconstruction of 4415 instruments, max absolute moment residual 5.6e-16
+500 Gaussian completions, full-channel residual 1.8e-15
+Feedback attack unmasked 1.414213562, masked 0.707106781, leakage 0.500000000
+450 masked channels, 37 saturations and closed-path counterexample checked
+
+[checks/discrimination/channel.py]
+1,200 pure double-flip identities, including 600 balanced cases
+1536 independent dephasing channel constructions, max multiplier residual 7.77e-16
+602 real correlated boundary maps, max residual 6.66e-16
+correlated counterexample, H, XX, margin over y/x, min eigenvalue 1.0 0.2964783813078451 0.004811714641178411 0.012112918585684014
+2,000 signed-vector precision penalties checked
+220 channel projections and 880 reference-state tests, max residual 2.22e-16
+Conditional readout POVM checked with four independent error rates
+
+[checks/III-Causality/check.py]
+0.63617486527514 < C* < 0.63617486527515  (13 even coordinates + tail)
+Axial translation at D/R=3.5, sine taper and electric pulse checked.
+All-hold bound at D/R >= 3 and radial reversals at D/R = 6, 40 checked.
+Shell quadratures checked on three radial pairs, including complete cancellation.
+Record area inequality checked on 128 exact pairs of generic and sharp examples.
+Bounds below are shown rounded. Strict comparisons use the fractions in check.py.
+Diamond ratio   delta (lower)   M (upper)      Bell excess (lower)
+  Spectral crossing bracket for xi=2.1 verified with 331 rows and tail.
+    2.1     4.719940091E-4  1.249549064E-3  4.714695014E-4
+  Local 3x3, 3x4, 4x4 1.103815325E-7 3.594344230E-7 7.076705892E-6 common flag N=8 6.640495738E-5
+  5% errors, N > 7,447,598 necessary, 60,649,303 sufficient.
+  Eight local branches, S=3/8, conservative excess 7.118564650E-5.
+  Spectral crossing bracket for xi=3 verified with 46 rows and tail.
+      3     2.972845917E-9  1.217276244E-8  2.972845871E-9
+  Local 3x3, 3x4, 4x4 4.418769705E-18 1.192131101E-17 1.526723413E-13 common flag N=12 5.345805551E-10
+  5% errors, N > 187,900,000,000,000,000 necessary, 1,526,000,000,000,000,000 sufficient.
+  Spectral crossing bracket for xi=5 verified with 24 rows and tail.
+      5     2.288611114E-17  1.570169908E-16  2.288611114E-17
+  Local 3x3, 3x4, 4x4 2.618844980E-34 6.168887768E-34 1.032233830E-25 common flag N=17 3.480344923E-18
+  Spectral crossing bracket for xi=8 verified with 20 rows and tail.
+      8     1.563036392E-28  1.713831548E-27  1.563036392E-28
+  Local 3x3, 3x4, 4x4 1.221484500E-56 2.694246162E-56 1.842250667E-42 common flag N=24 2.413849761E-29
+  Spectral crossing bracket for xi=12 verified with 16 rows and tail.
+     12     4.796787403E-43  7.883884936E-42  4.796787403E-43
+  Local 3x3, 3x4, 4x4 1.150416544E-85 2.452300503E-85 3.132113068E-64 common flag N=33 8.734532641E-44
+Direct Fock-state witness checked on 196 Gaussian inputs.
+
+[checks/review/causality/pulse_certificate.py]
+beta=3.36, xi_p=2.1
+  P               0.001887034056  interval width 3.74e-40
+  Q               192939.1426  interval width 6.14e-34
+  P6              0.004659767653  interval width 1.42e-39
+  Q6              2377108.446  interval width 7.57e-33
+  M_G             0.0204931855  interval width 4.57e-10
+  |M_E|           0.008149892374  interval width 3.48e-12
+  |M_E| at 2.058  0.009765441609  interval width 1.26e-09
+  EM only, opposite signs, excess > 5.19452e-16 (rounded)
+  g^2=4.93e-13, ideal gravitational excess > 4.5849682e-15 (rounded)
+  I*/[mP(cTp)^2]=1.96774311e-06, I*=3.84906556e-15 kg m^2
+  sufficient mass=3.83804251e-08 kg, mass-flow speed >= 11800.7 m/s
+  kinetic benchmark=69.6282 J, Hoeffding N/setting ~ 2.5621e+29
+beta=2.35, xi_p=2.1
+  P               0.1346242148  interval width 1.8e-38
+  Q               48427.64594  interval width 1.54e-34
+  P6              0.4068816077  interval width 9.65e-38
+  Q6              478141.4773  interval width 1.52e-33
+  M_G             0.2136112229  interval width 4.57e-10
+  |M_E|           0.1049781889  interval width 3.48e-12
+  |M_E| at 2.058  0.1233358607  interval width 1.26e-09
+  smoothed |l| < 6.5134, PPT determinant margin > 229.266
+  sector bounds [0.08400924, 0.10797536, 0.22254641]
+  <=20% off-axis amplitude, PPT margin > 195.791, excess > 7.6542e-13
+  10% matched EM admixture, excess > 4.088773e-13 (rounded)
+  g^2=2.765e-11, ideal gravitational excess > 1.0920458e-12 (rounded)
+  I*/[mP(cTp)^2]=1.47364376e-05, I*=2.88256704e-14 kg m^2
+  sufficient mass=2.85306152e-07 kg, mass-flow speed >= 61885.8 m/s
+  kinetic benchmark=1914.92 J, Hoeffding N/setting ~ 4.5163e+24
+Rational dimensionless pulse checks passed. SI figures are illustrative.
+
+[checks/assessment/shell_certificate.py]
+6 neutral-in-total shells, degree 26 spacing 20454 hold 10200 radius 10000
+707190808768/10^12 < overlap < 707190808769/10^12
+2 * cross^2 > self^2 passed using integer comparisons
+
+[checks/III-Causality/probes.py]
+Two-mode example lam=.32, g=.17, fidelity 0.5059190392
+9 independent 30-level Fock simulations, largest entry error 1.68e-16
+Non-Gaussian input, measured weak-coupling slopes 0.2068292, 0.2068797 tending to 0.2068966.
+200 NPT examples on 2 to 6 modes, largest g^2 coefficient error 3.93e-16
+45 finite ring formulas checked, largest slope error 9.35e-15
+Matched d=0.0001, N=3,4,5 signal/leading term: 0.9985267, 0.9038146, 0.5288039
+  N=16 common-flag success 0.36782553, excess/(d/(2e)) 0.9996726
+Matched d=1e-07, N=3,4,5 signal/leading term: 0.9999976, 0.9954424, 0.9235242
+  N=16 common-flag success 0.36787935, excess/(d/(2e)) 0.9999992
+72 ring checks with Alice N=3, Bob N+1 or N+3: worst relative leading error at d=1e-40 3.83027e-14
+72 ring checks with Alice N=4, Bob N+1 or N+3: worst relative leading error at d=1e-40 2.77556e-14
+72 ring checks with Alice N=5, Bob N+1 or N+3: worst relative leading error at d=1e-40 5.29203e-10
+72 ring checks with Alice N=6, Bob N+1 or N+3: worst relative leading error at d=1e-40 6.93597e-06
+Eight-branch decoder, 9 synthetic matched inputs, minimum exact-kernel excess 8.90350274e-05.
+S=0.25, recovered reset excess/d 0.2000000, limit 0.2000000.
+S=1, recovered reset excess/d 0.4999998, limit 0.5000000.
+S=2, recovered reset excess/d 0.6666663, limit 0.6666667.
+Pulse moment ratio is at least 1.27197048 given the two pulse inequalities.
+
+[checks/choices.py]
+336 asymmetric and grouped layouts. Largest sampled response ratio 0.96794046.
+N=3,...,9 polygons at radius .001, ratios 0.999999125 to 1.000001000.
+106 choices, r=0.3, low-number overlap 2.79e-16, response discrepancy 1.56e-06, correction norm 3.00e-03
+209 choices, r=0.5, low-number overlap 6.26e-16, response discrepancy 2.89e-10, correction norm 3.89e-05
+313 choices, r=0.65, low-number overlap 3.85e-16, response discrepancy 2.45e-12, correction norm 3.40e-06
+424 choices, r=0.75, low-number overlap 1.80e-15, response discrepancy 1.13e-13, correction norm 7.19e-07
+
+[checks/review/causality/review_checks.py]
+Rational polynomial residual: C=0.636174865275148 (rounded), enclosure width 2.59e-20
+Gaussian quadrature error 1.33e-15, same-record lower bounds 4 and 0, 300 rotation maxima
+xi= 2.1  lam=2.437640077483  delta=0.00047199401  m=0.0010434077  gap>=0.00047166969 (diagnostic)
+  direct time/gamma transform, maximum level/slope difference 8.35e-14
+xi=   3  lam=6.249615492382  delta=2.9728459e-09  m=9.7042512e-09  gap>=2.9728459e-09 (diagnostic)
+  direct time/gamma transform, maximum level/slope difference 6.71e-14
+xi=   5  lam=12.196362059854  delta=2.2886111e-17  m=1.244125e-16  gap>=2.2886111e-17 (diagnostic)
+xi=   8  lam=20.380029917522  delta=1.5630364e-28  m=1.3567856e-27  gap>=1.5630364e-28 (diagnostic)
+xi=  12  lam=31.017137910752  delta=4.7967874e-43  m=6.2401927e-42  gap>=4.7967874e-43 (diagnostic)
+Stress and polarization checks passed. Direct point pulses P=0.13462421, Q=48427.646, l=0.81126383, M=[ 0.21361122 -0.10497819  0.08201205]
+TMSV d=0.001 local N=3,4,5 ratios [0.996999 0.893492 0.64902 ], flag ratio 1.00075
+TMSV d=1e-05 local N=3,4,5 ratios [0.99997  0.988874 0.912383], flag ratio 1.000007
+TMSV d=1e-07 local N=3,4,5 ratios [1.       0.998883 0.980497], flag ratio 1
+Photon-generating-function checks 50
+Independent Paper III checks passed.
+
+[checks/assessment/retarded.py]
+s    large-hold    tau optimum (8-shell search)   lower estimate   fine check
+2.0454 0.672659295  1.0269185  0.707309156  0.707309156
+2.0500 0.657762270  1.0536218  0.693115338  0.693115338
+2.1000 0.536371129  1.2827476  0.576073777  0.576073777
+2.2000 0.395418868  1.6124715  0.438149848  0.438149848
+2.5000 0.208882541  2.1557256  0.253442287  0.253442287
+3.0000 0.100194399  2.7367810  0.138560947  0.138560947
+3.5000 0.057510726  3.2815716  0.088993484  0.088993484
+Certificate trial family leading value 0.70719080877
+
+[checks/assessment/detector.py]
+684 Gaussian instances x four coupling strengths, forward and adjoint agree
+r=.2 vacuum input, no loss, g^2 0.008728923984 lower excess 0.0007194378143
+Passed 52 calculation scripts. Numerical searches are diagnostic.
+
+[build.py --check]
+Verified Gravitational-Mediation-I.pdf 332492 e2c510a94cc4cc2331ab615b2abc532d4f1dd2dd221554b52a5616a61d48b419
+Verified Gravitational-Mediation-II.pdf 688594 36b786f3e5aab1d8dc82beff1653c4b44ee63fe58359302350b877c9c8e5c83c
+Verified Gravitational-Mediation-III.pdf 442701 2f77c181c3df0d393f32d2c7bdeec4475b4f144995b6ffc24b28ddc5036130c4

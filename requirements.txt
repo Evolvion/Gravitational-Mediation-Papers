@@ -1,0 +1,4 @@
+# Numerical diagnostics for python3 -B verify.py --numerical
+# Tested with CPython 3.14.7 on macOS arm64.
+numpy==2.5.5
+scipy==1.18.1

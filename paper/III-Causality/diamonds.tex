@@ -1,0 +1,302 @@
+\section{The noise budget in two spacelike diamonds}
+\label{sec:readout}
+
+Consider the free linearized Weyl vacuum in four-dimensional flat spacetime.
+The laboratories can use smooth compactly supported real linear
+smearings inside the two diamonds
+\[
+ \begin{gathered}
+ |t|+|\mathbf x-\mathbf X_j|/c<T_0,\\
+ L=|\mathbf X_A-\mathbf X_B|,\qquad \xi=\frac{L}{cT_0}>2 .
+ \end{gathered}
+\]
+A mode is a pair of such smearings with $[q,p]=\ii$ and annihilation
+operator $a=(q+\ii p)/\sqrt2$. Write $\widetilde\nu_{\min}$ for the
+smallest symplectic eigenvalue of $V^\Gamma$.
+
+\subsection{External spectral input}
+
+We use the following results of Vorel \cite[Theorem 1, matched
+pair and finite-separation matrix]{Diamonds}. These assumptions
+connect the field to a finite-mode calculation. The detector
+theorems in Sections~\ref{sec:three} and~\ref{sec:transfer} are
+independent of them.
+\begin{enumerate}
+ \item All finite selections of local modes satisfy
+ $\widetilde\nu_{\min}\ge1/2-\Dstar$, where
+ \begin{equation}
+ \begin{gathered}
+   \Dstar=\frac{1}{1+\exp(\pi\lambda)},\qquad
+   \lambda>0,\\
+   \lambda=2.61412355\ldots\,\xi+O(\xi^{-1})
+       \quad(\xi\to\infty).
+ \end{gathered}
+   \label{eq:delta}
+ \end{equation}
+ \item In the covariance completion a pair $a,b$ realizes
+ this bound. It can be approximated by compact smooth selections.
+ In one real component on the two image intervals the test functions
+ are $h(t)$ and $\overline{h(-t)}$, with the relative sign fixed
+ to give a real positive cross moment. The same-site two-point
+ kernel depends on $t-t'$ and is identical at both sites. Time
+ reflection and conjugation therefore give
+ \[
+ \begin{gathered}
+   \av{a^\dagger a}=\av{b^\dagger b}=p,\qquad
+   \av{aa}=\overline{\av{bb}}=l,\\
+   \av{ab}=m=p+\Dstar,\qquad \av{a^\dagger b}=n .
+ \end{gathered}
+ \]
+ The image intervals are a mathematical representation. The
+ physical supports stay spacelike.
+ \item In the lowest angular sector the largest generalized Rayleigh
+ quotient of the cross form $M(h)$ divided by
+ $P(h)+d\,C(h)$ is $\mu(x)$, with $d=(1+\ee^{\pi x})^{-1}$.
+ Here $P$ is the local occupation before canonical normalization
+ and $C$ is the local commutator. At the crossing $x=\lambda$,
+ $\mu=1$, and the matched optimizer can be normalized to
+ $C=1$, $P=p$, $M=m$. The nonzero spectrum of the quotient is
+ that of the positive integral kernel on $(0,1)$
+ \begin{equation}
+   \sum_{j=3}^\infty
+       \frac{\prod_{i=1}^{j}(x^2+(2i-1)^2)}
+            {\xi^{2j}(j-3)!(j+2)!}\,(uv)^{j-1/2}.
+   \label{eq:crossing}
+ \end{equation}
+ This last input supplies numerical thresholds and quantitative
+ efficiency estimates.
+\end{enumerate}
+
+These inputs imply the matching condition $l=\bar n$ in
+\eqref{eq:moments}. Indeed the difference block of $V^\Gamma$
+in the coordinates of Lemma~\ref{lem:near} is
+$(1/2-\Dstar)I+D_2(l-\bar n)$. The balanced change of coordinates
+is symplectic for the standard form on $V^\Gamma$, so the square
+root of this block's determinant is at least $1/2-\Dstar$.
+Its trace is $2(1/2-\Dstar)$, forcing equality of its two
+eigenvalues. Thus the ideal pair is matched with $d=\Dstar$ and
+$q=\exp(-\pi\lambda)$. Differentiating the crossing gives
+$m=O(\lambda\Dstar)$ by \eqref{eq:slope} in Appendix~\ref{app:reset}.
+In particular $m^2=o(\Dstar)$, as required for the asymptotic
+efficiency and trial counts.
+
+\subsection{Uniform loss and excess noise}
+
+Select any finite canonical modes on each side and pass each once
+through an independent, identical, centered, phase-insensitive
+Gaussian channel with covariance law
+\begin{equation}
+ V\longmapsto \eta V+\big[(1-\eta)/2+\nu\big]I,
+ \qquad 0\le\eta\le1,\quad \nu\ge0 .
+ \label{eq:loss}
+\end{equation}
+Here $\nu$ counts excess population at the output, in quanta per
+mode. Coupling to a thermal bath with mean occupancy $n_{\rm th}$
+gives $\nu=(1-\eta)n_{\rm th}$. The case $\eta=1,\nu>0$ represents
+additive Gaussian noise. We allow only the output modes as the
+shared input to local processing. The environments are independent
+of the selected modes. Ancillas start separable across laboratories
+and in a product with the modes and environments. There is no
+environmental side information or encoding around the noisy interface.
+A channel with frequency-dependent loss or a correlated environment
+would require its own covariance calculation.
+
+\begin{theorem}[Spacelike noise threshold]\label{th:detector}
+Under the stated spectral and channel assumptions, an entangled
+qubit pair can be obtained deterministically from one field
+preparation by local processing if and only if
+\begin{equation}
+ \boxed{\quad \nu<\eta\Dstar .\quad}
+ \label{eq:losslimit}
+\end{equation}
+Below this threshold, three controlled displacements on one mode
+per site suffice. At and above it, even finitely many noisy modes,
+local filtering and classical communication cannot yield entangled
+qubits.
+\end{theorem}
+\begin{proof}
+Writing $\Omega$ for the standard symplectic form, the first spectral
+input is equivalent by Williamson congruence to
+$V^\Gamma+\ii(1/2-\Dstar)\Omega\succeq0$.
+After \eqref{eq:loss}, positivity of $I+\ii\Omega$ gives
+\[
+ V_{\rm out}^\Gamma+\ii(1/2-\eta\Dstar+\nu)\Omega\succeq0 .
+\]
+If $\nu\ge\eta\Dstar$, the coefficient of $\ii\Omega$ is at
+least $1/2$. Convex combination with $V_{\rm out}^\Gamma\succeq0$
+then gives the PPT test at coefficient $1/2$. Local
+processing, including conditioning on local outcomes, preserves
+PPT, and for two qubits PPT is equivalent to separability
+\cite{HHH}. This argument does not require PPT to imply
+separability in higher dimensions.
+
+On the matched pair, \eqref{eq:loss} replaces $p$ by $\eta p+\nu$
+and $m$ by $\eta m$. The linear margin in \eqref{eq:linear-d}
+is $d=\eta\Dstar-\nu$. A strict positive value survives approximation
+by smooth compact selections, and Theorem~\ref{th:three} gives the
+qubit pair.
+\end{proof}
+
+For the ideal field interface each $H_{Ar}$ is a real smearing
+in the same diamond as both quadratures of its selected mode.
+Commuting branch projectors and the scalar commutator of a free
+field make time ordering on each branch a scalar phase times the
+displacement. The phases can be undone locally. The two laboratories'
+operations commute. Access to an output mode of \eqref{eq:loss}
+is an extra premise when loss is present.
+
+\subsection{Fidelity at the ideal interface}
+
+The critical noise ratio $\nu/\eta$ for $\eta>0$ is a property of
+the interface. The size of an observed signal also depends on the
+readout. The reset \eqref{eq:reset} assumes direct number-selective
+access to each mode. One implementation swaps $|1,0\rangle$ and
+$|0,1\rangle$ in the mode--qubit system with the qubit initially
+in zero, leaves other number states unchanged and discards the mode.
+
+\begin{proposition}[Number-selective reset]\label{prop:reset}
+If \eqref{eq:losslimit} holds, the reset \eqref{eq:reset}
+on one matched pair, preceded if needed by local vacuum attenuation,
+gives $F_{\Phi^+}>1/2$. For the ideal interface $\eta=1$, $\nu=0$,
+it attains the following lower bound on the best deterministic
+fidelity excess from one mode per site,
+\begin{equation}
+  1-O(\lambda\Dstar)
+   \ \le\
+   \frac{\sup(F_{\Phi^+}-1/2)}{\Dstar/(1-2\Dstar)}
+   \ \le\ 1
+   \qquad(\xi\to\infty).
+ \label{eq:eff}
+\end{equation}
+The denominator is the largest one-pair negativity in the covariance
+completion.
+\end{proposition}
+Appendix~\ref{app:reset} proves the proposition, including the
+finite-strength estimates and the crossing checks behind
+Table~\ref{tab:signal}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Noise and fidelity for matched Weyl modes. The crossing
+ $\lambda$ lies in $(\lambda_-,\lambda_-+10^{-10})$. The critical
+ $\nu/\eta$ is rounded. The last two columns give strict bounds on
+ the ideal pair's correlation and its reset fidelity excess.
+ Sufficiently close compact approximations retain these bounds.}
+ \label{tab:signal}
+ \small
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ $\xi$ & $\lambda_-$ & $\Dstar$ & $m<$ & $F_{\Phi^+}-1/2>$\\
+ \midrule
+ $2.1$&$2.4376400774$ &$4.71994\,10^{-4}$ &$1.250\,10^{-3}$ &$4.7146\,10^{-4}$\\
+ $3$  &$6.2496154923$ &$2.97285\,10^{-9}$ &$1.218\,10^{-8}$ &$2.9728\,10^{-9}$\\
+ $5$  &$12.1963620598$&$2.28861\,10^{-17}$&$1.571\,10^{-16}$&$2.2886\,10^{-17}$\\
+ $8$  &$20.3800299175$&$1.56304\,10^{-28}$&$1.714\,10^{-27}$&$1.5630\,10^{-28}$\\
+ $12$ &$31.0171379107$&$4.79679\,10^{-43}$&$7.884\,10^{-42}$&$4.7967\,10^{-43}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At $\xi=2.1$ the unrounded reset bound exceeds $99.794\%$ of
+the best one-pair negativity. On the same ideal pair the guarantees for three choices at
+each site, three against four and four at each site are
+$1.10\times10^{-7}$, $3.59\times10^{-7}$ and $7.07\times10^{-6}$,
+respectively (Table~\ref{tab:finite}).
+At $\xi=3$ direct number reset still gives $>2.9728\times10^{-9}$
+while the three-choice guarantee falls to $4.41\times10^{-18}$.
+Both types of readout have the same strict noise threshold.
+
+\paragraph{Fixed and growing registers.}
+Consider one controlled displacement per site on the ideal matched
+pair, with independent probes and deterministic local decoders.
+At every fixed branch limit $N\ge3$ per site, the optimal excess
+as $\xi\to\infty$ is
+\[
+ \frac{N-2}{N-1}\big((N-2)!\big)^{1/(N-2)}
+        \Dstar^{(N-1)/(N-2)}(1+o(1)).
+\]
+An equally spaced ring with a Fourier decoder attains this law
+(Proposition~\ref{prop:fixedN}). Theorem~\ref{th:fixedchoices}
+gives the converse for arbitrary displacements and local
+decoders. Even the best three choices thus yield only
+$\Dstar^2/2+o(\Dstar^2)$. The estimate is for fixed $N$.
+
+If one laboratory keeps three choices and the other has four,
+the optimum doubles to $\Dstar^2+o(\Dstar^2)$. Giving the second
+laboratory arbitrary deterministic access to its entire mode
+leaves this leading term unchanged. More generally, increasing
+one register from $N$ to $N+1$ multiplies the equal-count
+coefficient by $2^{1/(N-2)}$ and exhausts the leading gain on
+that side (Theorem~\ref{th:unequal-detection}).
+
+With growing registers the optimal excess is
+$S\Dstar/(1+S)+o(\Dstar)$ at fixed spread by Theorem~\ref{th:budget}.
+For any fixed $S>0$, Theorem~\ref{th:manychoices} attains this with
+$(\pi+o(1))\lambda/\ln\lambda$ choices at each site. A smaller
+leading coefficient at either site cannot retain any fixed
+positive fraction of $\Dstar$, even at unlimited spread.
+A separate ring protocol with comparison of local flags
+\emph{after} the interactions can attain an unconditional
+excess $\Dstar/(2\mathrm e)+o(\Dstar)$.
+
+\begin{proposition}[Eight branches without communication]\label{prop:eight}
+For the ideal pair at $\xi=2.1$, eight displacement branches per
+site with $S=3/8$ and deterministic local decoders give
+\[
+                 F_{\Phi^+}-\tfrac12>7.11\times10^{-5}.
+\]
+The strict guarantee persists for sufficiently close compact
+smooth selections.
+\end{proposition}
+Appendix~\ref{app:eight} constructs the detector. It uses a zero
+displacement and seven equally spaced nonzero displacements.
+The eight-branch ring with flag comparison has a lower bound of
+$6.64\times10^{-5}$ in Table~\ref{tab:finite}. The two lower
+bounds alone do not order the actual fidelities.
+
+\subsection{The cost of resolving a positive signal}
+
+Even below the noise threshold the ideal pair can be hard to
+distinguish from a separable input. Set both errors to $5\%$.
+Theorem~\ref{th:trials} gives the necessary count by dividing
+$\log(0.19)$ by $\log(1-\exp(-2\pi\lambda_-))$ and rounding up,
+where $\lambda_-$ is the lower endpoint in Table~\ref{tab:signal}.
+For a sufficient count use its last column in \eqref{eq:trial-upper}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Independent ideal pairs, one per trial, for at most
+ $5\%$ error of each kind against a separability null. The
+ lower bound permits any joint measurement. The sufficient count
+ uses number reset and one random Pauli setting per pair.}
+ \label{tab:trials}
+ \small
+ \begin{tabular}{@{}rrrr@{}}
+ \toprule
+ $\xi$ & Reset margin $G$ & Necessary pairs & Sufficient pairs\\
+ \midrule
+ $2.1$&$4.7146\,10^{-4}$ &$7\,447\,599$ &$60\,649\,303$\\
+ $3$  &$2.9728\,10^{-9}$&$>1.879\,10^{17}$&$1.526\,10^{18}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:trials} counts all input pairs, including failures
+of any local filters. It applies to the ideal matched pair in the
+covariance completion. A narrower null, extra shared systems or
+access to several mode pairs per trial define other testing problems.
+The bounds exclude apparatus errors and preparation time.
+
+\paragraph{Precision.}
+If the three trusted correlators have
+simultaneous absolute error bounds $\epsilon_X,\epsilon_Y,\epsilon_Z$
+and the qubit state could differ from the calibrated state by
+trace distance $\epsilon_{\rm sys}$, subtract
+$(\epsilon_X+\epsilon_Y+\epsilon_Z)/4+\epsilon_{\rm sys}$ from
+the measured excess before claiming a positive signal.
+For independent trials of each $\pm1$ correlator, $N$ per setting,
+Hoeffding's inequality \cite{Hoeffding} gives a common statistical
+error $\sqrt{2\log(6/\alpha)/N}$ at joint confidence $1-\alpha$.
+This simultaneous precision estimate, used below for the compact
+pulse, has a different aim from the binary test in
+Table~\ref{tab:trials}.

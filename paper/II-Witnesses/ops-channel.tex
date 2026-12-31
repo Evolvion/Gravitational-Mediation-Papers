@@ -1,0 +1,164 @@
+\subsection{When do four averages determine membership of the full map?}
+Consider the channel in~\eqref{eq:w-gen} with the single-flip
+entries of Appendix~\ref{ops:diff}. Denote by
+$d_e,d_o$ the real Schur multipliers for $00,11$ and $01,10$.
+In the output on $|++\rangle$ these are four times the corresponding
+matrix entries. Thus
+\[
+  w=\langle XX\rangle=(d_e+d_o)/2,\qquad
+  v=\langle YY\rangle=(d_o-d_e)/2.
+\]
+In~\eqref{eq:w-output} these are $w=s$ and $v=r$.
+We give a complete answer for independent dephasing at one duration,
+and an exact correlated example in which the extra correlations
+matter. We assume real double-flip entries for the calibrated map.
+Individual histories may have complex entries.
+
+\begin{theorem}[Independent dephasing at a fixed duration]\label{ops:fixed}
+For $g_{AB}=0$ the four-coordinate conditions of
+Theorem~\ref{ops:regiontheorem} are necessary and sufficient for a
+representation of the entire channel by the indicated signed or
+positive histories at that duration. At most sixteen diagonal Kraus
+operators suffice.
+\end{theorem}
+\begin{proof}
+For any normalized pure vector, with no phase restriction,
+direct expansion gives
+\begin{equation}\label{ops:doubleid}
+       p q+r_A r_B=w+(E-O)v .
+\end{equation}
+For $E=O=1/2$ one also has
+\[
+             v^2=1+w^2-(p^2+q^2+r_A^2+r_B^2).
+\]
+Indeed $(p+q)^2+(r_A+r_B)^2=4|a+d_0|^2|b+c_0|^2=(1+w)^2-v^2$
+in this case. The first identity also follows by writing
+$p q+r_A r_B=4\Re(E\bar b c_0+O\bar a d_0)$.
+
+Take the pure inverse from Theorem~\ref{ops:regiontheorem}. Rescale its
+two parity sectors separately to mass $1/2$ each. This preserves
+the phase condition and multiplies all four averages by $1/g$,
+where $g=2\sqrt{EO}$ refers to the original vector. Apply the
+four-outcome construction to the rescaled vector. It makes both
+double-flip multipliers real and equal to $(pq+r_A r_B)/g^2$, by averaging
+the two parity classes and using~\eqref{ops:doubleid}. Now apply
+independent local $Z$ flips with probability $(1-g)/2$ on each
+side. This restores all single-flip entries while multiplying the
+double flips by $g^2$. If $g=0$ the data vanish and complete dephasing
+suffices. In the desired map $pq+r_A r_B=xy$ and $d_e=d_o=xy$, as required.
+Necessity follows by testing $|++\rangle$.
+\end{proof}
+This is an existence result for a representation. The construction
+does not identify the actual physical record, its probability law
+at other durations, or a mechanism implementing it.
+
+\subsection{A correlated boundary solved exactly}
+Fix $c=\pi/4$, $x\ge y>0$ and $x^2+y^2=1$. Thus
+\[
+ S_0=\begin{pmatrix}p&-r_A\\-r_B&q\end{pmatrix}
+    =\frac1{\sqrt2}\begin{pmatrix}x&x\\y&y\end{pmatrix}.
+\]
+This choice saturates the signed test in the direction
+$l=(x,y)^\top,\ k_0=(1,1)^\top/\sqrt2$. Allow general real
+$d_e,d_o$ with these calibrated single-flip entries.
+
+\begin{theorem}[The two remaining coherences]\label{ops:boundary}
+Write $\zeta=w/(xy)-1$. Signed histories realize the full map exactly if
+\begin{equation}\label{ops:realcorrelation}
+  0\le\zeta\le y^2/x^2,\qquad
+  v^2\le(x^2-y^2\zeta)(y^2-x^2\zeta).
+\end{equation}
+For positive histories the criterion includes the additional condition
+$\zeta=0$. In particular, for Gaussian dephasing with $f=Tg_{AB}=2d$,
+the signed criterion reduces to
+\[
+                       \cosh f-1\le x^2y^2 .
+\]
+The positive criterion is $f=0$.
+\end{theorem}
+\begin{proof}
+Refine into normalized pure histories. For each, the signed matrix
+$S$ in the form of $S_0$ and its entrywise absolute value both have norm
+at most $2\sqrt{EO}\le1$. Since $l^\top S_0 k_0=1$, almost surely $E=O=1/2$, $S k_0=l$ and
+$S^\top l=k_0$. Positivity of both testing vectors forces all
+entries of $S$ to be nonnegative. The orthogonal complements then
+give
+\[
+ S=S_t=\tfrac1{\sqrt2}
+ \begin{pmatrix}x+ty&x-ty\\y-tx&y+tx\end{pmatrix},
+ \qquad |t|\le y/x,\qquad\mathbb E t=0 .
+\]
+The determinant is $t$ and $\|S_t\|_F^2=1+t^2$. On each vector
+the two identities above give
+\[
+ w_t=xy(1+t^2),\qquad
+ v_t^2=w_t^2-t^2=(x^2-y^2t^2)(y^2-x^2t^2).
+\]
+Thus $\zeta=\mathbb E t^2$. Cauchy--Schwarz on the two square roots
+gives~\eqref{ops:realcorrelation}. In the positive case, $t<0$
+would require $1+t^2\le1$ by Theorem~\ref{ops:regiontheorem}. Hence
+$t=0$ almost surely.
+
+Conversely, mix $t=\pm\sqrt\zeta$ equally. Each $S_t$ is a
+nonnegative contraction with norm one, so its pure inverse exists
+and has $E=O=1/2$. For the positive case use $t=0$. On a given
+vector, flipping one bit and conjugating the design coefficients
+preserves the four averages and reverses $v_t$. This permits any
+desired mean $v$ in the stated interval. Finally average each
+vector with its simultaneous two-bit flip. This preserves $w_t,v_t$
+and the four averages, makes both double flips real, removes
+$YI,IY,XZ,ZX$ and makes all populations $1/4$. For mixture weights
+$\lambda_i$ the diagonal Kraus vectors $2\sqrt{\lambda_i}\,z_i$
+are therefore complete and yield the required multiplier.
+For Gaussian noise $d_e=xy e^{-f},\,d_o=xy e^f$, so $w^2-v^2=x^2y^2$.
+The right side of~\eqref{ops:realcorrelation} is $w^2-\zeta$.
+This proves the stated reduction since $x^2y^2\le y^2/x^2$.
+\end{proof}
+
+\paragraph{A counterexample and its precision cost.}
+Set $x=24/25,\ y=7/25,\ f=9/20$. These are admissible Gaussian
+rates. Indeed $a_A=\log(25/24)>.0408$ by the series for
+$-\log(1-1/25)$, while $a_B=\log(25/7)>1.25$ by the first three
+terms of $2\operatorname{arctanh}(9/16)$. Hence $f^2<4a_A a_B$.
+Both four-average tests accept, yet
+\[
+  w=\tfrac{168}{625}\cosh(.45)>.29647>7/24=y/x ,
+\]
+where the quartic Taylor lower bound suffices. This single extra
+observable excludes signed histories. It can be measured in the
+same setting as $XI,IX$.
+
+The inference has a finite-precision version. For \emph{any}
+signed mixture let $H_l=l^\top S k_0$ with the same unit vectors.
+Then
+\begin{equation}\label{ops:stability}
+ w\le y/x+\left(2+\frac{1+y+y^2}{x}\right)\sqrt{2(1-H_l)}.
+\end{equation}
+For instance joint lower confidence limits $H_l\ge.9999992$ and
+$w\ge.2963$ suffice. This illustrates the very high precision
+required near a supporting plane. It is separate from the proposed
+experiment in Appendix~\ref{ops:design}.
+
+To prove this, first take a single vector, $\delta=\sqrt{2(1-H_l)}$,
+$u=S k_0$ and $t=S(1,-1)^\top/\sqrt2$. Contraction gives
+$\|u-l\|\le\delta$, $|l^\top t|\le\delta$, and
+$|E-O|\le\delta$ since $H_l^2\le4EO$. The same first estimate
+for the entrywise absolute matrix gives $|t_2|\le y+\delta$, and
+also $|t_2|\le1$. Thus
+\[
+ \begin{split}
+ u_1u_2&\le xy+\delta,\qquad
+ t_2^2\le y^2+(1+y)\delta,\\
+ -t_1t_2&=(yt_2^2-t_2 l^\top t)/x
+           \le (y^3+(1+y+y^2)\delta)/x .
+ \end{split}
+\]
+The first inequality uses that the gradient of $u_1u_2$ has norm
+at most one on the unit disk. Use $pq+r_A r_B=u_1u_2-t_1t_2$,
+$|v|\le1$ and~\eqref{ops:doubleid}. Cauchy--Schwarz on the mean of
+$\delta$ gives~\eqref{ops:stability} for mixtures.
+
+The script \texttt{checks/discrimination/channel.py} checks all sixteen multiplier
+entries for 1,536 independent and 602 correlated constructions.
+The largest absolute residual was below $10^{-14}$. The proofs avoid any numerical rank cutoff. Off the specified boundary the general correlated
+fixed-duration membership question remains open.

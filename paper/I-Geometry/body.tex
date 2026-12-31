@@ -1,0 +1,787 @@
+\PaperTitle{Sharp entanglement bounds for gravitational mediation in two balls}
+\begin{abstract}
+How far apart can two rigid bodies be and still become entangled
+under Diósi--Penrose dephasing? Enclose all changes of mass density
+in two equal balls and fix each laboratory's mass. With two centred
+orientations per body, the critical gap lies between $2.5834\%$ and
+$2.5836\%$ of a radius. A third orientation at one site raises it to
+between $2.9957\%$ and $2.9960\%$. Three orientations about two axes
+at each site recover the unrestricted threshold of $3.582433\%$.
+We optimize over freely patterned bodies and also treat fixed first
+moments and unequal radii. Switching registers can remove the sharp
+ceiling on logarithmic negativity for one fixed-basis exposure.
+For masses separated by a slab we derive the sharp initial rate of
+negativity.
+\end{abstract}
+\maketitle
+
+\newcommand{\bbR}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\normG}[1]{\|#1\|_G}
+\newcommand{\GN}{G_{\mathrm N}}
+\newcommand{\Sp}{\mathcal H}
+
+\section{A separation test}
+
+At a $3\%$ gap, two centred orientations at either site preclude
+entanglement in the Diósi--Penrose (DP) model even with free
+rearrangement at the other. Three at both sites suffice if first
+moments may change.
+
+\begin{table}[htbp]\centering
+\caption{Critical gap in percent of one radius under DP evolution.
+The second row also fixes the centre of mass.
+Parentheses give strict brackets. The last column also applies to
+arbitrary rearrangements and is rounded. Some design entangles below
+the exact threshold. None does at or above it.}
+\label{tab:orientations}
+\small\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Fixed & $2\times2$ & $2\times3$ & $3\times3$\\
+\midrule
+Mass & $(2.5834,2.5836)$ & $(2.9957,2.9960)$ & $3.582433$\\
+Mass and centre & $(2.0195,2.0200)$ & $(2.2340,2.2344)$ & $2.541803$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For spatial superpositions \cite{Bose,MV}, each ball must enclose
+all density changes, including branch-dependent recoil. A common
+kernel for coupling and noise \cite{TD,Trillo} makes their ratio
+sensitive to this geometry.
+
+Set $\hbar=1$. The real Newtonian energy inner product is
+\begin{equation}\label{eq:energy}
+ \langle f,g\rangle_G=\GN\iint \frac{\dd f(x)\,\dd g(y)}{|x-y|},
+ \quad \normG f^2=\langle f,f\rangle_G .
+\end{equation}
+We start with compactly supported signed measures whose total variations
+have finite energy. Positivity follows from the Fourier weight
+$4\pi\GN/|k|^2$ with measure $\dd^3 k/(2\pi)^3$, by regularization.
+Write $\Sp$ for the Hilbert completion. For laboratory $a=A,B$ let
+$f_a=\mu_{a,+}-\mu_{a,-}$ be the difference of the two effective branch
+densities and put
+\begin{equation}\label{eq:overlap}
+ W_{ab}=\langle f_a,f_b\rangle_G,\qquad
+ \kappa=\frac{|W_{AB}|}{\sqrt{W_{AA}W_{BB}}}.
+\end{equation}
+If either difference vanishes the interaction between the branch labels
+vanishes, so we consider nonzero differences. We call a difference neutral
+when its integral is zero. This condition means that mass is conserved
+within a laboratory.
+
+Let $B_A,B_B$ be closed balls of radius $R$ with centres $c_A,c_B$ at
+distance $D>2R$, and write $s=D/R$. For an integer $p\ge1$ let
+$\Sp_{a,p}$ be the closed span in $\Sp$ of measures supported in $B_a$
+that annihilate all harmonic polynomials of degree less than $p$.
+For $p=1$ we require $\int\dd f_a=0$ in each laboratory separately.
+The masses of the two laboratories may differ. For $p=2$ we also
+require $\int x\,\dd f_a(x)=0$, fixing each centre of mass across
+branches. Neither condition fixes the radial distribution.
+Write $\kappa_p(s)$ for the supremum of
+\eqref{eq:overlap} over nonzero $f_a\in\Sp_{a,p}$.
+
+\begin{theorem}[Sharp support bound]\label{thm:balls}
+For every $p\ge1$,
+\begin{equation}\label{eq:pascal}
+ \begin{gathered}
+ \kappa_p(s)=\|K_p(s)\|,\\
+ K_p(s)_{ij}=\binom{i+j}{i}s^{-i-j-1},\quad i,j\ge p .
+ \end{gathered}
+\end{equation}
+The norm on $\ell^2$ is a simple eigenvalue. It decreases continuously
+from one to zero as $s$ increases from two to infinity. The unique solution
+$s_p$ of $\kappa_p(s_p)=1/\sqrt2$ obeys
+\begin{align}
+ 2.035824329861 &<s_1< 2.035824329862,\label{eq:sone}\\
+ 2.025418034295 &<s_2< 2.025418034296.\label{eq:stwo}
+\end{align}
+Smooth nonnegative branch densities inside the balls approach the
+supremum arbitrarily closely. The extremal surface measures can be
+chosen axisymmetric about the line of centres.
+\end{theorem}
+
+\begin{figure*}[t]
+\centering
+\input{plot}
+\caption{Maximum overlap for freely rearranged mass. Dots mark the two
+crossings of $1/\sqrt2$. Curves connect certified values and serve as
+visual guides. The same maxima apply to the spans of changes from
+three centred orientations (Theorem~\ref{thm:rotations}).}
+\label{fig:gap}
+\end{figure*}
+
+For the DP benchmark in Section~\ref{sec:dynamics},
+$s\ge s_p$ rules out entanglement generation. For each $2<s<s_p$ there
+exist two branches per laboratory that do entangle. The quantifiers matter.
+A given experimental apparatus need not realize the optimizing profiles.
+The radius encloses the \emph{effective} density changes, including any
+smearing that enters the model. A gap between shields or between the
+closest surfaces of two test masses does not determine $s$.
+For unequal radii the result depends on their ratio. Section~\ref{sec:unequal}
+derives the fixed-mass thresholds from the same multipole pairing
+and takes the larger ball to a half-space.
+
+\subsection{Relation to earlier criteria}
+
+Trillo and Navascués \cite{Trillo} found entanglement under smeared DP
+dynamics. Entanglement in Markovian hybrid models is also studied by
+Angeli and Carlesso \cite{mAngeli}. The quantum matter-field analysis
+of Aziz and Howl \cite{Aziz} has different dynamical assumptions.
+Our conclusions concern the generators specified below.
+Braccini et al.\ \cite[Sec.~III and App.~C]{Braccini} obtained
+a geometric bound for identical rigid bodies whose branch displacement is
+normal to a separating plane. Layton and Panella \cite[Eqs.~(9)--(11),
+(40)--(41) and Apps.~D--E]{LP} gave the two-qubit criterion, its local
+implementation in the separable regime and entangling plate examples.
+Their Eqs.~(117)--(121) already cover displacements parallel to a
+separating plane. Sperzel \cite[Thms.~3.2--3.3]{Sperzel} gave a criterion
+in terms of canonical correlations for finite sets of position branches,
+including a local implementation below threshold. His Theorem~4.3
+allows large lateral extents at fixed separation.
+
+Our geometric problem fixes the entire envelope of each laboratory.
+We optimize the correlation over these envelopes, analyze constraints on
+successive moments and certify the corresponding separation thresholds.
+Bimonte and Emig \cite[Eqs.~(4)--(5)]{Bimonte} obtain related
+electrostatic translation matrices, monopole removal and a geometric
+spectrum in bispherical coordinates. The quantity optimized here is
+the normalized cross energy.
+
+Theorem~\ref{thm:modes} tests whether any separable input with local
+references can acquire entanglement. Section~\ref{sec:rotations}
+applies this test to rigid rotations. For the positive yield we
+distinguish the maximum over all hold times with fixed branches
+(Theorem~\ref{thm:capacity}) from the initial rate at a specified
+slab width (Theorem~\ref{thm:slab-rate}). Both concern unconditional
+outputs. Section~\ref{sec:poisson} treats a separate jump process.
+
+\section{From the generator to the geometric test}\label{sec:dynamics}
+
+After dropping deterministic local phases, consider the two-qubit
+generator
+\begin{equation}\label{eq:lind}
+ \begin{gathered}
+ \mathcal L\rho=-i[\omega Z_AZ_B,\rho]
+  -\frac18\sum_{a,b=A,B}\Gamma_{ab}[Z_a,[Z_b,\rho]],\\
+ \Gamma=\begin{pmatrix}g_A&g_{AB}\\ g_{AB}&g_B\end{pmatrix}\succeq0 .
+ \end{gathered}
+\end{equation}
+Here $Z_a$ has eigenvalues $\pm1$. Inserting the density
+$(\mu_{a,+}+\mu_{a,-})I/2+f_a Z_a/2$ into the attractive Newton potential
+gives $4\omega=-W_{AB}$. Using the same kernel for the DP double
+commutator gives $\Gamma=W$. In the notation of \cite{LP} the conversion
+is $S=-W/8$, $J=\Gamma/4$ and $\omega=2S_{AB}$.
+
+\begin{proposition}[Two-branch channel criterion]\label{prop:qubits}
+Every channel $\exp(t\mathcal L)$ for $t\ge0$ has a product Kraus
+decomposition if and only if
+\begin{equation}\label{eq:test}
+ \det\Gamma\ \ge\ 16\omega^2 .
+\end{equation}
+If the inequality fails, $\ket{+}\otimes\ket{+}$, with $\ket{+}$ the
+positive $X$ eigenstate, becomes entangled for all sufficiently small
+positive times.
+\end{proposition}
+
+\begin{proof}
+We recall the partial-transpose argument of \cite{LP} and make the
+ancilla implication explicit. Write $\Theta$ for transposition on Bob's
+qubit in the $Z$ basis. In Gorini--Kossakowski--Sudarshan--Lindblad form
+with jump basis $Z_A,Z_B$, the generator $\Theta\mathcal L\Theta$ has
+coefficient matrix
+\begin{equation}\label{eq:pt}
+ M_2=\tfrac14
+ \begin{pmatrix}
+ g_A&-g_{AB}-4i\omega\\
+ -g_{AB}+4i\omega&g_B
+ \end{pmatrix}.
+\end{equation}
+Indeed, transposition sends the commutator with $Z_A Z_B$ to the
+difference $Z_A\rho Z_B-Z_B\rho Z_A$ and reverses the sign of the
+mixed double commutator. Condition \eqref{eq:test} is precisely
+$M_2\succeq0$. If it fails, the derivative of the transposed output on
+$\ket{++}$ restricted to $\ket{-+},\ket{+-}$ is $M_2$. Its negative
+direction gives a negative expectation at small positive times.
+
+If $M_2\succeq0$, the transformed semigroup is completely positive, so
+the output on $\ket{++}$ has positive partial transpose (PPT) and is
+separable by the two-qubit criterion \cite{Peres,HHH}. The original
+channel acts entrywise in the $Z$ basis. Its normalized Choi state is
+therefore exactly this output conjugated by the two local isometries
+$\ket{j}\mapsto\ket{j}_{\rm out}\ket{j}_{\rm ref}$. A pure product
+decomposition of the Choi state gives product Kraus operators by
+reshaping the local vectors. Conversely any such channel preserves
+separability.
+\end{proof}
+
+Local ancillary systems and interspersed local operations, including
+classically coordinated interventions, preserve the conclusion on the
+non-entangling side. In finite dimensions the product formula and closedness
+of the separable cone extend it to bounded piecewise continuous local
+drives, provided the instantaneous generator maintains \eqref{eq:test}
+and its assumed form. The input must be separable across the two
+laboratories. Access to an environment record can change the issue
+\cite[Eq.~(25)]{LP}. Here the channel has already averaged over that record.
+
+For DP, \eqref{eq:test} reduces to $\kappa\le1/\sqrt2$. For the
+exclusion direction the weaker assumption $\det\Gamma\ge\det W$ also
+suffices at the same $4\omega=-W_{AB}$. In particular $\Gamma\succeq W$
+implies this determinant ordering by monotonicity of the two eigenvalues.
+Section~\ref{sec:multimodes} gives a sufficient diffusive feedback
+condition. Complete positivity of the reduced dynamics \eqref{eq:lind}
+alone permits $\Gamma=0$ at any $\omega$.
+
+\section{Optimizing the density changes}\label{sec:balls}
+
+\subsection{The cost of an exterior multipole}
+
+Set $R=\GN=1$ by rescaling the three energies by the same factor.
+In each unit ball use local coordinates $x=(x_\perp,z)$ and choose the
+positive $z$ axis toward the other centre, keeping the transverse axes
+fixed. This reflection in the second coordinate frame removes alternating
+column signs from the translation matrix. Introduce regular solid harmonics
+\[
+ \begin{gathered}
+ H_{\ell m}(x)=\sqrt{\frac{4\pi}{2\ell+1}}\,|x|^\ell
+ Y_{\ell m}(\widehat x),\\
+ q_{\ell m}(f)=\int\overline{H_{\ell m}(x)}\,\dd f(x),
+ \end{gathered}
+\]
+where the $Y_{\ell m}$ are orthonormal on the unit sphere. We complexify
+the energy space for this calculation. The surface measures
+\[
+ \dd\sigma_{\ell m}=\frac{2\ell+1}{4\pi} H_{\ell m}\,\dd\Omega
+\]
+are orthonormal in energy. Their potentials on the closed unit ball
+are $H_{\ell m}$ by the Laplace addition theorem and continuity of
+the single layer. Thus their energy inner products with $f$ are its
+coefficients $q_{\ell m}(f)$. Bessel's inequality gives
+\begin{equation}\label{eq:bessel}
+ \sum_{\ell,m}|q_{\ell m}(f)|^2\le \normG f^2 .
+\end{equation}
+Every finite coefficient list satisfying the reality condition is
+attained with equality by the corresponding real linear combination
+of the surface measures. This identifies the least self-energy at
+fixed exterior multipoles. The moment condition deletes $\ell<p$.
+
+\subsection{Why the axial sector suffices}
+
+For $e_\phi=(\cos\phi,\sin\phi)$ write $L_\phi(x)=z+i e_\phi\cdot x_\perp$.
+The interaction kernel in the two local frames is
+\begin{equation}
+ \begin{aligned}
+ &\frac1{\sqrt{(s-z-z')^2+|x_\perp-x'_\perp|^2}}\\
+ &\quad=\int_0^\infty e^{-st}\int_0^{2\pi}
+ e^{tL_\phi(x)}e^{t\overline{L_\phi(x')}}\frac{\dd\phi}{2\pi}\,\dd t .
+ \end{aligned}
+ \label{eq:laplace}
+\end{equation}
+To see this, integrate first in $t$, then use the elementary azimuthal
+average of $(a-ib\cos\phi)^{-1}$ for $a>0$. Since $|L_\phi(x)|\le1$,
+both Taylor expansions are dominated in absolute sum by $e^{-(s-2)t}$
+after including the prefactor.
+
+Each $L_\phi^\ell$ is harmonic because the bilinear square of its
+gradient vanishes. Its coefficient of $H_{\ell m}$ has magnitude
+\begin{equation}
+ b_{\ell m}=\frac{\ell!}{\sqrt{(\ell-m)!(\ell+m)!}}\le1 .
+ \label{eq:factor}
+\end{equation}
+For $m\ge0$, compare the leading term at the north pole carrying
+$e^{im\varphi}$, where $\varphi$ is the azimuth of $x$. In
+$L_\phi^\ell$ its coefficient of $|x_\perp|^m z^{\ell-m}$ is
+$\binom{\ell}{m}(i/2)^m e^{-im\phi}$. In $H_{\ell m}$ the
+corresponding magnitude is
+$\sqrt{(\ell-m)!/(\ell+m)!}\,P_\ell^{(m)}(1)$ with
+$P_\ell^{(m)}(1)=(\ell+m)!/[2^m m!(\ell-m)!]$. The quotient gives
+\eqref{eq:factor}. The negative harmonics have the same magnitude,
+and the phase factors depend only on $m$ and $\phi$. They cancel
+between the two balls when the angular integral selects equal $m$.
+
+Consequently the absolute value of the cross energy is bounded by the
+sum of the absolute block pairings, with the $m$ block given by
+\begin{equation}
+ K^{(m)}_{ij}(s)=b_{im}b_{jm}K_p(s)_{ij},
+ \qquad i,j\ge\max(p,|m|).
+ \label{eq:blocks}
+\end{equation}
+In fact the integral in $t$ gives $(i+j)!/s^{i+j+1}$ before division
+by the two Taylor factorials. Padding by zeros, each block is a diagonal
+contraction on each side of the axial block. Cauchy--Schwarz over $m$
+and \eqref{eq:bessel} give the upper bound in \eqref{eq:pascal}.
+For $m=0$ every factor equals one, and finite surface expansions
+approximate the full norm. This proves equality including the supremum
+over the closed energy spaces.
+
+\subsection{Extrema and positive matter}
+
+The matrix $K_p$ is positive semidefinite by its Gram representation
+with functions $t^j/j!$ and weight $e^{-st}\dd t$. Its row sums are
+bounded by the full sums
+\begin{equation}
+ \sum_{j=0}^\infty\binom{i+j}{i}s^{-i-j-1}=(s-1)^{-i-1}.
+ \label{eq:row}
+\end{equation}
+For $s>2$ this gives a Hilbert--Schmidt operator, continuous in norm
+by domination on compact subintervals. Strict positivity of every matrix
+entry implies that a top eigenvector can be chosen strictly positive
+and the eigenvalue is simple. Indeed a sign change would increase the
+quadratic form upon taking absolute values, and two orthogonal real
+top eigenvectors could not both have constant sign. Testing the positive
+eigenvector at a smaller $s$ gives strict monotonicity.
+
+A unit top eigenvector $v$ obeys
+$0<v_i\le (s-1)^{-i-1}/\kappa_p(s)$, so
+$\sum_{i\ge p}v_i\sigma_{i0}$ converges to a smooth surface density.
+Using the same coefficients on the two facing spheres gives equality.
+Approximate these surfaces by finite angular expansions supported on
+smooth normalized radial layers just inside the boundary. All harmonics
+below $p$ still vanish. For each fixed angular degree $\ell$ the
+radial self-energy kernel is
+$\min(r,r')^\ell/\max(r,r')^{\ell+1}$, continuous near $(1,1)$, so
+the self-energies converge. The cross energy converges by separation.
+Adding and subtracting a sufficiently small multiple of each difference
+from a common nonnegative radial background on the same layer gives
+two nonnegative densities of any prescribed common positive mass.
+Their correlation is unchanged by rescaling. This construction allows
+rearrangements of matter. It does not impose congruence of the branches.
+
+For fixed $p$, comparison of the first diagonal entry with the trace gives
+\begin{equation}
+ \begin{gathered}
+ \kappa_p(s)=\binom{2p}{p}s^{-2p-1}\bigl(1+O(s^{-2})\bigr),\\
+ \kappa_1(s)\le \frac{1}{\sqrt{s^2-4}}-\frac1s .
+ \end{gathered}
+ \label{eq:trace}
+\end{equation}
+
+\subsection{How matching more moments changes the critical gap}
+
+At $s=2$ the full matrix $P_{ij}=\binom{i+j}{i}2^{-i-j-1}$, $i,j\ge0$,
+is symmetric and stochastic. Its $i$th row has generating function
+$(2-z)^{-i-1}$, hence mean $i+1$ and variance $2(i+1)$. For an integer
+$L\ge1$ put $h_j=(L-|j-p-L|)_+$, a unit-Lipschitz tent with
+$\sum_j h_j^2=(2L^3+L)/3$. Symmetry gives
+\begin{align}
+ \|h\|^2-\langle h,Ph\rangle
+ &=\tfrac12\sum_{i,j}P_{ij}(h_i-h_j)^2 \nonumber\\
+ &\le\sum_{i\in\operatorname{supp} h}\sum_j P_{ij}(i-j)^2 \nonumber\\
+ &\le 2L(2p+4L+3).
+ \label{eq:tent}
+\end{align}
+For $s=2+\delta$ the entries of $P$ on the tent's support acquire
+factors at least $(1+\delta/2)^{-2p-4L-1}$. Combining this Rayleigh test
+with \eqref{eq:row} gives
+\begin{equation}\label{eq:gap}
+ \begin{aligned}
+ &(1+\delta/2)^{-2p-4L-1}
+ \left(1-\frac{6p+12L+9}{L^2}\right)\\
+ &\qquad\le\kappa_p(2+\delta)\le(1+\delta)^{-p-1}.
+ \end{aligned}
+\end{equation}
+At fixed $p$ take $\delta\downarrow0$, then $L\to\infty$.
+This proves the contact limit in Theorem~\ref{thm:balls} and, with
+\eqref{eq:trace}, existence and uniqueness of every crossing.
+
+There is also a simple asymptotic law. Taking $L=\lceil p^{2/3}\rceil$
+and $\delta=c/p$ gives $\kappa_p(2+c/p)=e^{-c}+O(p^{-1/3})$
+uniformly for bounded $c\ge0$. At the crossing $c=p(s_p-2)$ is bounded
+by the upper bound in \eqref{eq:gap}. Hence
+\begin{equation}\label{eq:plaw}
+ s_p=2+\frac{\log\sqrt2}{p}+O(p^{-4/3}) .
+\end{equation}
+This limit concerns harmonic moments of the whole signed density change.
+It does not require the radial mass profile to be fixed.
+
+\section{An exact scalar test and two certificates}\label{sec:certificate}
+
+\subsection{Diagonalizing before imposing the moment conditions}
+
+Identify a square-summable sequence with its Hardy function
+$F(z)=\sum_{j\ge0}x_j z^j$ on the unit disk. Restoring all indices in
+\eqref{eq:pascal} gives the weighted composition operator
+\[
+ (K_0 F)(z)=\frac{1}{s-z}F\left(\frac1{s-z}\right).
+\]
+Write $u=(s-\sqrt{s^2-4})/2$, so $0<u<1$ and $s=u+u^{-1}$. The
+involution
+\begin{equation}
+ (U F)(z)=\frac{\sqrt{1-u^2}}{1-uz}
+ F\left(\frac{u-z}{1-uz}\right)
+ \label{eq:mobius}
+\end{equation}
+is unitary. On the unit circle the squared absolute value of its prefactor
+is the angular Jacobian of the fractional linear transformation. The
+boundary norm identity follows first for polynomials, then by density,
+and direct substitution gives $U^2=I$. A second substitution yields
+\begin{equation}\label{eq:diag}
+ (U K_0 U F)(z)=u F(u^2 z),\qquad \lambda_n=u^{2n+1}.
+\end{equation}
+The constraint deleting the first $p$ coordinates becomes orthogonality
+to $U1,\ldots,U z^{p-1}$. Their coefficient sequences span
+$(n^a u^n)_{n\ge0}$ for $0\le a<p$ with $n^0=1$. Indeed the coefficient of
+$z^n$ in $U z^j$ divided by $\sqrt{1-u^2}\,u^n$ is
+\[
+ \sum_{m=0}^j(-1)^m\binom jm u^{j-2m}\binom{n+j-m}{j}.
+\]
+It is a polynomial of degree $j$ in $n$ with leading coefficient
+$(u-u^{-1})^j/j!$.
+
+For a trial value $u^3<\lambda<u$ define
+\begin{equation}\label{eq:series}
+ \begin{gathered}
+ T_j=\sum_{n=1}^{\infty}
+ \frac{n^j u^{2n}}{\lambda-u^{2n+1}},\\
+ F_1=(u-\lambda)T_0,\qquad
+ F_2=(u-\lambda)(T_0-T_1^2/T_2).
+ \end{gathered}
+\end{equation}
+\begin{lemma}\label{lem:sign}
+For $p=1,2$ in this interval the sign of $\kappa_p(s)-\lambda$
+equals the sign of $F_p-1$.
+\end{lemma}
+\begin{proof}
+Eliminate $x_0=-\sum_{n\ge1}u^n x_n$ in the transformed coordinates.
+The quadratic form of the diagonal operator in \eqref{eq:diag} minus
+$\lambda I$ becomes
+\[
+ (u-\lambda)\left|\sum_{n\ge1}u^n x_n\right|^2
+ -\sum_{n\ge1}(\lambda-u^{2n+1})|x_n|^2 .
+\]
+In the norm of the second sum the squared norm of the linear functional
+in the first is $T_0$. For $p=2$ impose the additional constraint
+$\sum n u^n x_n=0$. Projecting its representing vector out gives
+$T_0-T_1^2/T_2$. Both norms are attained, and the second sum controls
+the full squared norm after elimination since $\lambda>u^3$.
+\end{proof}
+For $p=1$, $F_1$ decreases from infinity to zero across this interval,
+so its root $F_1=1$ always determines $\kappa_1$. For $p=2$ the test
+is used only where its interval condition has been checked.
+
+\subsection{The spectrum in all angular sectors}\label{sec:fullspectrum}
+
+Without the moment constraints the full spectrum is
+\begin{equation}
+ u^{2\ell+1}\quad\text{with multiplicity }2\ell+1,\qquad \ell\ge0 .
+ \label{eq:allm}
+\end{equation}
+Here is a direct extension of \eqref{eq:diag}. In sector $m\ge0$
+reindex the rows by $i=m+n$ and use the analytic Hilbert space with
+orthonormal basis $e_n(z)=\binom{n+2m}{n}^{1/2}z^n$. Its reproducing
+kernel is $(1-z\bar w)^{-a}$ with $a=2m+1$. The binomial series
+shows that the full block is
+\[
+ F(z)\longmapsto (s-z)^{-a}F(1/(s-z)).
+\]
+Raise the prefactor in \eqref{eq:mobius} to power $a$, keeping its
+argument map. This involution is unitary because the reproducing kernel
+is unchanged under the simultaneous substitution and multiplication
+by the two prefactors. Equivalently its adjoint preserves inner products
+on the dense span of kernel vectors. The conjugated block acts as
+$F(z)\mapsto u^a F(u^2z)$. Summing over the real azimuthal modes
+gives \eqref{eq:allm}. Deleting all degrees below $p$ compresses
+the full operator by codimension $p^2$.
+
+\subsection{Interval arithmetic}
+
+For each of the rational endpoints in \eqref{eq:sone}--\eqref{eq:stwo}
+the trial $\lambda=1/\sqrt2$ lies strictly between $u^3$ and $u$.
+The sum of the terms of $T_j$ starting at $n=m$ is at most
+\begin{equation}
+ \frac{m^j u^{2m}}{(\lambda-u^{2m+1})[1-u^2(1+1/m)^j]},
+ \qquad u^2(1+1/m)^j<1 .
+ \label{eq:tail}
+\end{equation}
+This follows by bounding successive ratios. The accompanying
+\texttt{verify.py} rounds outward on a $10^{-40}$ grid, enclosing
+square roots by integer square roots and all positive summands by
+directed integer division. It uses $m=193$, with zero lower tail and
+\eqref{eq:tail} as upper tail. In $F_2$ the upper bound on $T_1^2/T_2$
+uses the upper numerator and lower denominator, and conversely. In
+each pair $F_p-1$ is positive at the left endpoint and negative at the
+right. The same test brackets the values in Fig.~\ref{fig:gap} and
+Table~\ref{tab:samples} within half a unit in the last quoted decimal,
+except for $\kappa_2(3.5)$, obtained directly below.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum overlap at fixed support, rounded to eight decimals. The
+first two rows distinguish a gap slightly below the mass-only
+threshold from a gap slightly above it.}
+\label{tab:samples}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$s$ & $\kappa_1$ & $\kappa_2$\\
+\midrule
+$2.035$ & 0.71032784 & 0.65679582\\
+$2.036$ & 0.70642625 & 0.65205653\\
+$2.040$ & 0.69145615 & 0.63388800\\
+$2.100$ & 0.53642584 & 0.44896051\\
+$3.500$ & 0.05751073 & 0.01479582\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A check directly on the infinite matrix}
+
+Here is a second certificate for the crossing intervals, independent
+of \eqref{eq:diag}. For the respective endpoint pairs $l<r$ take
+$N=212,251$ for $p=1,2$, $B=10^{26}$ and $\epsilon=10^{11}$. For
+$p\le i\le N+1$ and $p\le j\le N$ form
+\[
+ M_{ij}=1+\lfloor B K_p(r)_{ij}\rfloor .
+\]
+Starting from $x_i=B$ for $p\le i\le N$, perform 78 iterations of
+$x\gets\lfloor B M'x/\|M'x\|_\infty\rfloor$ with $M'$ the square
+part of $M$. This merely constructs a trial vector. Set $x_i=0$
+for $i>N$, $y=Mx$ with the finite input, and $X=\sum_j x_j$.
+The following rational bounds require no assumption on iteration error.
+\begin{align}
+ \kappa_p(l)&\ge
+ L=\frac{\sum_{i=p}^N x_i(y_i-X)\big[1+(2i+1)(r/l-1)\big]}
+ {B\sum_{i=p}^N x_i^2},\label{eq:directl}\\
+ \kappa_p(r)&\le
+ U_*=\max_{p\le i\le N+1}
+ \frac{y_i+\epsilon\big(1+\lfloor B(r-1)^{-i-1}\rfloor\big)}
+ {B(x_i+\epsilon)} .
+ \label{eq:directu}
+\end{align}
+The first inequality uses the Rayleigh quotient, $M_{ij}-1$ as an
+entrywise lower estimate of $BK_p(r)_{ij}$ and Bernoulli's inequality
+for $(r/l)^{i+j+1}$. Symmetry replaces $i+j+1$ by $2i+1$ in the
+double sum. For the upper estimate apply the weighted Schur test to
+$x+\epsilon$ on \emph{all} indices $i\ge p$. The constant part has
+the bound \eqref{eq:row}. For $i>N$ each retained column decreases
+because $K_{i+1,j}/K_{ij}=(i+j+1)/[r(i+1)]<1$. Thus the first omitted
+row controls the entire remaining tail.
+The integer parts of $10^{15}(2L^2-1)$ and $10^{15}(1-2U_*^2)$
+are respectively $(3789,7178)$ for $p=1$ and $(7903,8316)$ for $p=2$.
+Both tests give the same strict signs. Taking $l=r=3.5$ and $N=80$
+in \eqref{eq:directl}--\eqref{eq:directu} certifies the remaining
+table entry. This completes the proof of
+Theorem~\ref{thm:balls}.
+
+\input{unequal}
+
+\section{Realizing and testing the support assumption}\label{sec:physical}
+
+\subsection{Lateral motion in two disjoint balls}
+
+For parallel zero-thickness sheets carrying the same neutral density
+change $f$ in the two transverse coordinates, the Fourier representation
+of \eqref{eq:laplace} gives, at separation $d$,
+\begin{equation}\label{eq:sheets}
+ \kappa=
+ \frac{\int_{\bbR^2}|\widehat f(k)|^2 e^{-|k|d}\,\dd^2k/|k|}
+ {\int_{\bbR^2}|\widehat f(k)|^2\,\dd^2k/|k|}.
+\end{equation}
+For an energy spectrum concentrated at $|k|=k_0>0$ the limiting
+condition is $2\pi/k_0>4\pi d/\log 2$. For instance, take a fixed
+smooth, compact, even envelope, dilate it by a large factor and
+multiply by $\sin(k_0 x_1)$. The two shifted Fourier peaks narrow to
+points, while rapid decay controls the integrable singularity at the
+origin. This wavelength criterion is a limit. Finite shapes generally
+require the whole spectrum.
+
+A finite example also fits in two nonoverlapping spherical laboratories.
+In each laboratory take a uniform cylindrical disk of radius $a$ and
+thickness $t=a/100$. Its two branches are translations to $x_1=\pm2a$
+about the common axis of the laboratories. The two midplanes remain
+at separation $d=a/8$. The four cylinders lie on the appropriate
+sides of a single separating plane. With $R=100a$ and $D=200.02a$,
+and midplanes symmetric about the bisector, containment follows from
+\[
+ (3a)^2+\big[(D-d+t)/2\big]^2<R^2.
+\]
+
+For unit disk mass, define $A(h)$ to be the Newtonian integral without
+$\GN$ of two aligned planar disks a vertical distance $h$ apart, and
+$B(h)$ the same integral with lateral offset $4a$. Then
+\begin{equation}
+ \begin{gathered}
+ A(0)=\frac{16}{3\pi a},\\
+ 0\le A(0)-A(h)\le\frac{2|h|}{a^2},\quad B(h)\le\frac1{2a}.
+ \end{gathered}
+ \label{eq:disk}
+\end{equation}
+For the first identity convolve the two disks. The intersection area at
+offset $r\le2a$ is
+$2a^2\arccos(r/(2a))-\tfrac12 r\sqrt{4a^2-r^2}$.
+Its integral in $\dd r$ is $8a^3/3$. The angular and density factors
+give $2\pi/(\pi a^2)^2$. For the second estimate, integrate the
+positive difference of the kernels over the whole transverse plane
+for one of the disks. Its integral is $2\pi|h|$. The third estimate
+uses the minimum transverse separation.
+
+Average $A(h+U-V)$ over independent uniform heights $U,V$ in
+$[-t/2,t/2]$ and denote the result by $\bar A(h)$, likewise for $B$.
+Since $\mathbb E|U-V|=t/3$, the self-energy factor is
+$\bar A(0)-\bar B(0)\ge16/(3\pi a)-2t/(3a^2)-1/(2a)$.
+Since $d>2t$, $\bar B(d)\le\bar B(0)$ and
+$\mathbb E|d+U-V|=d$. The loss in the corresponding cross factor
+$\bar A(d)-\bar B(d)$ is thus at most $2d/a^2$. Therefore
+\begin{equation}
+ \kappa\ge1-\frac{2d/a^2}{16/(3\pi a)-2t/(3a^2)-1/(2a)}
+ >0.789>\frac1{\sqrt2}.
+ \label{eq:finite}
+\end{equation}
+This rigid example realizes the entangling side for $s=2.0002$.
+It changes the first moment and does not establish optimality within
+the rigid-body class. The construction also leaves open how to suppress
+electromagnetic interactions or prepare such translations coherently.
+
+\subsection{A quantitative test for noncompact tails}
+
+The condition on support is exact. Gaussian smoothing violates it.
+For two specified differences, suppose there exist
+$\tilde f_a\in\Sp_{a,p}$ with
+$\normG{f_a-\tilde f_a}\le\epsilon_a\normG{f_a}$, $0\le\epsilon_a<1$.
+Then
+\begin{equation}\label{eq:angle}
+ \arccos\kappa\ \ge\
+ \arccos\kappa_p(s)-\arcsin\epsilon_A-\arcsin\epsilon_B .
+\end{equation}
+Indeed, the angle between the lines of $f_a$ and $\tilde f_a$ is
+bounded by $\arcsin\epsilon_a$ by projection onto the latter line.
+The angle between lines satisfies the triangle inequality, by choosing
+signs along the chain and using spherical distance. A right-hand side
+at least $\pi/4$ suffices for the exclusion.
+
+For example, let $\nu_a$ be the difference of two positive measures of
+mass $m_a$ in a ball of radius $R_0$, and let $f_a=\nu_a*g_\sigma$
+for a normalized isotropic Gaussian of coordinate standard deviation
+$\sigma$. Truncate the Gaussian at $L$ and normalize its restriction.
+If $P$ is the discarded probability, the resulting $\tilde f_a$ lies
+in $\Sp_{a,1}$ for $R=R_0+L$, and
+\begin{equation}\label{eq:smear}
+ \normG{f_a-\tilde f_a}
+ \le 2m_a\sqrt{\GN}\,P
+ \left(\frac1{\sqrt L}+
+ \frac{\pi^{-1/4}}{(1-P)\sqrt{\sigma}}\right).
+\end{equation}
+To verify this, the exterior Gaussian has energy at most $\GN P^2/L$
+by the shell theorem. The interior restriction has energy at most
+the full Gaussian energy $\GN/(\sqrt{\pi}\sigma)$, obtained by
+integrating $1/|x|$ against the difference of two independent Gaussians.
+Renormalization adds $P/(1-P)$ times the interior measure. Convolution
+with $\nu_a$ multiplies the norm bound by at most its total variation
+$2m_a$, by translation invariance and the triangle inequality.
+
+Take the original branches to be two point locations $2\sigma$ apart
+with $R_0=\sigma$, and $L=5\sigma$. The tail obeys
+$P\le\sqrt{2/\pi}(5+1/5)e^{-25/2}<1.6\times10^{-5}$ by Gaussian
+integration. The smeared cross energy of the two branches in one
+laboratory is at most $\GN m_a^2/(2\sigma)$ by the shell theorem.
+Thus $\normG{f_a}^2\ge
+(2/\sqrt{\pi}-1)\GN m_a^2/\sigma > \GN m_a^2/(8\sigma)$, and
+$\epsilon_a=1.2\times10^{-4}$ suffices. At $D=2.04(6\sigma)$,
+Table~\ref{tab:samples} and \eqref{eq:angle} give $\kappa<0.692$.
+For many profiles an estimate on each basis element alone does not
+control ill-conditioned linear combinations. The corresponding
+subspace test needs a uniform relative bound over the whole span.
+This qualification is important for Gaussian wave packets
+\cite[Remark~3.3]{Sperzel}.
+
+\input{manymodes}
+\input{rotations}
+\input{spectrum}
+\input{duration}
+\input{jumps}
+
+\section{Experimental interpretation}
+
+The test requires two envelopes. One must enclose all relevant density
+changes at each stage of the protocol. The other must bound the relation
+between diffusion and coherent coupling. With uncertainties in the
+geometry, a sufficient check is to insert a lower bound for $D$ and an
+upper bound for $R$ into the corresponding threshold. With noncompact
+profiles, subtract certified angular errors as in \eqref{eq:angle}.
+For example, the gap at $s=2.03$ exceeds the two-against-three
+threshold by just over $0.004$ percentage points of a radius at
+fixed mass. A gap of $2.99\%$ permits a suitable two-against-three
+configuration, whereas $3\%$ excludes all of them. With fixed
+first moments both gaps already exclude arbitrary rearrangements.
+
+The distinction between separability and a quantitative upper bound
+also affects the design. The channel exclusion allows local memories
+and additional noncommuting noise. To use the sharp positive bound on
+logarithmic negativity one must additionally check that the branch
+labels remain fixed throughout the interaction. At finite hold time,
+\eqref{eq:slab} and \eqref{eq:gauss} test the proposed motion and
+smearing against the target exponents and the measurement precision.
+
+A positive entanglement result in the excluded region would contradict
+the conjunction of the initial-state, support, interaction, noise and
+isolation assumptions. Testing those assumptions is essential before
+attributing any discrepancy to the mediator. Paper II distinguishes
+entanglement from a Bell violation in specified register models.
+Appendix~F of Paper~III treats a scalar response for which the static
+threshold does not apply. The geometry alone gives no exclusion of
+jump processes, retarded kernels or models with a different relation
+between force and fluctuations.
+
+\paragraph{Evidence and reproducibility.}
+From the source root, \texttt{python3 -B verify.py I --numerical}
+checks the gap bounds and rotation certificates and runs numerical
+tests of the slab rate. In the directory \texttt{checks},
+\texttt{assessment/probe.py} treats unequal radii, and
+\texttt{review/geometry/certificates.py} checks additional bounds.
+The Lean proofs cover reduced diagonal forms and four equal-ball
+endpoint comparisons. The spherical reduction, channel construction
+and limiting families rely on the arguments here.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{Bose} S. Bose et al.,
+\href{https://doi.org/10.1103/PhysRevLett.119.240401}{Spin Entanglement
+Witness for Quantum Gravity}, Phys. Rev. Lett. \textbf{119}, 240401 (2017).
+\bibitem{MV} C. Marletto and V. Vedral,
+\href{https://doi.org/10.1103/PhysRevLett.119.240402}{Gravitationally
+Induced Entanglement between Two Massive Particles is Sufficient
+Evidence of Quantum Effects in Gravity}, Phys. Rev. Lett. \textbf{119},
+240402 (2017).
+\bibitem{TD} A. Tilloy and L. Diósi,
+\href{https://doi.org/10.1103/PhysRevD.96.104045}{Principle of least
+decoherence for Newtonian semi-classical gravity},
+Phys. Rev. D \textbf{96}, 104045 (2017).
+\bibitem{Trillo} D. Trillo and M. Navascués,
+\href{https://doi.org/10.1103/PhysRevD.111.L121101}{Diósi--Penrose
+model of classical gravity predicts gravitationally induced
+entanglement}, Phys. Rev. D \textbf{111}, L121101 (2025).
+\bibitem{mAngeli} O. Angeli and M. Carlesso,
+\href{https://doi.org/10.1103/jzht-fbwt}{Entanglement in Markovian
+hybrid classical-quantum theories of gravity},
+Phys. Rev. D \textbf{112}, 024047 (2025).
+\bibitem{Aziz} J. Aziz and R. Howl,
+\href{https://doi.org/10.1038/s41586-025-09595-7}{Classical theories
+of gravity produce entanglement}, Nature \textbf{646}, 813--817 (2025).
+\bibitem{Braccini} L. Braccini, E. Panella, A. Serafini, S. Bose and
+J. Oppenheim,
+\href{https://arxiv.org/html/2611.38148v1}{Millimetre-scale experiments
+can test the quantum nature of spacetime}, arXiv:2611.38148v1 (2026).
+\bibitem{LP} I. Layton and E. Panella,
+\href{https://arxiv.org/html/2612.39828v1}{Entanglement on a plate,
+served by classical gravity}, arXiv:2612.39828v1 (2026).
+\bibitem{Sperzel} M. Sperzel,
+\href{https://hexagonmath.org/pdf/2611.00327v4}{Entanglement from the
+Diósi--Penrose Model: An Exact Criterion, and Why It Stays Small at Any
+Distance}, Hexagon preprint 2611.00327v4 (2026).
+\bibitem{Bimonte} G. Bimonte and T. Emig,
+\href{https://doi.org/10.1103/PhysRevLett.109.160403}{Exact Results for
+Classical Casimir Interactions: Dirichlet and Drude Model in the
+Sphere-Sphere and Sphere-Plane Geometry},
+Phys. Rev. Lett. \textbf{109}, 160403 (2012).
+\bibitem{Peres} A. Peres,
+\href{https://doi.org/10.1103/PhysRevLett.77.1413}{Separability Criterion
+for Density Matrices}, Phys. Rev. Lett. \textbf{77}, 1413 (1996).
+\bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki,
+\href{https://arxiv.org/abs/quant-ph/9605038}{Separability of Mixed
+States: Necessary and Sufficient Conditions}, Phys. Lett. A \textbf{223},
+1--8 (1996).
+\input{modesbib}
+\end{thebibliography}

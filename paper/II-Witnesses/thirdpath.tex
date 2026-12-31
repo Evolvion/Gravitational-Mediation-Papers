@@ -1,0 +1,142 @@
+\section{A third path on one side suffices}\label{sec:thirdpath}
+
+For the remaining Bell constructions we keep a fixed branch basis
+during one uninterrupted use. In each laboratory the labels denote
+orthogonal quantum states with prescribed effective mass densities.
+The Newtonian inner product in frequency units is
+\[
+ (f,g)_N=\frac{G_N}{\hbar}\iint
+             \frac{f(\mathbf r)g(\mathbf r')}{|\mathbf r-\mathbf r'|}
+             \,d^3r\,d^3r'.
+\]
+Subtract one reference density per site and multiply the differences
+by $\sqrt{T}$ for a hold of duration $T$. When the resulting vectors
+are $x e_A,y e_B$ for unit directions of overlap
+$k=(e_A,e_B)_N\in(0,1]$, the multiplier, up to local phases, is
+\begin{equation}\label{eq:pathlaw}
+ \begin{aligned}
+   &e^{ik(xy-x'y')}\,
+   \exp\!\Big[-\frac C2\{(x-x')^2+(y-y')^2\\
+   &\hspace{7em}{}+2k(x-x')(y-y')\}\Big].
+ \end{aligned}
+\end{equation}
+Here $C\ge1$ multiplies the noise and $C=1$ gives the DP benchmark.
+A reversal of orientation can make $k$ nonnegative. For general
+vectors the phase uses the difference of the two cross inner
+products, and the damping uses the squared norm of the sum of the
+two vector changes. These expressions follow by exponentiating
+the common diagonal generator of Paper~I. For two paths at both
+sites, in the convention of \eqref{eq:w-gen},
+\[
+ \begin{gathered}
+ 4\omega T=-k\,\Delta x\Delta y,\\
+ (g_A,g_B,g_{AB})T=C\big((\Delta x)^2,(\Delta y)^2,k\Delta x\Delta y\big).
+ \end{gathered}
+\]
+Thus \eqref{eq:w-rate} holds. With a third path, a short separation
+can encode a relative phase of $\pi$ while a long separation protects
+an exchange coherence through cancellation of correlated noise.
+
+\begin{theorem}[Minimal branch counts for CHSH]\label{th:thirdpath}
+In a single uninterrupted use of \eqref{eq:pathlaw} from a product
+state, two paths at Alice and three at Bob suffice for CHSH above
+$2.03057$, with projective measurements on the raw output.
+It is enough that a positive integer $j$ satisfy
+\begin{equation}
+ j\ge40C,\qquad Cj(1-k)\le1/25 .
+ \label{eq:thirdregion}
+\end{equation}
+For every finite $C\ge1$ this allows overlaps strictly below one.
+The branch counts are minimal up to exchange of the laboratories.
+\end{theorem}
+
+\begin{proof}
+Put $p=1/6$, $q=5/6$, $L=\sqrt{j\pi/k}$ and $\delta=L/j$.
+Use the coordinates and amplitudes
+\[
+\begin{array}{c|c|c}
+ &\text{branch coordinates}&\text{input amplitudes}\\ \hline
+ A &(0,L)&(\sqrt p,\sqrt q)\\
+ B &(0,L+\delta/2,L-\delta/2)&(\sqrt p,\sqrt{q/2},\sqrt{q/2}) .
+\end{array}
+\]
+Denote Bob's symmetric and antisymmetric superpositions of the last
+two paths by $v,u$ respectively. Let $X',Z'$ act as Pauli matrices
+on the ordered basis $(0,v)$ and vanish on $u$. Put $P_u=|u\rangle
+\langle u|$. The settings are
+\[
+ \begin{gathered}
+ A_0=Z,\quad A_1=X,\\
+ B_0=(-Z'+X')/\sqrt2-P_u,\\
+ B_1=(-Z'-X')/\sqrt2-P_u.
+ \end{gathered}
+\]
+Both Bob observables square to the qutrit identity. His outcome on
+$u$ is always $-1$ and every outcome is counted.
+
+Write
+\[
+ a=\tfrac q2(1-e^{-C\delta^2/2}),\qquad
+ b=C\big[(1-k)L^2+\delta^2/8\big].
+\]
+The three expectations determining the Bell value are
+\begin{align}
+ -\brx{Z P_u}&=q^2-a,\qquad
+ -\brx{Z Z'}=2pq-p^2-a,\nonumber\\
+ \brx{X X'}&=2pq\,e^{-b}\cosh\big(C(1-k)L\delta/2\big).
+ \label{eq:qutrit-data}
+\end{align}
+Indeed, given Alice's lower or upper path, Bob's close-path
+coherence has relative phase zero or $\pi$, since $kL\delta=\pi$.
+The conditional probabilities in the ordered basis $(0,v,u)$ are
+$(p,q-a,a)$ or $(p,a,q-a)$. This gives the first line. In the
+second line the coherence between $00$ and $1v$ has zero real part
+because the two phases are $j\pi\pm\pi/2$. The terms in the coherence
+between $0v$ and $10$ have zero phase and their two attenuations
+average to the displayed hyperbolic cosine times $e^{-b}$.
+
+The score in \eqref{eq:w-score} is
+\[
+ \begin{aligned}
+ &S=2\biggl(q^2-a\\
+ &\quad{}+
+ \frac{2pq-p^2-a+2pq\,e^{-b}\cosh(C(1-k)L\delta/2)}{\sqrt2}\biggr).
+ \end{aligned}
+\]
+By \eqref{eq:thirdregion}, $k\ge999/1000$. Define
+$U=(22/7)(1000/999)$ and
+$P_3(z)=1-z+z^2/2-z^3/6$. Since $P_3(z)\le e^{-z}$ at $z\ge0$,
+\[
+ a\le\tfrac q2[1-P_3(U/80)],\qquad
+ e^{-b}\ge P_3\big(U(1/25+1/320)\big).
+\]
+Using $\cosh\ge1$ and $1/\sqrt2>7071/10000$ gives
+$S>2.03057$. For instance $C=1$, $k=0.999$, $j=40$ give
+$2.03062307307<S<2.03062307308$. A single path on either side cannot entangle,
+and Theorem~\ref{th:active} excludes the pair $(2,2)$. This proves
+minimality in the stated class.
+\end{proof}
+
+
+Bob's two observables share a one-dimensional invariant subspace,
+but the input has three occupied paths. During the hold the phase
+moves population between $v$ and $u$. Keeping only the two-dimensional
+measurement block at preparation would change this mechanism.
+
+\paragraph{Lower overlap with adjusted input.}
+Let the probabilities of the zero coordinate be $p_A,p_B$ at the two
+sites. Split Bob's remaining probability equally and replace his
+settings by $-\cos\theta\, Z'\pm\sin\theta\,X'-P_u$.
+With $D=e^{-C\delta^2/2}$ and
+$E=e^{-b}\cosh(C(1-k)L\delta/2)$ the same calculation gives
+\begin{align*}
+ H&=-\brx{Z P_u}=(1-p_B)(1-2p_A+D)/2,\\
+ S/2&=(1+\cos\theta)H-\cos\theta(2p_A-1)(2p_B-1)\\
+    &\hspace{9mm}+2\sin\theta\sqrt{p_A(1-p_A)p_B(1-p_B)}\,E .
+\end{align*}
+At $C=1$, $k=.998$, $j=43$, $p_A=9/80$, $p_B=1/8$ and
+$(\cos\theta,\sin\theta)=(868,765)/1157$ this yields $S>2.000048$.
+The interval follows by bounding the exponentials as in the
+companion witness calculation \texttt{bounds.py}. This gives a
+sufficient overlap. The smallest possible overlap for three paths
+at Bob is open.

@@ -1,0 +1,139 @@
+\subsection{Exclusion at the same overlap parameter for large noise}\label{app:w-fast}
+It remains to prove exclusion on $\mathcal R$ at $u=U$ for
+$C\ge C_0=5000$. We use the interpolation and positive quadrature
+of Appendix~\ref{app:w-cells}, now with $\omega_0\ge2C_0h_0$.
+Averaging three small translations allows a sharper bound on each
+three-site block. We bound the two original axes separately,
+without rotating their plane.
+
+\paragraph{The cost of averaging.}
+Translate the Gaussian density by $\delta$ chosen uniformly from
+$0,\pm 2\pi/(3\omega_0)$. Taylor's integral remainder and
+$\|f_h''\|_1\le 2\sqrt2 h$ bound the state error by
+\[
+ E_c=\frac{2\sqrt2\,\pi^2 h}{27 C_0^2 h_0^2}.
+\]
+Indeed the cost is at most $(2\pi/(3\omega_0))^2\|f_h''\|_1/3$.
+Apply the same translations to the spline. Its error relative to
+the translated density remains at most $E_s$ by convexity. Thus
+each sample position is $T_j=t_j+\sigma/n+\delta$. This is a
+comparison of states in trace norm. The apparatus need not
+supply any random translations.
+
+Retain $|t_j|<3/2$, rounding $F_j$ down in units $10^{-18}$.
+Let $F_{\rm loss}$ be the exact mass removed by these two steps.
+For each $0<t_j<1/2$, write $l,y,r$ for the remaining masses at
+$t_j-1,t_j,t_j+1$. Split them into two pairs $(l,w),(y-w,r)$,
+where $w$ rounds $yl/(l+r)$ down in the same units, or $w=y$
+if $l+r=0$. Reflect this split for negative centers. Each mass
+is used exactly once. Omit zero pairs.
+
+\paragraph{A bound for one spin direction.}
+At a corner let $v=4ab B^2V^2$, with upward rounding of $V^2$
+as before. For a unit spin axis with squared longitudinal
+component $p$ take its sign so the longitudinal component is
+nonnegative, and put
+\[
+ L=\sqrt{p+v(1-p)},\qquad z=\sqrt p/L .
+\]
+Divide each nonempty pair by its mass to give edges $x,y$ with
+$x+y=1$. After division by $L$ the coefficient matrix on the
+three sites is
+\[
+ D(z)=\begin{pmatrix}
+ axz&x\sqrt{1-z^2}/2&0\\
+ x\sqrt{1-z^2}/2&(ay-bx)z&y\sqrt{1-z^2}/2\\
+ 0&y\sqrt{1-z^2}/2&-byz
+ \end{pmatrix}.
+\]
+Indeed rephase the three columns of $W_b$ as in
+Appendix~\ref{app:w-triples}, taking $\phi$ to be the azimuth.
+Before rephasing the Gram entries depend only on differences.
+After rephasing a shift of $\delta$ multiplies an entry $k$ sites
+apart by $e^{ik\omega_0\delta}$, so
+$\mathbb E_\delta W_b^\dagger W_b=I_3$ for every $\sigma$.
+Splitting $D$ into its positive and negative parts gives
+\[
+ \mathbb E_\delta\|W_b D W_b^\dagger\|_1
+ \le\mathbb E_\delta\operatorname{tr}(|D| W_b^\dagger W_b)
+ =\|D\|_1=:T(z).
+\]
+In particular this step assumes no orthogonality of the register.
+
+\paragraph{A scalar equation for the trace norm.}
+Set $t=x-y$, $r=xy$, $m=a-b\in[0,.07]$, $s=\operatorname{sgn}(t-m)$
+with $s=1$ at equality. Direct expansion gives
+\[
+ \operatorname{tr}D=mz,\quad
+ \det D=r(t-m)z(1-m^2z^2)/8,\quad
+ 4\sum_{i<j}\lambda_i\lambda_j=-1+2r+r(1+m^2)z^2
+\]
+for the eigenvalues $\lambda_i$. For nonzero determinant the
+outer diagonal entries have opposite signs, so $sD$ has one
+positive eigenvalue $(T+smz)/2$. Its characteristic equation gives
+\begin{equation}\label{eq:fast-cubic}
+ F(T,z)=(T+smz)[T^2-1+2r+r(1+m^2)z^2]
+              -r|t-m|z(1-m^2z^2)=0 .
+\end{equation}
+The two-site principal submatrices or the outer diagonal entries
+give a nonzero negative eigenvalue as well. Since $sD$ has two
+negative eigenvalues, $T+smz>0$, hence
+$T\ge\sqrt{1-2r-r(1+m^2)z^2}>.49$.
+Degenerate cases follow by continuity, taking the indicated side
+at $t=m$.
+
+\paragraph{Enclosing all angles.}
+On $[0,.5],[.5,.9],[.9,1]$ use a cubic $P$ in Bernstein form.
+Newton iterations at the endpoints and trisections only propose
+coefficients. The program checks that all four lie in $[.45,1.05]$.
+For $P<T$ the divided difference of $F$ in the first variable is
+\[
+ (P+smz)(P+T)+T^2-1+2r+r(1+m^2)z^2
+ \ge(.45-.07)(.45+.49)>1/3 .
+\]
+Thus a uniform residual lower bound $F(P,z)\ge-\epsilon$ gives
+$T(z)\le P(z)+3\epsilon$ everywhere.
+
+In \texttt{angle\_bound.cpp} take $S_0=4\cdot10^{10}$.
+Compute $s$ exactly. Truncate $m,t$ toward zero, then
+$r=(1-t^2)/4$, $c=m^2$, $r(1+c)$, $d=r|t-m|$, $dc$,
+truncating each step in units $1/S_0$. The last five errors in
+these units are bounded by $2,2,4,4,4$ respectively by the
+product rule for differences and $|t|\le1$, $m\le.07$.
+Consequently the residual changes by less than $40/S_0$.
+Expand the rounded residual to degree nine by convolution of
+Bernstein coefficients multiplied by their binomial factors.
+Its minimum coefficient bounds it below because Bernstein basis
+functions are nonnegative and sum to one. Round the negative part
+of that minimum up and add $40/S_0$ to obtain $\epsilon$.
+The integer scale for the expansion is $1000S_0^3$. Even the
+absolute partial sums are bounded by $126\cdot4\cdot1000 S_0^3
+<2^{127}$, using $|P|\le1.05$, $|m|\le.07$, $r\le1/4$ and the
+binomial convolution identity. Sum the upper cubics with their
+original pair masses, rounding coefficients upward in units
+$10^{-18}$ to obtain $H(z)$.
+
+\paragraph{The two-axis test.}
+Put $\kappa=1-3(E_s+E_h+E_c+F_{\rm loss})$.
+The rational check in \texttt{fast\_limit.py} finds one $D_0\ge0$
+per corner with $A=\kappa-vD_0\ge vD_0$ such that
+\[
+ H(z)^2\le A z^2+D_0(1-z^2)\qquad(0\le z\le1).
+\]
+For each interval all degree-six Bernstein coefficients of the
+difference must be nonnegative. They give linear inequalities in
+$D_0$. If needed, bisect the interval and retain both halves,
+always intersecting with the same feasible range. The squared
+correlation is bounded by $L^2H(z)^2\le A p+vD_0(1-p)$.
+For two orthogonal unit axes $p_1+p_2\le1$, giving a sum at most
+$A+vD_0=\kappa$. Applying Cauchy--Schwarz to the half-sum and
+half-difference of the settings gives $|S|\le2\sqrt\kappa$.
+This pays all four errors by the argument of
+Appendix~\ref{app:w-cells}.
+
+The bisection cover has $102,204,200,196,154$ rectangles at
+$n=512,1024,2048,4096,8192$, respectively. All $3424$ corners
+pass, using $1279$ distinct triples $(h,q,n)$ for the cubic
+sums. Combined with the exterior calculation at $U$, this proves
+the second assertion of Theorem~\ref{th:exclusion}.
+\hfill$\square$

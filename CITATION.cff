@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+type: software
+license: MIT
+repository-code: https://github.com/Evolvion/Gravitational-Mediation-Papers
+title: "Gravitational Mediation I–III — companion files and Lean proofs"
+message: "Cite the relevant preprint in CITATION.bib. Identify the commit for code or proofs."
+version: "0.1.0"
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+references:
+  - type: unpublished
+    title: "Sharp entanglement bounds for gravitational mediation in two balls"
+    authors:
+      - family-names: Vorel
+        given-names: Jan
+    year: 2026
+    notes: "Gravitational Mediation I, 30 December 2026. The paper, LaTeX source, original figures and guide text are licensed under CC BY 4.0."
+  - type: unpublished
+    title: "Bell tests with two and many paths in gravitational dephasing models"
+    authors:
+      - family-names: Vorel
+        given-names: Jan
+    year: 2026
+    notes: "Gravitational Mediation II, 30 December 2026. The paper, LaTeX source, original figures and guide text are licensed under CC BY 4.0."
+  - type: unpublished
+    title: "Extracting entanglement from a shared field with three coherent choices"
+    authors:
+      - family-names: Vorel
+        given-names: Jan
+    year: 2026
+    notes: "Gravitational Mediation III, 30 December 2026. The paper, LaTeX source, original figures and guide text are licensed under CC BY 4.0."

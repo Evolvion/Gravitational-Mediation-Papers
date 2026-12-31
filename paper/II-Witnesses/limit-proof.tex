@@ -1,0 +1,230 @@
+\section{Two paths against an arbitrary finite register}\label{app:w-register}
+We first eliminate the size of Bob's register from the variational
+problem, then prove the two bounds in \eqref{eq:open-band}. Write
+\[
+ t=p/K,\quad f_h(t)=\sqrt{h/\pi}\,e^{-ht^2},\quad
+ \omega_0=K^2=2Ch,\quad v(t)=v_{Kt}.
+\]
+Thus $f_h(t)\,dt$ is the probability measure in \eqref{eq:momentblocks}.
+Here $\omega_0$ is dimensionless.
+
+\subsection{An exact reduction to moments on a circle}\label{app:w-limit}
+Fix $a,b,h,C,u$ and Alice's two spin directions $\mathbf n_0,\mathbf n_1$.
+For $0\le\xi<1$ and integer $M\ge1$ form two Hermitian matrices
+$D_\pm(\xi)$ on sites $-M,\ldots,M$. For
+$\mathbf d=\mathbf n_0\pm\mathbf n_1$ add on each edge $(j,j+1)$,
+$-M\le j<M$, the following matrix with $t=\xi+j$,
+\begin{equation}\label{eq:jacobi-bell}
+ f_h(t)
+ \begin{pmatrix}
+ a d_z & \sqrt{ab}\,V(d_x+i d_y)e^{-i\omega_0 t}\\
+ \text{adjoint}&-b d_z
+ \end{pmatrix}.
+\end{equation}
+Let $\mu$ be a probability measure on the circle, and set
+$G_{jl}=\int e^{i(l-j)\theta}\,d\mu(\theta)$. Define
+\[
+ \mathcal S_M(\mu)=\int_0^1\sum_{\pm}
+       \big\|G^{1/2}D_\pm(\xi)G^{1/2}\big\|_1\,d\xi .
+\]
+The supremum $\mathcal S$ of \eqref{eq:respond} over all finite
+choices of Bob's positions and pure amplitudes satisfies
+\begin{equation}\label{eq:moment-limit}
+ \left|\mathcal S-\max_{\mu}\mathcal S_M(\mu)\right|
+ \le 2\sqrt2\,\operatorname{erfc}(M\sqrt h).
+\end{equation}
+In the maximum, $4M+1$ atoms suffice. Indeed the first $2M$
+complex moments range over the convex hull of a compact curve in
+$\mathbb R^{4M}$. Any larger finite representation can be shortened
+along an affine dependence until one coefficient vanishes. The
+resulting set is compact and contains the limits of the finite
+approximations. The matrix expression is continuous even at
+singular $G$.
+
+\begin{proof}
+For a given register, put probability $|w_l|^2$ at
+$\theta_l=K y_l\bmod 2\pi$. The matrix $W_\xi$ with columns
+$v(\xi+j)$ has $W_\xi^\dagger W_\xi=G$. By polar decomposition,
+$W_\xi D_\pm W_\xi^\dagger$ has the trace norm in the integrand.
+The triangle inequality in \eqref{eq:respond} gives the upper
+bound. Every discarded $t$ carries a normalized state whose
+absolute CHSH score is at most $2\sqrt2$.
+
+For the converse take a finite measure with weights $p_s$ at
+$0\le\theta_s<2\pi$. Realize paths with
+\[
+ K y_{sl}=\theta_s+2\pi l,\qquad
+ w_{sl}=\sqrt{p_s}\,c_l,\qquad
+ c_l=\sqrt{\frac{2}{J+1}}\sin\frac{(l+1)\pi}{J+1},
+ \qquad 0\le l<J .
+\]
+The shifted vector factorizes into
+$\sum_s\sqrt{p_s}e^{i\theta_s t}|s\rangle$ and
+$\sum_l c_l e^{2\pi i l\xi}|l\rangle$. The second factor depends
+only on the fractional part of $t$. Resolving it by the Fourier
+measurement with density
+$|\chi_y\rangle\langle\chi_y|\,dy$,
+$\chi_y=\sum_l e^{2\pi i l y}|l\rangle$, gives an estimate $y$ of
+$\xi$ with even error density
+\[
+  P_J(e)=\left|\sum_l c_l e^{2\pi i le}\right|^2,\qquad
+  \int_{-1/2}^{1/2}e^2P_J(e)\,de
+  \le \frac{1-\cos(\pi/(J+1))}{8}\le\frac{\pi^2}{16(J+1)^2}.
+\]
+This follows from $1-\cos(2\pi e)\ge 8e^2$ on the interval and
+$\sum_{l<J-1} c_lc_{l+1}=\cos(\pi/(J+1))$.
+
+Let $H_\pm(\xi)$ be the two matrices on the first factor, summed
+over \emph{all} integer translates with weight $f_h(\xi+j)$.
+They are smooth periodic functions, by Gaussian decay and index
+translation. Use the sign of $H_\pm(y)$ for the chosen Bob setting
+after estimating $y$. This is a binary measurement with no
+selection. Its score is
+$\sum_\pm\int_0^1\operatorname{tr}[\operatorname{sign}H_\pm(y)
+(P_J*H_\pm)(y)]\,dy$. Spectral signs of the original finite
+operators \eqref{eq:respond} are at least as good and are projective.
+Evenness and Taylor's formula bound the loss relative to
+$\int_0^1\sum_\pm\|H_\pm(\xi)\|_1\,d\xi$ by
+\begin{equation}\label{eq:tagloss}
+ \frac{\pi^2}{32(J+1)^2}\,2\sqrt2\,
+   \big(2\sqrt2\,h+2D\sqrt{2h}+D^2\big),\qquad D=\omega_0+2\pi .
+\end{equation}
+Indeed, for any Hermitian perturbation of a state, the sum of
+the corresponding two trace norms is at most $2\sqrt2$ times
+its trace norm by CHSH duality. In \eqref{eq:momentblocks} on
+the first factor the normalized state evolves with $t$ by a
+unitary with generator
+$\omega_0 |1\rangle\langle1|\otimes I+
+I\otimes\operatorname{diag}(\theta_s)$.
+Centering its spectrum bounds the first and second commutators
+in trace norm by $D$ and $D^2$. The remaining terms use
+$\|f'_h\|_1\le\sqrt{2h}$ and $\|f''_h\|_1\le2\sqrt2\,h$ from
+Gaussian moments. These estimates bound the integrated second
+derivative after folding. Letting $J$ grow and charging the same
+two Gaussian tails proves \eqref{eq:moment-limit}.
+\end{proof}
+
+\subsection{A certified grid at the lower endpoint}\label{app:w-grid}
+\begin{proof}[Proof of Theorem~\ref{th:fourier}, uniform assertion]
+Take $a=b=1/2$, $A_0=Z,A_1=X$, $h=9.89$, $u=.14798844$,
+$M=2$ and $\mu$ uniform on the fifth roots of unity. Then
+$G=I_5$. Conjugate each tridiagonal matrix by a diagonal unitary,
+removing all edge phases and signs successively. Twice the resulting
+matrix, denoted by $A(\xi)$, adds
+$f_h(\xi+j)\left(\begin{smallmatrix}1&V\\ V&-1\end{smallmatrix}\right)$
+on edge $j$. Thus $\mathcal S_2=\int_0^1\|A(\xi)\|_1\,d\xi$,
+independent of $\omega_0$. This phase removal precedes averaging.
+
+Partition $[0,1]$ into $n=4096$ equal bins. Convexity lower bounds
+the integral by the mean trace norm of the bin-averaged matrices.
+At each translated midpoint $t$ replace the bin mean of $f_h$ by
+\begin{equation}\label{eq:bin-rule}
+                f_h(t)+f_h''(t)/(24n^2).
+\end{equation}
+The total integrated weight error is at most $20h^2/(48n^4)$.
+Taylor expansion through degree three cancels the odd terms. In
+the integral remainder the kernel is bounded by $1/(48n^3)$
+within a bin, and integrating the translated bins uses
+$\|f_h^{(4)}\|_1\le (2h)^2\sqrt{24}<20h^2$ by Cauchy--Schwarz
+applied to the fourth standard Gaussian Hermite polynomial.
+Each unit weight costs at most $2\sqrt2<3$ in trace norm.
+
+The file \texttt{grid\_limit.py} uses integers in units $10^{-24}$
+and brackets the weights and their products with $V$ separately.
+It charges twice each entry error. To count eigenvalues of an
+integer tridiagonal matrix $A_0$ below $k+1/2$, count sign changes
+of the successive leading minors of $2A_0-(2k+1)I$, including
+the empty minor. All are odd, and elimination gives their successive
+ratios as pivots. Bisection starting at the absolute row-sum bound
+locates each eigenvalue within $1/2$ of an integer $r$, contributing
+at least $\max(0,|r|-1/2)$ before rescaling. Including rounding,
+Taylor error and the discarded tail
+$2\sqrt2\,\operatorname{erfc}(2\sqrt h)<10^{-16}$ gives
+\[
+              \mathcal S_2-2\sqrt2\,\operatorname{erfc}(2\sqrt h)
+                    >2+1.6\times10^{-9}.
+\]
+For $J=\lceil 10^6 C\rceil$, $D<27C$ and \eqref{eq:tagloss} is
+less than $10^{-9}$. The $5J$ coordinates form a regular grid of
+spacing $2\pi/(5K)$. Smaller $u$ can reproduce the endpoint
+by local dephasing at Alice. Since this is a mixture of phase
+flips, at least one pair of projective settings does as well.
+\end{proof}
+
+\input{second-proof}
+\subsection{Finite response and period-four scores}\label{app:w-finite}
+For the small registers take $C=1$, real normalized amplitudes and
+$A_0=Z,A_1=X_\phi$. Put $d_{ij}=y_i-y_j$. The two matrices in
+\eqref{eq:respond} are $Z_B\pm(B+B^\dagger)$, where
+\begin{align*}
+ (Z_B)_{ij}&=w_i w_j e^{-d_{ij}^2/2}
+                      (a-b e^{iK d_{ij}}),\\
+ B_{ij}&=\sqrt{ab}\,w_iw_j
+  e^{-[(d_{ij}-K)^2+u K^2]/2}\,e^{i(\phi-K y_j)}.
+\end{align*}
+In \texttt{finite\_paths.py} each complex matrix is represented by
+the real symmetric block matrix with first block row
+$(\Re H,-\Im H)$ and second row $(\Im H,\Re H)$. This doubles the
+trace norm. Each real entry is enclosed within $2\times10^{-14}$
+of its integer approximation in units $10^{-14}$. Indeed the
+exponential errors are at most $10^{-22}$ and phase errors are
+below $10^{-18}$, using the elementary bounds in
+Appendix~\ref{app:w-rational} and seven angle doublings. For the
+latter, the error in units $10^{-24}$ starts below four and grows
+by at most $e\mapsto 3e+2$ at each doubling.
+
+Starting from a rescaled matrix, the iteration
+$B\mapsto (3B-B^3)/2$ with rounding and symmetrization merely
+proposes a test matrix. If $b_0^2$ exceeds the largest absolute
+row sum of its final square, $\|B/b_0\|\le1$. Pair this contraction
+with the real approximation, subtract the sum of all entry errors
+and divide by two. This lower bounds the exact complex trace norm
+without an eigenvalue separation or convergence hypothesis.
+
+\begin{proof}[Proof of the period-four formula \eqref{eq:finiteFourier}]
+Conditional on Alice's lower path, the probabilities of the four successive
+groups of $R$ bins are $P_{\rm c},P_{\rm s},P_{\rm o},P_{\rm s}$. The central and opposite probabilities follow by
+Fourier transforming Bob's diagonal block in Alice's basis. Reflection
+makes the two side groups equal. Alice's upper path shifts the
+distribution by one group. Thus $Z_A$ gives the central contrast
+$P_{\rm c}-P_{\rm s}$ and the remaining contrast $P_{\rm s}-P_{\rm o}$.
+
+For the other setting put
+$F_{ij}=w_iw_j\exp[-C\{(y_i-y_j-K)^2+(1-k^2)L^2\}/2]$.
+Twice the $0,1$ block of the density matrix has entries
+$F_{ij}e^{-iKy_j}$. The primary transfer $0,p_l$ to $1,p_l+K$
+therefore contributes the real part of
+\[
+  N^{-1}\sum_{ij} F_{ij}e^{-i p_l(y_i-y_j-K)} .
+\]
+The sum over $l$ gives $G_f$. The reverse transfer contributes the
+real part of
+\[
+ \frac{e^{2i\alpha}}{N}\sum_{ij} F_{ij}
+      e^{-i p_l(y_i-y_j+K)}e^{-iK(y_i+y_j)} .
+\]
+The involution $(i,j)\mapsto(N-1-j,N-1-i)$ preserves $F_{ij}$ and
+$y_i-y_j$ and reverses $y_i+y_j$. Together with reflection of the
+central bins, this makes the summed coefficient of $e^{2i\alpha}$
+real. Its real part after multiplication by $i$ vanishes. This proves
+\eqref{eq:finiteFourier} without neglecting a coherence.
+\end{proof}
+
+
+\begin{proof}[Finite rows of Table~\ref{tab:w-scales}]
+For the Fourier rows use
+\[
+ r_d=\frac{(N-|d|)\cos(|d|\lambda)+
+               \sin((|d|+1)\lambda)/\sin\lambda}{N+1},
+ \qquad \lambda=\frac{\pi}{N+1},
+\]
+from the product-to-sum identity. The finite cosine sum $\mathcal W(v)$ equals
+$\sin(\pi Rv/N)/\sin(\pi v/N)$ with continuous limits. This reduces
+\eqref{eq:finiteFourier} to elementary values bracketed by the
+integer calculation in \texttt{certify\_paths.py}. It reduces the
+angles to $[-\pi/2,\pi/2]$, encloses the cosine through degree 38,
+and uses a degree-29 Taylor polynomial on $[0,1]$ followed by
+squaring for the negative exponential. Remainders are bounded by
+$2^{40}/40!$ and $1/30!$ respectively. For $C=1,k=.934,N=512,m=6$ the
+interval is $(2.00124265733,2.00124265734)$.
+\end{proof}

@@ -1,0 +1,144 @@
+\section{Pairing paths to approach the quantum bound}\label{sec:arrays}
+To approach $2\sqrt2$ we match symmetric and antisymmetric
+vectors on adjacent pairs of paths. At finite separation the
+coherence in the reverse direction can affect the score. Centering
+Bob's array and fixing Alice's measurement phase cancel this term
+exactly. We then vary the endpoint weights.
+
+Here and for the period-four grid in Section~\ref{sec:fourier}, Alice uses the equal
+superposition at $0,L$ and Bob has real normalized amplitudes $w_j$
+at $y_j$. They apply \eqref{eq:pathlaw} once.
+Write $X_\alpha=e^{-i\alpha}|0\rangle\langle1|+\text{h.c.}$
+and use $A_0=Z,A_1=X_\alpha$.
+In each orthogonal pair $(s,a)$ at Bob set
+\[
+  B_{0,1}=\cos\theta\, Z\ \pm\ \sin\theta\,X_\phi
+\]
+in that order. On any remaining vectors assign the same specified
+sign to both settings. Every observable squares to the identity.
+No heralds, filters or conditioning on Bob's outcome are used.
+
+\subsection{Which paths to match}
+Choose $M\ge2$ pairs with coordinates
+\[
+ \begin{gathered}
+ y_{n,\sigma}=(n-(M-1)/2)L+\sigma\delta/2,\\
+ kL\delta=\pi,\qquad n=0,\ldots,M-1,\quad \sigma=\pm1 ,
+ \end{gathered}
+\]
+where $L>\delta$. The two amplitudes in pair $n$ are $q_n/\sqrt2$,
+$q_n\ge0$, $\sum_n q_n^2=1$. Use the symmetric and antisymmetric
+vectors $s_n,a_n$, with coefficients $1/\sqrt2$ and $\sigma/\sqrt2$
+respectively. At $k$ close to one the noise acts mainly on the
+sum $x+y$. The centers of $(0,s_n)$ and $(L,a_{n-1})$ have exactly
+the same sum. Bob pairs $s_n$ with $a_{n-1}$ for $1\le n<M$ and
+assigns $+1$ to $s_0$ and $-1$ to $a_{M-1}$. Define
+\begin{align*}
+ \gamma_n&=k(n-(M-1)/2)L^2,\quad \mu=e^{-C\delta^2/2},\\
+ X_*&=\tfrac12 e^{-C(1-k)L^2}
+       [1+\mu\cosh(C(1-k)L\delta)],\\
+ Y_*&=\tfrac12 e^{-C(1+k)L^2}
+       [1-\mu\cosh(C(1+k)L\delta)] .
+\end{align*}
+
+\begin{theorem}[Exact phased chain]\label{th:chain}
+Use $\alpha=\pi/4$, $\phi_n=\pi/2+\gamma_{n-1}-\alpha$.
+For reflection-symmetric amplitudes $q_n=q_{M-1-n}$ and angles
+$\theta_n=\theta_{M-n}$ the exact score is
+\begin{align}
+ S={}&\mu(q_0^2+q_{M-1}^2) \nonumber\\
+ &+\sum_{n=1}^{M-1}
+ \left[\mu(q_n^2+q_{n-1}^2)\cos\theta_n+
+         2X_*q_nq_{n-1}\sin\theta_n\right].\label{eq:chain}
+\end{align}
+For uniform amplitudes and $\theta_n=\pi/4$ this gives
+\[
+ S=2\mu/M+\sqrt2(1-1/M)(\mu+X_*).
+\]
+\end{theorem}
+\begin{proof}
+At Alice's path zero the two probabilities in pair $n$ are proportional
+to $1+\mu,1-\mu$. At path $L$ they are reversed because $kL\delta=\pi$.
+This yields the end term and the cosine terms. The four contributions
+to each matched off-diagonal entry give
+\begin{align*}
+  \rho_{0s_n,1a_{n-1}}&=-\tfrac i2 q_n q_{n-1} e^{-i\gamma_{n-1}}X_*,\\
+  \rho_{0a_{n-1},1s_n}&=-\tfrac i2 q_n q_{n-1} e^{-i\gamma_n}Y_* .
+\end{align*}
+For example, the first sum averages the attenuations at Bob differences
+$L,L,L-\delta,L+\delta$. The second uses $-L,-L,-L-\delta,-L+\delta$
+with signs $+,+,-,-$. Contracting with $X_\alpha X_{\phi_n}$
+replaces $X_*$ in~\eqref{eq:chain} by
+$X_*-Y_*\cos(\gamma_n+\gamma_{n-1}-2\alpha)$.
+For the chosen angle the correction contains
+$\sin((2n-M)kL^2)$, which cancels between $n$ and $M-n$.
+Without the centering and phase choice the term can matter.
+\end{proof}
+For instance $M=3$, $L=1.86$, $k=.995$, $C=1$ with uncentered
+coordinates $nL\pm\delta/2$ and $\alpha=0$ gives a correction of
+about $-0.02367$ for uniform weights and $\theta_n=\pi/4$.
+At fixed finite $C$ one may
+take $L\to\infty$ with $(1-k)L^2\to0$. Then $\mu,X_*\to1$, giving
+the uniform limit $2\sqrt2-2(\sqrt2-1)/M$. This is the same limit
+as in Haq's $M^2$-per-site construction \cite{Haq}. For $M=3$
+the present counts are $2$ and $6$, compared with $9$ and $9$.
+
+\begin{table}[htbp]\centering\small
+\caption{Numerical searches over $L$ for uniform pairs at $C=1$
+and $\theta=\pi/4$. The last two columns locate an estimated crossing
+of $S=2$ in this family. The final row uses the large-$M$ limit.}
+\label{tab:w-pair-search}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bob paths & $S$ at $.999$ & $S$ at $.99$ & estimated crossing $k$ & $L$ there\\
+\midrule
+4 & 2.25282 & 1.95351 & .992189 & 7.053\\
+6 & 2.36481 & 2.01467 & .989354 & 6.039\\
+8 & 2.42196 & 2.04909 & .987887 & 5.660\\
+20 & 2.52627 & 2.11575 & .985156 & 5.110\\
+large $M$ & 2.59665 & 2.16291 & .983268 & 4.811\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:w-pair-search} only explores uniform weights and
+$45^\circ$ blocks. The crossing estimates have no optimality claim.
+For example at $M=3,L=6,k=.99,C=1$ the uniform score is
+$2.01439814867\ldots$. Changing to $q=(4,5,4)/\sqrt{57}$ and a common
+$(\cos\theta,\sin\theta)=(4/5,3/5)$ gives
+$2.03809602464<S<2.03809602465$ by directed interval arithmetic.
+
+\subsection{Better convergence from endpoint weights}
+In the same limit, take
+$q_j=\sqrt{2/(M+1)}\,\sin((j+1)\pi/(M+1))$
+and $\theta_n=\pi/4$. The elementary sine recurrence gives
+$\sum_{n=1}^{M-1}q_nq_{n-1}=\cos(\pi/(M+1))$. Writing $e=q_0^2+q_{M-1}^2$,
+the limiting value is
+\[
+  S=\sqrt2[1+\cos(\pi/(M+1))]+(1-1/\sqrt2)e .
+\]
+Thus the deficit from $2\sqrt2$ falls as $M^{-2}$. The following
+bound shows that this order is optimal for the matched-pair
+measurement architecture with equal Alice probabilities.
+
+Indeed, positivity bounds the absolute values of the two coherences
+on each edge by $q_nq_{n-1}(1+\mu)/4$ and
+$q_nq_{n-1}(1-\mu)/4$. After optimizing an edge angle, its contribution
+is at most $\sqrt{(u^2+v^2)^2+4u^2v^2}$ for adjacent amplitudes $u,v$.
+Convexity gives $\sqrt{1+t^2}\le1+(\sqrt2-1)t$ on $[0,1]$.
+Take $t=2uv/(u^2+v^2)$ and include the ends. Even for asymmetric
+weights and freely chosen block phases,
+\[
+ \begin{aligned}
+ 2\sqrt2-S&\ge (\sqrt2-1)
+ \left[e+\sum_{n=1}^{M-1}(q_n-q_{n-1})^2\right]\\
+ &\ge 2(\sqrt2-1)[1-\cos(\pi/(M+1))].
+ \end{aligned}
+\]
+The last step is the lowest eigenvalue of the discrete Dirichlet
+Laplacian, diagonalized by the sine vectors. At fixed common angle
+in~\eqref{eq:chain}, the best symmetric weights follow from the
+largest eigenvector of a tridiagonal matrix with diagonal
+$2\mu\cos\theta$, extra $\mu(1-\cos\theta)$ at both ends, and
+off-diagonal $X_*\sin\theta$. The positive top vector is symmetric
+for $0<\theta<\pi/2$. This gives a finite prescription if the
+limiting sine weights perform poorly at small $M$.

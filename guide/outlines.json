@@ -1,0 +1,903 @@
+{
+  "I": {
+    "title": "Sharp entanglement bounds for gravitational mediation in two balls",
+    "pages": 22,
+    "sections": [
+      [
+        1,
+        0,
+        "1 A separation test"
+      ],
+      [
+        2,
+        1,
+        "1.1 Relation to earlier criteria"
+      ],
+      [
+        2,
+        0,
+        "2 From the generator to the geometric test"
+      ],
+      [
+        3,
+        0,
+        "3 Optimizing the density changes"
+      ],
+      [
+        3,
+        1,
+        "3.1 The cost of an exterior multipole"
+      ],
+      [
+        3,
+        1,
+        "3.2 Why the axial sector suffices"
+      ],
+      [
+        4,
+        1,
+        "3.3 Extrema and positive matter"
+      ],
+      [
+        4,
+        1,
+        "3.4 How matching more moments changes the critical gap"
+      ],
+      [
+        4,
+        0,
+        "4 An exact scalar test and two certificates"
+      ],
+      [
+        4,
+        1,
+        "4.1 Diagonalizing before imposing the moment conditions"
+      ],
+      [
+        5,
+        1,
+        "4.2 The spectrum in all angular sectors"
+      ],
+      [
+        5,
+        1,
+        "4.3 Interval arithmetic"
+      ],
+      [
+        5,
+        1,
+        "4.4 A check directly on the infinite matrix"
+      ],
+      [
+        6,
+        0,
+        "5 Unequal balls and the half-space limit"
+      ],
+      [
+        6,
+        1,
+        "5.1 Two different changes of coordinates"
+      ],
+      [
+        7,
+        1,
+        "5.2 Removing both monopoles"
+      ],
+      [
+        7,
+        1,
+        "5.3 A ball facing a plane"
+      ],
+      [
+        7,
+        0,
+        "6 Realizing and testing the support assumption"
+      ],
+      [
+        7,
+        1,
+        "6.1 Lateral motion in two disjoint balls"
+      ],
+      [
+        8,
+        1,
+        "6.2 A quantitative test for noncompact tails"
+      ],
+      [
+        8,
+        0,
+        "7 Several local observables and independent noise kernels"
+      ],
+      [
+        10,
+        1,
+        "7.1 An implementation with finitely many outcomes per step"
+      ],
+      [
+        10,
+        1,
+        "7.2 Application to a ball with many branches"
+      ],
+      [
+        11,
+        1,
+        "7.3 How far outside the boundary?"
+      ],
+      [
+        11,
+        0,
+        "8 How many orientations of one body suffice?"
+      ],
+      [
+        12,
+        1,
+        "8.1 Certifying the orientation thresholds"
+      ],
+      [
+        13,
+        1,
+        "8.2 Two rotating layers for scalar arrays"
+      ],
+      [
+        13,
+        0,
+        "9 The largest logarithmic negativity at a fixed gap"
+      ],
+      [
+        15,
+        1,
+        "9.1 An explicit finite-branch guarantee"
+      ],
+      [
+        15,
+        1,
+        "9.2 Which angular modes can contribute?"
+      ],
+      [
+        16,
+        1,
+        "9.3 Local noise that switches registers"
+      ],
+      [
+        16,
+        0,
+        "10 Distance, motion and finite hold times"
+      ],
+      [
+        16,
+        1,
+        "10.1 A bound independent of the enclosing radii"
+      ],
+      [
+        17,
+        1,
+        "10.2 The fastest initial growth across a slab"
+      ],
+      [
+        18,
+        1,
+        "10.3 The cost of specified path configurations in Paper II"
+      ],
+      [
+        18,
+        1,
+        "10.4 Finite-duration tests with Gaussian smearing"
+      ],
+      [
+        19,
+        1,
+        "10.5 Why bare supports alone fail at unbounded time"
+      ],
+      [
+        20,
+        0,
+        "11 A separate test for Poissonian feedback"
+      ],
+      [
+        20,
+        1,
+        "11.1 Separation and a finite-tail estimate"
+      ],
+      [
+        21,
+        1,
+        "11.2 Bare disjointness alone is insufficient"
+      ],
+      [
+        21,
+        0,
+        "12 Experimental interpretation"
+      ],
+      [
+        22,
+        0,
+        "References"
+      ]
+    ],
+    "sha256": "e2c510a94cc4cc2331ab615b2abc532d4f1dd2dd221554b52a5616a61d48b419"
+  },
+  "II": {
+    "title": "Bell tests with two and many paths in gravitational dephasing models",
+    "pages": 67,
+    "sections": [
+      [
+        1,
+        0,
+        "When can the Bell score exceed two?"
+      ],
+      [
+        1,
+        0,
+        "1 Entanglement and Bell tests with controlled qubits"
+      ],
+      [
+        1,
+        1,
+        "1.1 Dynamics and rate condition"
+      ],
+      [
+        2,
+        1,
+        "1.2 How much entanglement can one pair acquire?"
+      ],
+      [
+        3,
+        1,
+        "1.3 Which collective measurements still obey a Bell bound?"
+      ],
+      [
+        3,
+        1,
+        "1.4 What two stored pairs can do"
+      ],
+      [
+        4,
+        1,
+        "1.5 What the comparison with earlier work tests"
+      ],
+      [
+        4,
+        0,
+        "2 A third path on one side suffices"
+      ],
+      [
+        5,
+        0,
+        "3 Pairing paths to approach the quantum bound"
+      ],
+      [
+        5,
+        1,
+        "3.1 Which paths to match"
+      ],
+      [
+        6,
+        1,
+        "3.2 Better convergence from endpoint weights"
+      ],
+      [
+        6,
+        0,
+        "4 How much overlap suffices?"
+      ],
+      [
+        7,
+        1,
+        "4.1 Momentum shifts and the optimal response"
+      ],
+      [
+        7,
+        1,
+        "4.2 Smaller registers"
+      ],
+      [
+        8,
+        1,
+        "4.3 A period-four grid with fixed measurements"
+      ],
+      [
+        8,
+        0,
+        "5 A Bell exclusion for two paths against arbitrarily many"
+      ],
+      [
+        9,
+        0,
+        "6 From path coordinates to finite mass profiles"
+      ],
+      [
+        9,
+        1,
+        "6.1 The largest gap compatible with a raw Bell violation"
+      ],
+      [
+        9,
+        1,
+        "6.2 A separate obstruction from the hold duration"
+      ],
+      [
+        10,
+        1,
+        "6.3 Simultaneous mass, gap and time constraints"
+      ],
+      [
+        10,
+        0,
+        "7 What the measurement establishes"
+      ],
+      [
+        11,
+        0,
+        "A The invariant set for a driven qubit pair"
+      ],
+      [
+        13,
+        0,
+        "B Two paths against an arbitrary finite register"
+      ],
+      [
+        13,
+        1,
+        "B.1 An exact reduction to moments on a circle"
+      ],
+      [
+        14,
+        1,
+        "B.2 A certified grid at the lower endpoint"
+      ],
+      [
+        14,
+        1,
+        "B.3 Two lower certificates with a nonzero second moment"
+      ],
+      [
+        15,
+        1,
+        "B.4 Finite response and period-four scores"
+      ],
+      [
+        16,
+        1,
+        "B.5 Exclusion for short interactions"
+      ],
+      [
+        16,
+        1,
+        "B.6 Two-axis test and the unbounded ranges"
+      ],
+      [
+        18,
+        1,
+        "B.7 Covering the remaining continuous parameters"
+      ],
+      [
+        18,
+        1,
+        "B.8 A scalar weight and a split of each coherence"
+      ],
+      [
+        19,
+        1,
+        "B.9 A matrix weight on three consecutive sites"
+      ],
+      [
+        21,
+        1,
+        "B.10 Rational certificate for the middle range"
+      ],
+      [
+        22,
+        1,
+        "B.11 Exclusion at the same overlap parameter for large noise"
+      ],
+      [
+        23,
+        1,
+        "B.12 Why optimizing only the split and weight leaves a gap"
+      ],
+      [
+        24,
+        0,
+        "C Duration bounds and explicit density profiles"
+      ],
+      [
+        24,
+        1,
+        "C.1 Endpoint energy across an empty slab"
+      ],
+      [
+        24,
+        1,
+        "C.2 Proof of Proposition 9"
+      ],
+      [
+        26,
+        1,
+        "C.3 Two paths against three in disjoint supports"
+      ],
+      [
+        26,
+        1,
+        "C.4 Finite rigid plates and a quantitative margin"
+      ],
+      [
+        28,
+        0,
+        "D Local control and the uninterrupted benchmark"
+      ],
+      [
+        28,
+        1,
+        "D.1 A finite control sequence"
+      ],
+      [
+        29,
+        1,
+        "D.2 How far can control take one pair?"
+      ],
+      [
+        30,
+        1,
+        "D.3 The constraint at rank three"
+      ],
+      [
+        30,
+        1,
+        "D.4 The gain available at full rank"
+      ],
+      [
+        32,
+        1,
+        "D.5 Singular states, instruments and mixtures"
+      ],
+      [
+        33,
+        1,
+        "D.6 A protocol approaching both limits"
+      ],
+      [
+        35,
+        1,
+        "D.7 A sharp test with three spin correlations"
+      ],
+      [
+        36,
+        1,
+        "D.8 Uninterrupted evolution in the fixed basis"
+      ],
+      [
+        36,
+        1,
+        "D.9 The output as an entrywise multiplier"
+      ],
+      [
+        36,
+        1,
+        "D.10 Exact limits of measurements that flip at most one path"
+      ],
+      [
+        37,
+        1,
+        "D.11 Sharp raw and filtered negativity"
+      ],
+      [
+        37,
+        1,
+        "D.12 Two scalar quantities for each protocol"
+      ],
+      [
+        39,
+        1,
+        "D.13 Which rates maximize the two bounds?"
+      ],
+      [
+        39,
+        1,
+        "D.14 Filtering requires a different optimization"
+      ],
+      [
+        40,
+        1,
+        "D.15 Uniqueness and certified maxima"
+      ],
+      [
+        41,
+        1,
+        "D.16 A direct fixed-basis spin bound"
+      ],
+      [
+        42,
+        0,
+        "E Protocols with additional quantum memory"
+      ],
+      [
+        42,
+        1,
+        "E.1 A bound on the integrated interaction"
+      ],
+      [
+        43,
+        1,
+        "E.2 Two driven pairs and a joint success flag"
+      ],
+      [
+        45,
+        1,
+        "E.3 Three copies of the passive peak state"
+      ],
+      [
+        46,
+        0,
+        "F Hidden states for single-copy measurements"
+      ],
+      [
+        46,
+        1,
+        "F.1 A continuum of binary measurements at the peak"
+      ],
+      [
+        47,
+        1,
+        "F.2 Simultaneous responses for general measurements"
+      ],
+      [
+        51,
+        1,
+        "F.3 The optimal filter at arbitrary rates"
+      ],
+      [
+        52,
+        0,
+        "G A filtered Bell violation with Poissonian jumps"
+      ],
+      [
+        54,
+        0,
+        "H Experimental decisions with error margins"
+      ],
+      [
+        55,
+        0,
+        "I What four spin averages tell us about the measurement record"
+      ],
+      [
+        55,
+        1,
+        "I.1 Which histories are being tested?"
+      ],
+      [
+        56,
+        1,
+        "I.2 The complete sets of four averages"
+      ],
+      [
+        57,
+        1,
+        "I.3 Consequences for the dephasing channel"
+      ],
+      [
+        59,
+        1,
+        "I.4 When do four averages determine membership of the full map?"
+      ],
+      [
+        59,
+        1,
+        "I.5 A correlated boundary solved exactly"
+      ],
+      [
+        60,
+        0,
+        "J How far can a phase test discriminate?"
+      ],
+      [
+        60,
+        1,
+        "J.1 Unknown forces and changes of path"
+      ],
+      [
+        61,
+        1,
+        "J.2 An exact single-use limit"
+      ],
+      [
+        62,
+        1,
+        "J.3 Which alternatives survive?"
+      ],
+      [
+        62,
+        0,
+        "K A prospective two-spin test with calibrated backgrounds"
+      ],
+      [
+        62,
+        1,
+        "K.1 Signal and competing forces"
+      ],
+      [
+        63,
+        1,
+        "K.2 A conditional coherence budget"
+      ],
+      [
+        63,
+        1,
+        "K.3 Two alternative readouts and one decision rule"
+      ],
+      [
+        64,
+        1,
+        "K.4 How much signal survives force cancellation?"
+      ],
+      [
+        65,
+        0,
+        "References"
+      ]
+    ],
+    "sha256": "36b786f3e5aab1d8dc82beff1653c4b44ee63fe58359302350b877c9c8e5c83c"
+  },
+  "III": {
+    "title": "Extracting entanglement from a shared field with three coherent choices",
+    "pages": 36,
+    "sections": [
+      [
+        1,
+        0,
+        "1 What resource can the probes detect?"
+      ],
+      [
+        1,
+        0,
+        "2 One controlled operation per laboratory"
+      ],
+      [
+        1,
+        1,
+        "2.1 When the control acts as a classical random phase"
+      ],
+      [
+        1,
+        1,
+        "2.2 Extraction with three choices"
+      ],
+      [
+        3,
+        0,
+        "3 How much of one pair can a detector recover?"
+      ],
+      [
+        3,
+        1,
+        "3.1 A separable state close to the signal"
+      ],
+      [
+        3,
+        1,
+        "3.2 A sharp bound at fixed squared displacement"
+      ],
+      [
+        4,
+        1,
+        "3.3 How many independent pairs must a test consume?"
+      ],
+      [
+        5,
+        0,
+        "4 The noise budget in two spacelike diamonds"
+      ],
+      [
+        5,
+        1,
+        "4.1 External spectral input"
+      ],
+      [
+        5,
+        1,
+        "4.2 Uniform loss and excess noise"
+      ],
+      [
+        6,
+        1,
+        "4.3 Fidelity at the ideal interface"
+      ],
+      [
+        7,
+        1,
+        "4.4 The cost of resolving a positive signal"
+      ],
+      [
+        7,
+        0,
+        "5 A conserved pulse and an electromagnetic alternative"
+      ],
+      [
+        7,
+        1,
+        "5.1 Local stress histories"
+      ],
+      [
+        8,
+        1,
+        "5.2 A finite-size guarantee"
+      ],
+      [
+        8,
+        1,
+        "5.3 Which electric sources can imitate the witness?"
+      ],
+      [
+        9,
+        0,
+        "What a detector signal would establish"
+      ],
+      [
+        9,
+        0,
+        "A Reset efficiency and spectral checks"
+      ],
+      [
+        10,
+        1,
+        "A.1 Rechecking the finite crossings"
+      ],
+      [
+        11,
+        0,
+        "B Signal size and the number of branches"
+      ],
+      [
+        11,
+        1,
+        "B.1 Equally spaced displacement branches"
+      ],
+      [
+        13,
+        1,
+        "B.2 Optimality over all fixed sets of displacements"
+      ],
+      [
+        14,
+        1,
+        "B.3 What if one laboratory has a better detector?"
+      ],
+      [
+        16,
+        1,
+        "B.4 How many choices recover a linear signal?"
+      ],
+      [
+        18,
+        0,
+        "C A finite local decoder for eight displacements"
+      ],
+      [
+        19,
+        0,
+        "D Normalization and physical scale of the source"
+      ],
+      [
+        19,
+        1,
+        "D.1 Quadrupole strength"
+      ],
+      [
+        20,
+        1,
+        "D.2 A positive common background"
+      ],
+      [
+        20,
+        0,
+        "E Pulse bounds and the electric comparison"
+      ],
+      [
+        21,
+        1,
+        "E.1 Comparison with vacuum at the same commutator"
+      ],
+      [
+        21,
+        1,
+        "E.2 Polarization and sign of the cross moment"
+      ],
+      [
+        22,
+        1,
+        "E.3 Local moments before smoothing"
+      ],
+      [
+        22,
+        1,
+        "E.4 Rational cross bounds"
+      ],
+      [
+        23,
+        1,
+        "E.5 Smooth spatial and temporal support"
+      ],
+      [
+        23,
+        1,
+        "E.6 Electric alternatives"
+      ],
+      [
+        24,
+        0,
+        "F How far can a retarded scalar response reach?"
+      ],
+      [
+        25,
+        1,
+        "F.1 A benchmark for the overlap"
+      ],
+      [
+        25,
+        1,
+        "F.2 A finite-delay crossing"
+      ],
+      [
+        25,
+        1,
+        "F.3 Radial profiles and rigid displacements"
+      ],
+      [
+        27,
+        1,
+        "F.4 Sharp wavefront asymptotics"
+      ],
+      [
+        27,
+        0,
+        "G What does a local classical record cost?"
+      ],
+      [
+        28,
+        1,
+        "G.1 How record labels affect the bound"
+      ],
+      [
+        28,
+        1,
+        "G.2 A prescribed resolution with zero net phase"
+      ],
+      [
+        29,
+        0,
+        "H A rational comparison of static and delayed overlaps"
+      ],
+      [
+        29,
+        1,
+        "H.1 An upper bound for every static profile"
+      ],
+      [
+        30,
+        1,
+        "H.2 The six-shell source"
+      ],
+      [
+        32,
+        0,
+        "I The uniform scalar wavefront bound"
+      ],
+      [
+        34,
+        1,
+        "I.1 An independent variational check"
+      ],
+      [
+        34,
+        0,
+        "J Smooth switching of the scalar source"
+      ],
+      [
+        35,
+        0,
+        "References"
+      ]
+    ],
+    "sha256": "2f77c181c3df0d393f32d2c7bdeec4475b4f144995b6ffc24b28ddc5036130c4"
+  }
+}
