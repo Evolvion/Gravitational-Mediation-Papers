@@ -6,7 +6,7 @@
     const volumeSet = papers.length > 1
     const here = location.pathname.split('/').pop() || 'index.html'
     const home = here === 'index.html'
-    const reader = /^paper-i{1,3}\.html$/.test(here)
+    const volumeExample = /^paper-i{1,3}\.html$/.test(here)
     const lean = here === 'lean.html'
     const single = id === 'tidal-camouflage'
     const standalone = id === 'graviton-dynamics'
@@ -45,7 +45,7 @@
     const summary = make('summary', '', 'Sections')
     const sections = make('div', 'eg-menu')
     const more = make('div', 'eg-more')
-    const pub = papers.find((p) => p.page === here)
+    const pub = papers.find((p) => p.page === here || p.article === here)
     let paper = pub || papers[0]
     const homeLink = link(edition.title, 'index.html', 'eg-home')
     const pages = make('nav', 'eg-pages', null, { 'aria-label': 'Paper guide' })
@@ -112,19 +112,19 @@
     const inProof = () => lean || (home && ['proof', 'lean', 'review', 'scope'].includes(hashPart()))
     function activeLinks() {
       if (volumeSet && !pub && lean && location.hash) {
-        const dest = all('.nav-group a[data-full]').find((a) => a.hash === location.hash)
+        const dest = all('.nav-group a[href^="#"]').find((a) => a.hash === location.hash)
         const book = dest?.closest('[data-book]')?.dataset.book
         paper = papers.find((p) => p.volume === book) || paper
       }
       const root = home ? '' : 'index.html'
-      const p = Number(/^#p(\d+)$/.exec(location.hash)?.[1]) || 1
-      const isRead = volumeSet ? reader && /^#p\d+$/.test(location.hash) : !home && !lean
+      const isRead = !home && !volumeExample && !lean
       const isSupplement = here === 'supplement.html' && paper.supplement
-      pdf.href = pageFor(isSupplement ? paper.supplement : paper.url) + (reader && isRead ? '#page=' + p : '')
+      pdf.href = pageFor(isSupplement ? paper.supplement : paper.url)
       pdf.setAttribute('aria-label', (isSupplement ? 'Supplement PDF' : 'PDF') + ' · ' + paper.title)
+      read.href = paper.article
       if (volumeSet) {
-        explore.href = reader ? '#eg-example' : home ? '#eg-example' : paper.page
-        read.href = (reader ? '' : paper.page) + '#p' + (reader ? p : 1)
+        proof.href = lean ? 'lean.html' : paper.proof
+        explore.href = volumeExample || home ? '#eg-example' : paper.page
       } else {
         explore.href = home
           ? splitView
@@ -133,13 +133,7 @@
               : '#star'
             : '#eg-example'
           : 'index.html'
-        read.href = single || standalone ? pageFor(paper.url) + '#page=1' : 'letter.html'
-        if (single || standalone) {
-          read.target = '_blank'
-          read.rel = 'noopener'
-        }
-        if (splitView || single) proof.href = root + '#proof'
-        if (standalone) proof.href = root + '#scope'
+        if (splitView || single || standalone) proof.href = root + '#proof'
       }
       for (const a of [explore, read, proof]) a.removeAttribute('aria-current')
       const current = inProof() ? proof : isRead ? read : explore
@@ -148,15 +142,6 @@
     }
     activeLinks()
     addEventListener('hashchange', activeLinks)
-    if (reader) {
-      read.addEventListener('click', () =>
-        requestAnimationFrame(() => {
-          $('.viewer')?.scrollIntoView({ block: 'start' })
-        }),
-      )
-      if (/^#p\d+$/.test(location.hash))
-        requestAnimationFrame(() => $('.viewer')?.scrollIntoView({ block: 'start' }))
-    }
     function showText(value, label) {
       const host = $('dialog[open]') || document.body
       const panel = make('dialog', 'eg-ui eg-dialog eg-manual', null, { 'aria-label': label })
@@ -385,8 +370,8 @@
     const fmt = (n, d = 2) =>
       Number(n).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d })
     const helpers = { $, all, text, bind, switches, memory, get, number, fmt, github, paper, pageFor }
-    const exampleId = reader ? paper.id : id
-    const demo = (home || reader) && examples[exampleId]
+    const exampleId = volumeExample ? paper.id : id
+    const demo = (home || volumeExample) && examples[exampleId]
     const archive = () =>
       github
         ? 'https://evolvion.github.io/' + paper.repository.split('/').at(-1) + '/'
@@ -461,7 +446,7 @@
             ? 'Paper ' + paper.volume + ' · Worked example'
             : (paper.revised ? 'Revised preprint' : 'Preprint') + ' · ' + dateFor(paper)),
       )
-      const question = make(reader ? 'h2' : 'h1', 'eg-question')
+      const question = make('h1', 'eg-question')
       const [plain, accent] = spec.question.split('|')
       question.append(plain)
       if (accent) question.append(make('em', '', accent))
@@ -471,10 +456,6 @@
       function addSource(title, url) {
         if (!url) return
         const a = link(title, url)
-        if (reader && /^#p\d+$/.test(url))
-          a.addEventListener('click', () =>
-            requestAnimationFrame(() => $('.viewer').scrollIntoView({ block: 'start' })),
-          )
         sources.append(a)
       }
       for (const [label, dest] of spec.links || [])
@@ -607,13 +588,7 @@
         story.append(sources, extra)
       } else {
         const jump = spec.jump ? link(spec.jump[0], spec.jump[1], 'eg-jump') : null
-        if (jump) {
-          if (reader)
-            jump.addEventListener('click', () =>
-              requestAnimationFrame(() => $('.viewer')?.scrollIntoView({ block: 'start' })),
-            )
-          actions.append(jump)
-        }
+        if (jump) actions.append(jump)
         actions.append(reset, share)
         lab.append(live, actions)
         story.append(sources, extra)
@@ -621,7 +596,7 @@
       }
       if (spec.compact) example.classList.add('eg-compact')
       if (spec.decorate) spec.decorate({ example, story, lab, live, extra, make, link, button, schedule })
-      if (reader) example.classList.add('eg-volume')
+      if (volumeExample) example.classList.add('eg-volume')
       if (history.state?.egExample) apply(history.state.egExample, true)
       else restore(initialURL)
       render()
@@ -746,7 +721,9 @@
       "url": "Gravitational-Mediation-I.pdf",
       "volume": "I",
       "repository": "https://github.com/Evolvion/Gravitational-Mediation-Papers",
-      "page": "paper-i.html"
+      "page": "paper-i.html",
+      "article": "letter-i.html",
+      "proof": "lean.html#Mediation.Harmonic.mass_critical"
     },
     {
       "id": "gravitational-mediation-ii",
@@ -757,7 +734,9 @@
       "url": "Gravitational-Mediation-II.pdf",
       "volume": "II",
       "repository": "https://github.com/Evolvion/Gravitational-Mediation-Papers",
-      "page": "paper-ii.html"
+      "page": "paper-ii.html",
+      "article": "letter-ii.html",
+      "proof": "lean.html#Mediation.Spin.history_chsh"
     },
     {
       "id": "gravitational-mediation-iii",
@@ -768,7 +747,9 @@
       "url": "Gravitational-Mediation-III.pdf",
       "volume": "III",
       "repository": "https://github.com/Evolvion/Gravitational-Mediation-Papers",
-      "page": "paper-iii.html"
+      "page": "paper-iii.html",
+      "article": "letter-iii.html",
+      "proof": "lean.html#Mediation.Probe.entangled"
     }
   ],
   "github": true
@@ -848,11 +829,11 @@
       scope:
         'Equal enclosing balls, fixed mass and Diósi–Penrose dephasing. The three-orientation case uses two rotation axes. Below the threshold there exists a suitable design. A particular design can still fail.',
       links: [
-        ['Table I', '#p1'],
+        ['Table I', 'letter-i.html#tab-orientations'],
         ['PDF p. 1', 1],
         ['Lean check', 'lean.html#Mediation.Harmonic.three_percent'],
       ],
-      jump: ['Read the test ↓', '#p1'],
+      jump: ['Read the test →', 'letter-i.html#sec-1'],
     }
   },
 "gravitational-mediation-ii": function ({ memory, get }) {
@@ -861,7 +842,7 @@
     return {
       question: 'Can storing a second pair |change a Bell test?',
       answer:
-        'One pair obeys the CHSH limit of two in this model. With two stored pairs the laboratories can compare their outcomes before choosing measurement settings.',
+        'One pair obeys the CHSH limit of two in this model. With two stored pairs, the laboratories can compare their local parity results and agree whether to accept the trial before choosing the Bell settings.',
       controls: [
         [
           'Stored pairs',
@@ -898,13 +879,13 @@
             ]
       },
       links: [
-        ['Section 1.4', '#p3'],
+        ['Section 1.4', 'letter-ii.html#sec-1-4'],
         ['PDF p. 4', 4],
         ['Lean check', 'lean.html#Mediation.Circuit.eight_resets'],
       ],
       scope:
         'The two-pair example uses overlap 0.999 and eight reset rounds, with feedback during preparation. The laboratories need local quantum memory and a shared success flag before the settings are chosen. The integer certificate checks this protocol.',
-      jump: ['Read the protocol ↓', '#p3'],
+      jump: ['Read the protocol →', 'letter-ii.html#sec-E-2'],
     }
   },
 "gravitational-mediation-iii": function ({ memory, get }) {
@@ -943,13 +924,13 @@
               'Three displacements per site suffice when the partially transposed field covariance violates the uncertainty relation. Choice count alone gives no guarantee.',
             ],
       scope:
-        'The obstruction applies when the relative operations commute at either site. The three-choice construction also needs suitable field moments. The Lean link opens the obstruction, while the article gives the positive construction.',
+        'The probes and field start independently, and operations in different labs commute. The binary site can therefore act last, as in the linked proof. Theorem 2 gives the construction with three choices at each site.',
       links: [
-        ['Field protocol', '#p1'],
+        ['Field protocol', 'letter-iii.html#sec-2'],
         ['PDF p. 1', 1],
         ['Binary obstruction', 'lean.html#Mediation.Field.controlled_binary'],
       ],
-      jump: ['Read the argument ↓', '#p1'],
+      jump: ['Read Theorem 2 →', 'letter-iii.html#th-three'],
     }
   }
 })

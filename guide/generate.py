@@ -92,8 +92,8 @@ def head(title, section=""):
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · Gravitational Mediation</title>
-<link rel="stylesheet" href="guide/main.css">
-<script defer src="guide/main.js"></script>
+<link rel="stylesheet" href="guide/main.css?v={sha256((ROOT/'guide/main.css').read_bytes()).hexdigest()[:12]}">
+<script defer src="guide/main.js?v={sha256((ROOT/'guide/main.js').read_bytes()).hexdigest()[:12]}"></script>
 </head>
 <body class="{section}"><a href="#main" class="skip">Skip to content</a>
 <header><div class="bar"><a class="brand" href="index.html">Gravitational Mediation</a>
@@ -115,7 +115,7 @@ def entry(book, meta):
 <p class="eyebrow">{book.label} <span>·</span> {book.topic}</p>
 <h3><a href="{book.page}">{esc(meta["title"])}</a></h3>
 <p>{esc(book.summary)}</p>
-<div class="actions"><a href="{book.page}">Read with contents</a>
+<div class="actions"><a href="{article(book)}">Read</a><a href="{book.page}">Interactive guide</a>
 <a href="{book.pdf}">PDF · {meta["pages"]} pp.</a></div>
 <a class="result" href="lean.html#Mediation.{book.proof}">{esc(book.finding)} ↗</a></article>'''
 
@@ -138,12 +138,12 @@ def front(data, count):
 <div class="works">{papers}</div></section>
 <section class="models"><div class="section-head"><h2>Reading the results</h2></div>
 <div class="table-wrap"><table><thead><tr><th>Experiment</th><th>Inputs and operations</th><th>Conditioning and test</th></tr></thead>
-<tbody><tr><th><a href="paper-i.html#p{pages["I"]["8"]}">I · Rigid bodies</a></th><td>Separable matter in two equal balls. Each laboratory rotates one body about its centre with fixed branch labels during an exposure.</td><td>The noise record is inaccessible. The test asks when entanglement can arise across the gap.</td></tr>
-<tr><th><a href="paper-ii.html#p1">II · One pair</a></th><td>An initially separable qubit pair under dephasing. The laboratories use local drives, filters and messages, keeping one qubit each between interactions.</td><td>Any herald precedes the choice of settings. The tests measure negativity and the CHSH score.</td></tr>
-<tr><th><a href="paper-ii.html#p{pages['II']['D']}">II · Control and memory</a></th><td>Appendices D–H examine driven pairs, collective readout and joint filters. A second pair can stay in local memory.</td><td>Compare <a href="lean.html#Mediation.Herald.native_suprema">the one-pair limits</a> with the <a href="paper-ii.html#p{pages['II']['E']}">two-pair circuit</a> and count all attempts.</td></tr>
-<tr><th><a href="paper-ii.html#p{pages['II']['I']}">II · Spin measurements</a></th><td>Appendices I–K use four spin averages to constrain phases in individual measurement records.</td><td>Test the <a href="lean.html#Mediation.Fit.positive_region">attainable region</a> under the stated assumptions. The two readout designs are prospective.</td></tr>
-<tr><th><a href="paper-iii.html#p1">III · Field probes</a></th><td>Independent probes and a shared field. Each site uses local registers and ancillas to control one displacement and decode the output.</td><td>No messages or postselection. Trusted measurements estimate Bell fidelity.</td></tr>
-<tr><th><a href="paper-iii.html#p{pages['III']['F']}">III · Causal contact</a></th><td>Appendices F–J consider a retarded scalar response and the cost of resolving classical records.</td><td>Compare the <a href="paper-iii.html#p{pages['III']['H']}">static and delayed overlaps</a>. A phase alone does not determine the noise.</td></tr></tbody></table></div>
+<tbody><tr><th><a href="letter-i.html#p{pages["I"]["8"]}">I · Rigid bodies</a></th><td>Separable matter in two equal balls. Each laboratory rotates one body about its centre with fixed branch labels during an exposure.</td><td>The noise record is inaccessible. The test asks when entanglement can arise across the gap.</td></tr>
+<tr><th><a href="letter-ii.html#p1">II · One pair</a></th><td>An initially separable qubit pair under dephasing. The laboratories use local drives, filters and messages, keeping one qubit each between interactions.</td><td>Any herald precedes the choice of settings. The tests measure negativity and the CHSH score.</td></tr>
+<tr><th><a href="letter-ii.html#p{pages['II']['D']}">II · Control and memory</a></th><td>Appendices D–H examine driven pairs, collective readout and joint filters. A second pair can stay in local memory.</td><td>Compare <a href="lean.html#Mediation.Herald.native_suprema">the one-pair limits</a> with the <a href="letter-ii.html#p{pages['II']['E']}">two-pair circuit</a> and count all attempts.</td></tr>
+<tr><th><a href="letter-ii.html#p{pages['II']['I']}">II · Spin measurements</a></th><td>Appendices I–K use four spin averages to constrain phases in individual measurement records.</td><td>Test the <a href="lean.html#Mediation.Fit.positive_region">attainable region</a> under the stated assumptions. The two readout designs are prospective.</td></tr>
+<tr><th><a href="letter-iii.html#p1">III · Field probes</a></th><td>Independent probes and a shared field. Each site uses local registers and ancillas to control one displacement and decode the output.</td><td>No messages or postselection. Trusted measurements estimate Bell fidelity.</td></tr>
+<tr><th><a href="letter-iii.html#p{pages['III']['F']}">III · Causal contact</a></th><td>Appendices F–J consider a retarded scalar response and the cost of resolving classical records.</td><td>Compare the <a href="letter-iii.html#p{pages['III']['H']}">static and delayed overlaps</a>. A phase alone does not determine the noise.</td></tr></tbody></table></div>
 <p class="note">A measured correlation can exclude a specified model. Attributing it to gravity also requires independent control of competing interactions.</p></section>
 <section id="checks"><div class="section-head"><h2>Reproduce the results</h2><a href="README.md">Repository guide ↗</a></div>
 <div class="works two"><article class="work"><h3><a href="lean.html">Explore {count} Lean results</a></h3>
@@ -155,54 +155,37 @@ def front(data, count):
 </main>''' + foot()
 
 
-def shortcuts(book, meta):
-    """Use actual PDF destinations for the short index above the full contents."""
-    letters = APPENDICES[book.code]
-    label = "Appendices" if letters else "Sections"
-    links = []
-    references = ""
-    for page, level, title in meta["sections"]:
-        if level:
-            continue
-        key = title.split()[0]
-        if title == "References":
-            references = f'<a href="#p{page}" data-page="{page}">References</a>'
-            continue
-        if not (key in set(letters) if letters else key.isdigit()):
-            continue
-        name = ("Appendix " if letters else "Section ") + title
-        links.append(f'<a href="#p{page}" data-page="{page}" title="{esc(name)}" '
-                     f'aria-label="{esc(name)}">{esc(key)}</a>')
-    return (f'<nav class="shortcuts" aria-label="{label} and references">'
-            f'<div><span>{label}</span>{references}</div>{"".join(links)}</nav>')
+def article(book):
+    return "letter-" + book.code.lower() + ".html"
 
 
 def reader(book, meta):
-    toc = []
-    for page, level, text in meta["sections"]:
-        toc.append(f'<a href="#p{page}" data-page="{page}" class="level{level}">'
-                   f'<span>{esc(text)}</span><b>{page}</b></a>')
+    """Keep the per-paper example separate from the complete text."""
+    links = []
+    for _, level, title in meta["sections"]:
+        if level:
+            continue
+        key = title.split()[0]
+        anchor = {"When": "sec-intro", "What": "sec-outlook",
+                  "References": "references"}.get(key, "sec-" + key)
+        links.append(f'<a href="{article(book)}#{anchor}">{esc(title)}</a>')
     related = ' '.join(f'<a href="{b.page}">{b.label}</a>' for b in BOOKS if b != book)
-    title = esc(meta["title"])
-    return head(meta["title"], "reader") + f'''
-<main id="main" class="read-grid">
-<aside aria-label="Paper contents"><p class="eyebrow">{book.label} · {meta["pages"]} pages</p>
-<h1>{title}</h1><p class="byline">Jan Vorel · 30 December 2026</p>
-<div class="actions"><a data-direct href="{book.pdf}">Open PDF</a>
-<a href="paper/{book.source}">TeX source</a></div>
+    return head(meta["title"], "reader") + f"""
+<main id="main" class="volume-guide">
+<section class="paper-outline" aria-labelledby="volume-name">
+<div class="volume-byline">
+<p class="eyebrow">{book.label} · {book.topic}</p>
+<h2 id="volume-name">{esc(meta["title"])}</h2>
+<p>{esc(book.summary)}</p>
+<div class="actions"><a href="{article(book)}" data-article>Read article</a>
+<a href="{book.pdf}">PDF · {meta["pages"]} pp.</a><a href="paper/{book.source}">LaTeX source</a></div>
 <a class="result" href="lean.html#Mediation.{book.proof}">{esc(book.finding)} ↗</a>
-{shortcuts(book, meta)}
-<nav class="toc" aria-label="Jump to page">{''.join(toc)}</nav>
-<nav class="related" aria-label="Other volumes">{related}</nav></aside>
-<div class="viewer">
-<div class="viewer-tools"><span id="jump" role="status">Page 1 of {meta["pages"]}</span>
-<a data-direct href="{book.pdf}">Open in PDF viewer ↗</a></div>
-<div class="fallback" hidden><h2>{esc(book.question)}</h2><p>{esc(book.summary)}</p>
-<p>This browser uses a separate PDF viewer. Choose a section in the contents, then open the selected page.</p>
-<a data-direct href="{book.pdf}">Open the selected page ↗</a></div>
-<iframe title="{title}" data-pages="{meta["pages"]}" data-pdf="{book.pdf}"></iframe>
-<noscript><a href="{book.pdf}">Read the complete PDF</a></noscript>
-</div></main>''' + foot()
+<nav class="related" aria-label="Other volumes">More in the series {related}</nav>
+</div>
+<nav class="volume-toc" aria-label="Article sections"><h3>In this paper</h3>
+{''.join(links)}</nav>
+</section>
+</main>""" + foot()
 
 
 def render_module(tag, info):
@@ -224,7 +207,7 @@ def render_module(tag, info):
 <p class="eyebrow">{group.code} · {tag} · {status}</p>
 <h2>{esc(group.title)}</h2><p>{esc(group.result)}</p>
 <p class="note">{esc(group.limit)}</p>
-<div class="actions"><a href="{book.page}#p{group.page}">{book.label} · p. {group.page}</a>
+<div class="actions"><a href="{article(book)}#p{group.page}">{book.label} · p. {group.page}</a>
 <a href="{path}">{tag}.lean</a><a href="#overview">Back to proof map</a></div>
 <pre tabindex="0" aria-label="Source of {tag}"><code>{''.join(lines)}</code></pre></section>'''
 
@@ -235,7 +218,7 @@ def explorer(modules, proofs):
     sources = []
     for g in GROUPS:
         book = BY_CODE[g.code]
-        mapping.append(f'<article class="map-entry"><p class="eyebrow"><a href="{book.page}#p{g.page}">'
+        mapping.append(f'<article class="map-entry"><p class="eyebrow"><a href="{article(book)}#p{g.page}">'
                        f'{book.label} · p. {g.page}</a></p><h3>{esc(g.title)}</h3><p>{esc(g.result)}</p>'
                        f'<p class="note">{esc(g.limit)}</p><div class="module-links">' +
                        ''.join(f'<a href="#{name}">{name}</a>' for name in g.names) + '</div></article>')
@@ -291,7 +274,11 @@ def validate(html, data):
         ids[name] = doc.ids
         links[name] = doc.links
     for book in BOOKS:
-        ids[book.page].update(f"p{p}" for p in range(1, data[book.code]["pages"] + 1))
+        filename = article(book)
+        article_html = (ROOT / filename).read_text()
+        ids[filename] = set(re.findall(r' id="([^"]+)"', article_html))
+        pages = {f"p{p}" for p in range(1, data[book.code]["pages"] + 1)}
+        require(pages <= ids[filename] and "<article" in article_html, filename)
     for name, targets in links.items():
         for href in targets:
             p = urlsplit(href)
